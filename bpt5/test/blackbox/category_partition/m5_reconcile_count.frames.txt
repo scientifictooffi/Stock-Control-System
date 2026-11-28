@@ -1,0 +1,202 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<single>
+   Counted items :  none
+
+
+Test Case 2  		<error>
+   Warehouse :  unknown warehouse
+
+
+Test Case 3  		<error>
+   Count format :  not a map
+
+
+Test Case 4  		<error>
+   Counted SKU :  unknown product
+
+
+Test Case 5  		<error>
+   Counted quantity :  negative
+
+
+Test Case 6  		<error>
+   Counted quantity :  not a whole number
+
+
+Test Case 7  		(Key = 2.1.1.1.1.1.1.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  zero
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 8  		(Key = 2.1.1.1.1.1.1.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  zero
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 9  		(Key = 2.1.1.1.1.1.2.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  within 2 percent
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 10 		(Key = 2.1.1.1.1.1.2.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  within 2 percent
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 11 		(Key = 2.1.1.1.1.1.3.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  over 2 percent
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 12 		(Key = 2.1.1.1.1.1.3.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  positive
+   Difference         :  over 2 percent
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 13 		(Key = 2.1.1.1.1.2.1.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  zero record
+   Difference         :  zero
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 14 		(Key = 2.1.1.1.1.2.1.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  zero record
+   Difference         :  zero
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 15 		(Key = 2.1.1.1.1.2.4.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  zero record
+   Difference         :  not zero
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 16 		(Key = 2.1.1.1.1.2.4.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  zero record
+   Difference         :  not zero
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 17 		(Key = 2.1.1.1.1.3.1.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  no record
+   Difference         :  zero
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 18 		(Key = 2.1.1.1.1.3.1.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  no record
+   Difference         :  zero
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 19 		(Key = 2.1.1.1.1.3.4.1.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  no record
+   Difference         :  not zero
+   Uncounted products :  none
+   Store              :  MAIN and NORTH warehouses
+
+
+Test Case 20 		(Key = 2.1.1.1.1.3.4.2.1.)
+   Counted items      :  one or more
+   Warehouse          :  existing warehouse
+   Count format       :  SKU to quantity map
+   Counted SKU        :  existing product
+   Counted quantity   :  whole number 0 or more
+   System stock       :  no record
+   Difference         :  not zero
+   Uncounted products :  some
+   Store              :  MAIN and NORTH warehouses
+
+
+	20 test frames generated and written to the standard output
+

@@ -131,8 +131,13 @@ def m4_transfer_stock(store):
 
 
 def m5_reconcile_count(store):
-    return stocktake.reconcile_count(
-        store, {ask("SKU"): ask("Counted", int)}, ask("Warehouse"), today())
+    warehouse = ask("Warehouse")
+    counted = {}
+    sku = ask("SKU (blank to finish)", str, "")
+    while sku:
+        counted[sku] = ask("Counted", int)
+        sku = ask("SKU (blank to finish)", str, "")
+    return stocktake.reconcile_count(store, counted, warehouse, today())
 
 
 def m6_check_expiry(store):
