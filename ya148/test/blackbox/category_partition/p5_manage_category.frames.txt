@@ -1,0 +1,102 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Action :  unknown
+
+
+Test Case 2  		<error>
+   Name :  blank
+
+
+Test Case 3  		<error>
+   Name :  not a string
+
+
+Test Case 4  		<single>
+   Name :  existing but other case
+
+
+Test Case 5  		<single>  (follows [if])
+   Parent :  existing child category
+
+
+Test Case 6  		<error>  (follows [if])
+   Parent :  the category itself
+
+
+Test Case 7  		<error>  (follows [if])
+   Parent :  unknown category
+
+
+Test Case 8  		<error>  (follows [if])
+   New name :  blank
+
+
+Test Case 9  		<error>  (follows [if])
+   New name :  name of a sibling
+
+
+Test Case 10 		<error>  (follows [if])
+   Category in use :  has products
+
+
+Test Case 11 		<error>  (follows [if])
+   Category in use :  has subcategories
+
+
+Test Case 12 		(Key = 1.3.1.1.0.)
+   Action          :  add
+   Name            :  new name, not in store
+   Parent          :  not given
+   New name        :  not given
+   Category in use :  <n/a>
+
+
+Test Case 13 		(Key = 1.3.2.1.0.)
+   Action          :  add
+   Name            :  new name, not in store
+   Parent          :  existing top-level category
+   New name        :  not given
+   Category in use :  <n/a>
+
+
+Test Case 14 		(Key = 2.4.1.2.0.)
+   Action          :  rename
+   Name            :  existing category
+   Parent          :  not given
+   New name        :  free name
+   Category in use :  <n/a>
+
+
+Test Case 15 		(Key = 3.4.1.1.1.)
+   Action          :  delete
+   Name            :  existing category
+   Parent          :  not given
+   New name        :  not given
+   Category in use :  no products, no children
+
+
+Test Case 16 		(Key = 4.4.1.1.0.)
+   Action          :  move
+   Name            :  existing category
+   Parent          :  not given
+   New name        :  not given
+   Category in use :  <n/a>
+
+
+Test Case 17 		(Key = 4.4.2.1.0.)
+   Action          :  move
+   Name            :  existing category
+   Parent          :  existing top-level category
+   New name        :  not given
+   Category in use :  <n/a>
+
+
+	17 test frames generated and written to the standard output
+

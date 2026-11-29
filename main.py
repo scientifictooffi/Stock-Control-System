@@ -72,9 +72,14 @@ def p4_search_products(store):
 
 
 def p5_manage_category(store):
-    return categories.manage_category(
-        store, ask("Action (add/rename/delete)"), ask("Name"),
-        ask("Parent", str, "") or None)
+    action = ask("Action (add/rename/delete/move)")
+    name = ask("Name")
+    parent = new_name = None
+    if action in ("add", "move"):
+        parent = ask("Parent (blank for top level)", str, "") or None
+    if action == "rename":
+        new_name = ask("New name")
+    return categories.manage_category(store, action, name, parent, new_name)
 
 
 def p6_set_stock_levels(store):

@@ -1,0 +1,39 @@
+# Category Partition specification for
+# stock_control/products/categories.py::manage_category (P5)
+# Run: TSLgenerator -s p5_manage_category.tsl
+# The mac binary does not accept "or" in [if], so each action sets a few
+# properties and the other categories test one property at a time.
+
+Parameters:
+  Action:
+    add.                       [property Add, TakesParent, NoNewName]
+    rename.                    [property Existing, Rename]
+    delete.                    [property Existing, Delete, NoNewName]
+    move.                      [property Existing, TakesParent, NoNewName]
+    unknown.                   [error]
+
+  Name:
+    blank.                     [error]
+    not a string.              [error]
+    new name, not in store.    [if Add]
+    existing category.         [if Existing]
+    existing but other case.   [single]
+
+  Parent:
+    not given.
+    existing top-level category.   [if TakesParent]
+    existing child category.       [if TakesParent] [single]
+    the category itself.           [if TakesParent] [error]
+    unknown category.              [if TakesParent] [error]
+
+  New name:
+    not given.                 [if NoNewName]
+    free name.                 [if Rename]
+    blank.                     [if Rename] [error]
+    name of a sibling.         [if Rename] [error]
+
+Environment:
+  Category in use:
+    no products, no children.          [if Delete]
+    has products.                      [if Delete] [error]
+    has subcategories.                 [if Delete] [error]
