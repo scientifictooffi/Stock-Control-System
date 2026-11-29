@@ -1,0 +1,44 @@
+# Category Partition specification for
+# stock_control/movements/stocktake.py::reconcile_count (M5)
+# Run: TSLgenerator -s m5_reconcile_count.tsl
+
+Parameters:
+  Counted items:
+    none.                            [single]
+    one or more.
+
+  Warehouse:
+    existing warehouse.
+    unknown warehouse.               [error]
+
+  Count format:
+    SKU to quantity map.
+    not a map.                       [error]
+
+  Counted SKU:
+    existing product.
+    unknown product.                 [error]
+
+  Counted quantity:
+    whole number 0 or more.
+    negative.                        [error]
+    not a whole number.              [error]
+
+  System stock:
+    positive.                        [property Positive]
+    zero record.                     [property Zero]
+    no record.                       [property Zero]
+
+  Difference:
+    zero.
+    within 2 percent.                [if Positive]
+    over 2 percent.                  [if Positive]
+    not zero.                        [if Zero]
+
+  Uncounted products:
+    none.
+    some.
+
+Environment:
+  Store:
+    MAIN and NORTH warehouses.
