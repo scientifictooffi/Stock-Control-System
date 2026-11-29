@@ -228,7 +228,7 @@ def r3_stock_level_report(store):
 
 def r4_value_inventory(store):
     return valuation.value_inventory(
-        store, ask("Method (fifo/average)", str, "fifo"))
+        store, ask("Method (fifo/average)", str, "average"))
 
 
 def r5_abc_classify(store):

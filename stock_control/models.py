@@ -39,6 +39,8 @@ class Batch:
     quantity: int
     received_date: str
     use_by_date: Optional[str] = None
+    cost: Optional[float] = None
+    received_quantity: Optional[int] = None
 
 
 @dataclass
