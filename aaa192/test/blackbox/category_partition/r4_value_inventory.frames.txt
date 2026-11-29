@@ -1,0 +1,54 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Method :  other text
+
+
+Test Case 2  		<single>
+   Stock of the product :  zero
+
+
+Test Case 3  		(Key = 1.2.1.)
+   Method                 :  fifo
+   Stock of the product   :  more than zero
+   Batches of the product :  none
+
+
+Test Case 4  		(Key = 1.2.2.)
+   Method                 :  fifo
+   Stock of the product   :  more than zero
+   Batches of the product :  with a cost
+
+
+Test Case 5  		(Key = 1.2.3.)
+   Method                 :  fifo
+   Stock of the product   :  more than zero
+   Batches of the product :  without a cost
+
+
+Test Case 6  		(Key = 2.2.1.)
+   Method                 :  average
+   Stock of the product   :  more than zero
+   Batches of the product :  none
+
+
+Test Case 7  		(Key = 2.2.2.)
+   Method                 :  average
+   Stock of the product   :  more than zero
+   Batches of the product :  with a cost
+
+
+Test Case 8  		(Key = 2.2.3.)
+   Method                 :  average
+   Stock of the product   :  more than zero
+   Batches of the product :  without a cost
+
+
+	8 test frames generated and written to the standard output
+

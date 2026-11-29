@@ -1,0 +1,20 @@
+# Category Partition specification for
+# stock_control/reporting/valuation.py::value_inventory
+# (R4 Stock Valuation)
+# Run: TSLgenerator -s r4_value_inventory.tsl
+
+Parameters:
+  Method:
+    fifo.                        [property fifo]
+    average.                     [property average]
+    other text.                  [error]
+
+  Stock of the product:
+    zero.                        [single]
+    more than zero.
+
+Environments:
+  Batches of the product:
+    none.
+    with a cost.
+    without a cost.
