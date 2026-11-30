@@ -1,0 +1,68 @@
+import unittest
+from bpt5.test.m6_fixtures import TODAY, one_batch_store
+from stock_control.movements.batches import check_expiry
+
+
+def status(use_by, days=7):
+    result = check_expiry(one_batch_store(use_by), TODAY, days)
+    if result["expired"]:
+        return "expired"
+    if result["expiring"]:
+        return "expiring"
+    return "not shown"
+
+
+class TestCheckExpiryBoundaryValues(unittest.TestCase):
+
+    def test_n_zero_is_rejected(self):
+        with self.assertRaises(ValueError):
+            status("2026-12-01", 0)
+
+    def test_n_one_is_accepted(self):
+        self.assertEqual(status("2026-12-01", 1), "expiring")
+
+    def test_n_two_is_accepted(self):
+        self.assertEqual(status("2026-12-01", 2), "expiring")
+
+    def test_random_low_n_is_rejected(self):
+        with self.assertRaises(ValueError):
+            status("2026-12-01", -12)
+
+    def test_large_n_is_accepted(self):
+        self.assertEqual(status("2027-11-30", 365), "expiring")
+
+    def test_use_by_yesterday_is_expired(self):
+        self.assertEqual(status("2026-11-29"), "expired")
+
+    def test_use_by_today_is_not_expired(self):
+        self.assertEqual(status("2026-11-30"), "expiring")
+
+    def test_use_by_tomorrow_is_expiring(self):
+        self.assertEqual(status("2026-12-01"), "expiring")
+
+    def test_use_by_in_n_minus_one_days_is_expiring(self):
+        self.assertEqual(status("2026-12-06"), "expiring")
+
+    def test_use_by_in_n_days_is_expiring(self):
+        self.assertEqual(status("2026-12-07"), "expiring")
+
+    def test_use_by_in_n_plus_one_days_is_not_shown(self):
+        self.assertEqual(status("2026-12-08"), "not shown")
+
+    def test_random_low_use_by_long_ago_is_expired(self):
+        self.assertEqual(status("2025-01-15"), "expired")
+
+    def test_mid_range_use_by_is_expiring(self):
+        self.assertEqual(status("2026-12-03"), "expiring")
+
+    def test_random_high_use_by_is_not_shown(self):
+        self.assertEqual(status("2028-06-01"), "not shown")
+
+    def test_month_end_crossing(self):
+        self.assertEqual(status("2026-12-30", 31), "expiring")
+        self.assertEqual(status("2026-12-31", 31), "expiring")
+        self.assertEqual(status("2027-01-01", 31), "not shown")
+
+
+if __name__ == "__main__":
+    unittest.main()

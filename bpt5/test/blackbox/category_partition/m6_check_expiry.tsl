@@ -1,0 +1,34 @@
+Parameters:
+  Days N:
+    whole number above 0.
+    zero or negative.                [error]
+    not a whole number.              [error]
+
+  Today:
+    valid date.
+    invalid date.                    [error]
+
+  Batch quantity:
+    more than 0.
+    0.                               [single]
+
+  Use-by date:
+    valid date.                      [property Dated]
+    no use-by date.                  [single]
+    invalid date.                    [error]
+
+  Days left:
+    passed.                          [if Dated] [property Expired]
+    today.                           [if Dated]
+    within N.                        [if Dated]
+    exactly N.                       [if Dated]
+    after N.                         [if Dated]
+
+  Stock for expired batch:
+    covers the batch.                [if Expired]
+    less than the batch.             [if Expired]
+    not used.                        [if !Expired]
+
+Environment:
+  Store:
+    MAIN warehouse with one milk batch.
