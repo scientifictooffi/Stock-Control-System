@@ -1,0 +1,29 @@
+# Category Partition specification for
+# stock_control/products/levels.py::set_stock_levels (P6)
+# Run: TSLgenerator -s p6_set_stock_levels.tsl
+
+Parameters:
+  Product:
+    exists.
+    unknown sku.                 [error]
+
+  Minimum:
+    zero.
+    positive.                    [property positive]
+    negative.                    [error]
+
+  Maximum:
+    bigger than minimum.
+    equal to minimum.            [error]
+    below minimum.               [error]
+
+  Reorder level:
+    at minimum.
+    between minimum and maximum.
+    at maximum.
+    below minimum.               [error]
+    above maximum.               [error]
+
+  Stock:
+    not below the new minimum.
+    below the new minimum.       [if positive]

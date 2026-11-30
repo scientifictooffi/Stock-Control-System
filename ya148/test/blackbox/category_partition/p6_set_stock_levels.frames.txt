@@ -1,0 +1,106 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Product :  unknown sku
+
+
+Test Case 2  		<error>
+   Minimum :  negative
+
+
+Test Case 3  		<error>
+   Maximum :  equal to minimum
+
+
+Test Case 4  		<error>
+   Maximum :  below minimum
+
+
+Test Case 5  		<error>
+   Reorder level :  below minimum
+
+
+Test Case 6  		<error>
+   Reorder level :  above maximum
+
+
+Test Case 7  		(Key = 1.1.1.1.1.)
+   Product       :  exists
+   Minimum       :  zero
+   Maximum       :  bigger than minimum
+   Reorder level :  at minimum
+   Stock         :  not below the new minimum
+
+
+Test Case 8  		(Key = 1.1.1.2.1.)
+   Product       :  exists
+   Minimum       :  zero
+   Maximum       :  bigger than minimum
+   Reorder level :  between minimum and maximum
+   Stock         :  not below the new minimum
+
+
+Test Case 9  		(Key = 1.1.1.3.1.)
+   Product       :  exists
+   Minimum       :  zero
+   Maximum       :  bigger than minimum
+   Reorder level :  at maximum
+   Stock         :  not below the new minimum
+
+
+Test Case 10 		(Key = 1.2.1.1.1.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  at minimum
+   Stock         :  not below the new minimum
+
+
+Test Case 11 		(Key = 1.2.1.1.2.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  at minimum
+   Stock         :  below the new minimum
+
+
+Test Case 12 		(Key = 1.2.1.2.1.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  between minimum and maximum
+   Stock         :  not below the new minimum
+
+
+Test Case 13 		(Key = 1.2.1.2.2.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  between minimum and maximum
+   Stock         :  below the new minimum
+
+
+Test Case 14 		(Key = 1.2.1.3.1.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  at maximum
+   Stock         :  not below the new minimum
+
+
+Test Case 15 		(Key = 1.2.1.3.2.)
+   Product       :  exists
+   Minimum       :  positive
+   Maximum       :  bigger than minimum
+   Reorder level :  at maximum
+   Stock         :  below the new minimum
+
+
+	15 test frames generated and written to the standard output
+
