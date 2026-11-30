@@ -1,0 +1,40 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Dates :  start after end
+
+
+Test Case 2  		<error>
+   Dates :  wrong format
+
+
+Test Case 3  		<error>
+   Product :  unknown
+
+
+Test Case 4  		<single>
+   Average stock :  zero
+
+
+Test Case 5  		(Key = 1.1.2.1.)
+   Dates               :  valid period
+   Product             :  exists
+   Average stock       :  more than zero
+   Sales in the period :  none
+
+
+Test Case 6  		(Key = 1.1.2.2.)
+   Dates               :  valid period
+   Product             :  exists
+   Average stock       :  more than zero
+   Sales in the period :  some
+
+
+	6 test frames generated and written to the standard output
+
