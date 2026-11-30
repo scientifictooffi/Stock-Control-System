@@ -1,0 +1,49 @@
+import unittest
+from bpt5.test.m6_fixtures import MILK, TODAY, make_store, one_batch_store
+from stock_control.movements.batches import check_expiry
+from stock_control.store import Store
+
+
+class TestCheckExpiryPathCoverage(unittest.TestCase):
+
+    def test_path_1_bad_days(self):
+        with self.assertRaises(ValueError) as ctx:
+            check_expiry(make_store(), TODAY, 1.5)
+        self.assertIn("whole number", str(ctx.exception))
+
+    def test_path_2_bad_today(self):
+        with self.assertRaises(ValueError) as ctx:
+            check_expiry(make_store(), "20261130", 7)
+        self.assertIn("today", str(ctx.exception))
+
+    def test_path_3_no_batches(self):
+        result = check_expiry(Store(), TODAY, 7)
+        self.assertEqual((result["expiring"], result["expired"]), ([], []))
+
+    def test_path_4_batch_skipped(self):
+        result = check_expiry(one_batch_store("2026-11-01", quantity=0),
+                              TODAY, 7)
+        self.assertEqual((result["expiring"], result["expired"]), ([], []))
+
+    def test_path_5_bad_use_by(self):
+        with self.assertRaises(ValueError) as ctx:
+            check_expiry(one_batch_store("30-11-2026"), TODAY, 7)
+        self.assertIn("use-by", str(ctx.exception))
+
+    def test_path_6_expired(self):
+        store = one_batch_store("2026-11-20")
+        result = check_expiry(store, TODAY, 7)
+        self.assertEqual(result["expired"][0]["days_left"], -10)
+        self.assertEqual(store.products[MILK].quantity, 0)
+
+    def test_path_7_expiring(self):
+        result = check_expiry(one_batch_store("2026-12-05"), TODAY, 7)
+        self.assertEqual(result["expiring"][0]["days_left"], 5)
+
+    def test_path_8_not_shown(self):
+        result = check_expiry(one_batch_store("2026-12-25"), TODAY, 7)
+        self.assertEqual((result["expiring"], result["expired"]), ([], []))
+
+
+if __name__ == "__main__":
+    unittest.main()

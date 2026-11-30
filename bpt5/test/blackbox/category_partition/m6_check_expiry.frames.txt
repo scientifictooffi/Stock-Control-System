@@ -1,0 +1,94 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Days N :  zero or negative
+
+
+Test Case 2  		<error>
+   Days N :  not a whole number
+
+
+Test Case 3  		<error>
+   Today :  invalid date
+
+
+Test Case 4  		<single>
+   Batch quantity :  0
+
+
+Test Case 5  		<single>
+   Use-by date :  no use-by date
+
+
+Test Case 6  		<error>
+   Use-by date :  invalid date
+
+
+Test Case 7  		(Key = 1.1.1.1.1.1.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  passed
+   Stock for expired batch :  covers the batch
+   Store                   :  MAIN warehouse with one milk batch
+
+
+Test Case 8  		(Key = 1.1.1.1.1.2.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  passed
+   Stock for expired batch :  less than the batch
+   Store                   :  MAIN warehouse with one milk batch
+
+
+Test Case 9  		(Key = 1.1.1.1.2.3.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  today
+   Stock for expired batch :  not used
+   Store                   :  MAIN warehouse with one milk batch
+
+
+Test Case 10 		(Key = 1.1.1.1.3.3.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  within N
+   Stock for expired batch :  not used
+   Store                   :  MAIN warehouse with one milk batch
+
+
+Test Case 11 		(Key = 1.1.1.1.4.3.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  exactly N
+   Stock for expired batch :  not used
+   Store                   :  MAIN warehouse with one milk batch
+
+
+Test Case 12 		(Key = 1.1.1.1.5.3.1.)
+   Days N                  :  whole number above 0
+   Today                   :  valid date
+   Batch quantity          :  more than 0
+   Use-by date             :  valid date
+   Days left               :  after N
+   Stock for expired batch :  not used
+   Store                   :  MAIN warehouse with one milk batch
+
+
+	12 test frames generated and written to the standard output
+

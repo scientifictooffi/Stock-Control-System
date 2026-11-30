@@ -1,0 +1,66 @@
+# M6 check_expiry: symbolic execution and concolic testing
+
+## Symbolic execution
+
+```
+Symbolic inputs: N (days), T (today); for each batch: Q (quantity),
+U (use-by date), L = U - T in days, S (stock of the product in the
+batch's warehouse); store state: BATCHES.
+
+D1: N not int or N is bool or N <= 0      T -> L1 raise ValueError
+D2: T not a valid date                    T -> L2 raise
+    (loop over BATCHES, sorted by use-by date)
+D3: Q <= 0 or U is None                   T -> L3 batch skipped
+D4: U not a valid date                    T -> L4 raise (nothing changed)
+D5: L < 0                                 T -> L5 (S >= Q) expired, S := S - Q
+                                          T -> L6 (S <  Q) expired, S := 0
+D6: L <= N                                T -> L7 expiring
+                                          F -> L8 not shown
+    no batches at all                        -> L9 both lists empty
+
+Path conditions and one solution per leaf (T = 2026-11-30, N = 7,
+one milk batch with Q = 10):
+  L1: N is bool                                    N=False
+  L2: N ok & T not a date                          T=None
+  L3: ... & U is None                              U=None
+  L4: ... & Q > 0 & U not a date                   U="2026-11-31"
+  L5: ... & L < 0 & S >= Q                         U=2026-11-29, S=12
+  L6: ... & L < 0 & S < Q                          U=2026-11-29, S=3
+  L7: ... & 0 <= L <= N                            U=2026-12-07
+  L8: ... & L > N                                  U=2026-12-08
+  L9: ... & BATCHES empty                          no batches
+```
+
+## Concolic testing
+
+```
+Iteration 0 (seed): one batch, Q=10, U=2026-12-03, T=2026-11-30, N=7
+    observed PC: !D1 & !D2 & !D3 & !D4 & !D5 & D6 -> expiring, 3 days left
+Iteration 1: negate D6 -> U=2026-12-10           -> not shown
+Iteration 2: negate D5 -> U=2026-11-27           -> expired
+Iteration 3: negate D3 -> Q=0                    -> skipped
+Iteration 4: negate loop entry -> no batches     -> empty lists
+Iteration 5: negate D4 -> U="tomorrow"           -> ValueError
+Iteration 6: negate D2 -> T="Monday"             -> ValueError
+Iteration 7: negate D1 -> N=0                    -> ValueError
+All 6 decisions have been taken both ways.
+```
+
+## Condition testing, loop testing and category partition
+
+The compound condition on N is `N not int or N is bool or N <= 0`. Its
+truth table has (F, F, F) accepted with 7 and (F, F, T) 0, (F, T, F) True,
+(F, T, T) False, (T, F, F) 3.5 and (T, F, T) -3.5 rejected. (T, T, -)
+cannot happen because a bool is always an int, so six rows give full
+condition coverage. The compound condition `Q <= 0 or U is None` is tested
+in all four rows, and only (F, F) is checked for expiry. The simple
+conditions `L < 0` and `L <= N` are tested on both sides of their
+boundary. The function has two loops: the first goes over every batch and
+the second writes off the expired ones it found, so they are concatenated
+but not independent. Each is tested with 0, 1, 2, m, n-1, n and n+1
+passes (n = 6). The category partition in `m6_check_expiry.tsl` has 6
+categories. The error choices (days zero or negative, days not a whole
+number, invalid today, invalid use-by date) give 4 frames and the single
+choices (batch quantity 0, no use-by date) give 2. The other choices give
+1 x (passed: 2 stock choices + today, within N, exactly N, after N: 1 each)
+= 2 + 4 = 6 frames, so 12 frames in total.
