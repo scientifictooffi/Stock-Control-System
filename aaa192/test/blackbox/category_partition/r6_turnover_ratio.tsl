@@ -1,0 +1,23 @@
+# Category Partition specification for
+# stock_control/reporting/analysis.py::turnover_ratio
+# (R6 Stock Turnover Ratio)
+# Run: TSLgenerator -s r6_turnover_ratio.tsl
+
+Parameters:
+  Dates:
+    valid period.
+    start after end.             [error]
+    wrong format.                [error]
+
+  Product:
+    exists.
+    unknown.                     [error]
+
+Environments:
+  Average stock:
+    zero.                        [single]
+    more than zero.
+
+  Sales in the period:
+    none.
+    some.
