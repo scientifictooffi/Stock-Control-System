@@ -89,8 +89,14 @@ def p6_set_stock_levels(store):
 
 
 def p7_calculate_price(store):
+    sku = ask("SKU")
+    quantity = ask("Quantity", int)
+    offer = ask("Offer price (blank for none)", str, "")
+    if offer == "":
+        return pricing.calculate_price(store, sku, quantity, today())
     return pricing.calculate_price(
-        store, ask("SKU"), ask("Quantity", int), today())
+        store, sku, quantity, today(), float(offer),
+        ask("Offer start YYYY-MM-DD"), ask("Offer end YYYY-MM-DD"))
 
 
 def p8_import_products(store):

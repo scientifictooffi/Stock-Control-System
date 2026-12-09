@@ -1,0 +1,68 @@
+import unittest
+
+from stock_control.models import Product
+from stock_control.products.pricing import calculate_price
+from stock_control.store import Store
+
+
+def make_store():
+    store = Store()
+    store.products["BLT-0001"] = Product("BLT-0001", "Bolt", "Hardware",
+                                         10.0, 4.0, 100)
+    store.products["NUT-0001"] = Product("NUT-0001", "Nut", "Hardware",
+                                         10.0, 9.8, 100)
+    store.products["BOX-0001"] = Product("BOX-0001", "Box", "Hardware",
+                                         10.0, 8.0, 100)
+    return store
+
+
+TODAY = "2026-06-15"
+START = "2026-06-01"
+END = "2026-06-30"
+
+
+def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
+    if offer is None:
+        return calculate_price(make_store(), sku, quantity, today)
+    return calculate_price(make_store(), sku, quantity, today, offer, start,
+                           end)
+
+
+class TestCalculatePriceConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed(self):
+        # seed: BLT-0001, 5, no offer follows the plain path
+        self.assertEqual(10.0, price("BLT-0001", 5))
+
+    def test_iteration_1_negate_cost_check(self):
+        # price < cost: NUT-0001 costs 9.8 and 5 items get no discount, so
+        # the quantity is raised to 10 to get below the cost
+        self.assertEqual(9.8, price("NUT-0001", 10))
+
+    def test_iteration_2_negate_cap_check(self):
+        # price < 0.75 * P: needs an offer, offer 7.0
+        self.assertEqual(7.5, price("BLT-0001", 5, 7.0))
+
+    def test_iteration_3_negate_ten_check(self):
+        # QTY >= 10 true
+        self.assertEqual(9.5, price("BLT-0001", 10))
+
+    def test_iteration_4_negate_fifty_check(self):
+        # QTY >= 50 true
+        self.assertEqual(9.0, price("BLT-0001", 50))
+
+    def test_iteration_5_negate_offer_check(self):
+        # offer given and DAY inside START..END
+        self.assertEqual(8.0, price("BLT-0001", 5, 8.0))
+
+    def test_iteration_6_negate_offer_dates(self):
+        # offer given but DAY after END
+        self.assertEqual(10.0, price("BLT-0001", 5, 8.0, "2026-12-31"))
+
+    def test_iteration_7_negate_quantity_check(self):
+        with self.assertRaises(ValueError):
+            price("BLT-0001", 0)
+
+    def test_iteration_8_negate_product_check(self):
+        with self.assertRaises(ValueError):
+            price("NOPE", 5)
