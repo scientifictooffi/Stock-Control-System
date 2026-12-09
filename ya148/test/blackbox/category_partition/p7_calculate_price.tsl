@@ -1,0 +1,21 @@
+# Category Partition specification for
+# stock_control/products/pricing.py::calculate_price (P7)
+# Run: TSLgenerator -s p7_calculate_price.tsl
+
+Parameters:
+  Product:
+    low cost.
+    high cost.
+    unknown sku.                 [error]
+
+  Quantity:
+    below 10.
+    10 to 49.
+    50 or more.
+    zero.                        [error]
+    negative.                    [error]
+
+  Offer:
+    none.
+    active.
+    expired.
