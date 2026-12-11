@@ -61,7 +61,8 @@ class TestS7SuggestReorder(unittest.TestCase):
 
     def test_zero_sales_is_valid(self):
         self.assertIsNotNone(suggest_reorder(
-            make_store(), "S7-001", 0, 10))
+            make_store(), "S7-001", 0, 10
+        ))
 
     def test_result_identifies_product_and_supplier(self):
         result = suggest_reorder(make_store(), "S7-001", 2)
@@ -71,10 +72,18 @@ class TestS7SuggestReorder(unittest.TestCase):
     def test_does_not_mutate_store(self):
         store = make_store()
         product = store.products["S7-001"]
-        before = (product.quantity, product.max_level, len(store.product_suppliers))
+        before = (
+            product.quantity,
+            product.max_level,
+            len(store.product_suppliers),
+        )
         suggest_reorder(store, "S7-001", 2)
-        self.assertEqual(before, (product.quantity, product.max_level,
-                                  len(store.product_suppliers)))
+        after = (
+            product.quantity,
+            product.max_level,
+            len(store.product_suppliers),
+        )
+        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":
