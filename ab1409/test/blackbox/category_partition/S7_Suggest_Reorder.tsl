@@ -1,0 +1,6 @@
+# S7 Category Partition model
+# daily_sales: no_history | zero | positive | negative | invalid_type
+# stock: above_reorder_point | at_reorder_point | below_reorder_point
+# supplier: preferred_link | missing_preferred_link
+# capacity: no_complete_pack | one_or_more_complete_packs
+# Valid output must be a whole-pack quantity and keep resulting stock <= max_level.
