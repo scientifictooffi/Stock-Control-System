@@ -1,0 +1,117 @@
+"""M7 reserve_stock - black-box: equivalence partitioning."""
+import unittest
+from bpt5.test.m7_fixtures import (
+    CHAIR, TABLE, TODAY, UNKNOWN_SKU, cancel, hold, make_store, snapshot)
+from stock_control.movements.reservations import reserve_stock
+
+
+class TestReserveStockEquivalencePartitioning(unittest.TestCase):
+
+    def setUp(self):
+        self.store = make_store()
+        self.before = snapshot(self.store)
+
+    def assert_refused(self, error, call):
+        with self.assertRaises(error):
+            call()
+        self.assertEqual(self.store, self.before)
+
+    def test_hold_is_created(self):
+        reservation = hold(self.store, quantity=2, customer="Eve")
+        self.assertEqual(
+            (reservation.reservation_id, reservation.sku,
+             reservation.quantity, reservation.customer,
+             reservation.created_date, reservation.status),
+            ("RS0005", CHAIR, 2, "Eve", TODAY, "active"))
+        self.assertIs(self.store.reservations["RS0005"], reservation)
+
+    def test_free_stock_is_stock_minus_held(self):
+        hold(self.store, quantity=7)
+        with self.assertRaises(ValueError):
+            hold(self.store, quantity=1)
+
+    def test_hold_does_not_change_stock(self):
+        hold(self.store, quantity=2)
+        self.assertEqual(self.store.products[CHAIR].quantity, 10)
+
+    def test_hold_ends_after_x_days(self):
+        self.assertEqual(hold(self.store, hold_days=3).expires_date,
+                         "2026-12-13")
+
+    def test_default_hold_is_seven_days(self):
+        reservation = reserve_stock(self.store, CHAIR, 1, "Eve", TODAY)
+        self.assertEqual(reservation.expires_date, "2026-12-17")
+
+    def test_ended_hold_no_longer_counts(self):
+        hold(self.store, quantity=7)
+        self.assertEqual(self.store.reservations["RS0002"].status, "expired")
+
+    def test_cancelled_hold_does_not_count(self):
+        self.assertEqual(hold(self.store, quantity=7).quantity, 7)
+
+    def test_other_products_holds_do_not_count(self):
+        self.assertEqual(hold(self.store, TABLE, 3).quantity, 3)
+
+    def test_customer_name_is_trimmed(self):
+        self.assertEqual(hold(self.store, customer="  Eve ").customer, "Eve")
+
+    def test_cancel_frees_the_stock(self):
+        cancel(self.store, "RS0001")
+        self.assertEqual(self.store.reservations["RS0001"].status,
+                         "cancelled")
+        self.assertEqual(hold(self.store, quantity=10).quantity, 10)
+
+    def test_not_enough_free(self):
+        self.assert_refused(ValueError, lambda: hold(self.store, quantity=8))
+
+    def test_unknown_product(self):
+        self.assert_refused(KeyError, lambda: hold(self.store, UNKNOWN_SKU))
+
+    def test_quantity_zero(self):
+        self.assert_refused(ValueError, lambda: hold(self.store, quantity=0))
+
+    def test_quantity_negative(self):
+        self.assert_refused(ValueError, lambda: hold(self.store, quantity=-2))
+
+    def test_quantity_float(self):
+        self.assert_refused(ValueError,
+                            lambda: hold(self.store, quantity=1.5))
+
+    def test_quantity_bool(self):
+        self.assert_refused(ValueError,
+                            lambda: hold(self.store, quantity=True))
+
+    def test_customer_blank(self):
+        self.assert_refused(ValueError,
+                            lambda: hold(self.store, customer="   "))
+
+    def test_customer_not_text(self):
+        self.assert_refused(ValueError, lambda: hold(self.store, customer=5))
+
+    def test_hold_days_zero(self):
+        self.assert_refused(ValueError, lambda: hold(self.store, hold_days=0))
+
+    def test_hold_days_not_whole(self):
+        self.assert_refused(ValueError,
+                            lambda: hold(self.store, hold_days=2.5))
+
+    def test_today_not_a_date(self):
+        self.assert_refused(ValueError,
+                            lambda: hold(self.store, today="10/12/2026"))
+
+    def test_unknown_action(self):
+        self.assert_refused(ValueError, lambda: reserve_stock(
+            self.store, CHAIR, 1, "Eve", TODAY, action="extend"))
+
+    def test_cancel_unknown_hold(self):
+        self.assert_refused(KeyError, lambda: cancel(self.store, "RS0099"))
+
+    def test_cancel_already_cancelled(self):
+        self.assert_refused(ValueError, lambda: cancel(self.store, "RS0003"))
+
+    def test_cancel_already_ended(self):
+        self.assert_refused(ValueError, lambda: cancel(self.store, "RS0002"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,82 @@
+"""M7 reserve_stock - black-box: category partition.
+
+16 frames from m7_reserve_stock.tsl.
+"""
+import unittest
+from bpt5.test.m7_fixtures import (
+    CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, simple_store, snapshot)
+from stock_control.movements.reservations import reserve_stock
+
+
+class TestReserveStockCategoryPartition(unittest.TestCase):
+
+    def refused(self, error, call, store=None):
+        store = store or simple_store()
+        before = snapshot(store)
+        with self.assertRaises(error):
+            call(store)
+        self.assertEqual(store, before)
+
+    def test_frame_01_unknown_action_error(self):
+        self.refused(ValueError, lambda s: reserve_stock(
+            s, CHAIR, 1, "Eve", TODAY, action="swap"))
+
+    def test_frame_02_invalid_today_error(self):
+        self.refused(ValueError, lambda s: hold(s, today="2026-12-32"))
+
+    def test_frame_03_unknown_product_error(self):
+        self.refused(KeyError, lambda s: hold(s, UNKNOWN_SKU))
+
+    def test_frame_04_quantity_zero_or_negative_error(self):
+        self.refused(ValueError, lambda s: hold(s, quantity=-1))
+
+    def test_frame_05_quantity_not_whole_error(self):
+        self.refused(ValueError, lambda s: hold(s, quantity=2.5))
+
+    def test_frame_06_customer_blank_error(self):
+        self.refused(ValueError, lambda s: hold(s, customer=""))
+
+    def test_frame_07_hold_days_zero_or_negative_error(self):
+        self.refused(ValueError, lambda s: hold(s, hold_days=-7))
+
+    def test_frame_08_free_equal_to_requested_single(self):
+        store = simple_store(10)
+        self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+    def test_frame_09_free_less_than_requested_error(self):
+        self.refused(ValueError, lambda s: hold(s, quantity=11))
+
+    def test_frame_10_unknown_id_error(self):
+        self.refused(KeyError, lambda s: cancel(s, "RS0042"))
+
+    def test_frame_11_already_cancelled_error(self):
+        store = simple_store(10, [(2, "2026-12-20", "cancelled")])
+        self.refused(ValueError, lambda s: cancel(s, "RS0001"), store)
+
+    def test_frame_12_already_ended_error(self):
+        store = simple_store(10, [(2, "2026-12-09", "active")])
+        self.refused(ValueError, lambda s: cancel(s, "RS0001"), store)
+
+    def test_frame_13_create_no_other_holds(self):
+        store = simple_store(10)
+        self.assertEqual(hold(store, quantity=4).reservation_id, "RS0001")
+
+    def test_frame_14_create_other_hold_still_active(self):
+        store = simple_store(10, [(5, "2026-12-15", "active")])
+        self.assertEqual(hold(store, quantity=4).quantity, 4)
+        with self.assertRaises(ValueError):
+            hold(store, quantity=2)
+
+    def test_frame_15_create_other_hold_ended(self):
+        store = simple_store(10, [(5, "2026-12-09", "active")])
+        self.assertEqual(hold(store, quantity=9).quantity, 9)
+        self.assertEqual(store.reservations["RS0001"].status, "expired")
+
+    def test_frame_16_cancel_active_hold(self):
+        store = simple_store(10, [(5, "2026-12-15", "active")])
+        self.assertEqual(cancel(store, "RS0001").status, "cancelled")
+        self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+
+if __name__ == "__main__":
+    unittest.main()
