@@ -1,0 +1,22 @@
+# Category Partition specification for
+# stock_control/reporting/audit.py::query_audit_log
+# (R8 Audit Log)
+# Run: TSLgenerator -s r8_audit_log.tsl
+
+Parameters:
+  Requesting user:
+    manager.
+    clerk.                       [error]
+    unknown.                     [error]
+
+  Filter:
+    none.
+    by action.
+    by date period.
+    unknown action.              [error]
+    wrong date.                  [error]
+
+Environments:
+  Audit log:
+    empty.                       [single]
+    has entries.
