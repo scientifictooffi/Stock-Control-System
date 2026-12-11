@@ -1,0 +1,27 @@
+# Category Partition specification for
+# stock_control/products/importer.py::import_products (P8)
+# Run: TSLgenerator -s p8_import_products.tsl
+
+Parameters:
+  File:
+    right headings.
+    file does not exist.         [error]
+    wrong headings.              [error]
+
+  Number of rows:
+    none.
+    one.                         [property has rows]
+    many.                        [property has rows, many]
+
+  Row:
+    valid.                       [if has rows]
+    rejected by the P1 checks.   [if has rows]
+
+  Duplicate:
+    no duplicate.                [if has rows]
+    sku already in the store.    [if has rows]
+    sku twice in the file.       [if many]
+
+  Cost column:
+    not in the file.             [if has rows]
+    in the file.                 [if has rows]
