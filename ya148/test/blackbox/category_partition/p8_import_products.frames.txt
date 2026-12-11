@@ -1,0 +1,11 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+The property 'has rows' is not defined.
+Quitting
+
