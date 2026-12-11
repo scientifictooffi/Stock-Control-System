@@ -1,0 +1,121 @@
+"""M7 reserve_stock - white-box: condition testing."""
+import unittest
+from bpt5.test.m7_fixtures import (
+    CHAIR, TABLE, TODAY, cancel, hold, simple_store)
+from stock_control.models import Product, Reservation
+from stock_control.movements.reservations import reserve_stock
+
+
+def two_product_store(sku, status):
+    store = simple_store(10)
+    store.products[TABLE] = Product(TABLE, "Table", "Furniture", 120.0,
+                                    quantity=10)
+    store.reservations["RS0001"] = Reservation(
+        "RS0001", sku, 10, "Ann", "2026-12-01", "2026-12-20", status)
+    return store
+
+
+class TestReserveStockConditionTesting(unittest.TestCase):
+
+    def test_d5_tt_not_active_and_ended(self):
+        store = simple_store(10, [(2, "2026-12-01", "cancelled")])
+        with self.assertRaises(ValueError):
+            cancel(store, "RS0001")
+
+    def test_d5_tf_not_active_still_live(self):
+        store = simple_store(10, [(2, "2026-12-20", "expired")])
+        with self.assertRaises(ValueError):
+            cancel(store, "RS0001")
+
+    def test_d5_ft_active_but_ended(self):
+        store = simple_store(10, [(2, "2026-12-10", "active")])
+        with self.assertRaises(ValueError):
+            cancel(store, "RS0001")
+
+    def test_d5_ff_active_and_live(self):
+        store = simple_store(10, [(2, "2026-12-11", "active")])
+        self.assertEqual(cancel(store, "RS0001").status, "cancelled")
+
+    def test_d7_whole_number_above_zero(self):
+        self.assertEqual(hold(simple_store(), quantity=3).quantity, 3)
+
+    def test_d7_int_not_bool_zero(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), quantity=0)
+
+    def test_d7_bool_true(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), quantity=True)
+
+    def test_d7_bool_false(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), quantity=False)
+
+    def test_d7_positive_float(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), quantity=3.0)
+
+    def test_d7_negative_float(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), quantity=-3.0)
+
+    def test_d8_t_not_text(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), customer=["Eve"])
+
+    def test_d8_ft_blank_text(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), customer="\t")
+
+    def test_d8_ff_named(self):
+        self.assertEqual(hold(simple_store(), customer="Eve").customer,
+                         "Eve")
+
+    def test_d9_true_and_false(self):
+        with self.assertRaises(ValueError):
+            hold(simple_store(), hold_days=-1)
+        self.assertEqual(hold(simple_store(), hold_days=1).expires_date,
+                         "2026-12-11")
+
+    def test_d10_tt_other_product_not_active(self):
+        store = two_product_store(TABLE, "cancelled")
+        self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+    def test_d10_tf_other_product_active(self):
+        store = two_product_store(TABLE, "active")
+        self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+    def test_d10_ft_same_product_not_active(self):
+        store = two_product_store(CHAIR, "cancelled")
+        self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+    def test_d10_ff_same_product_active(self):
+        store = two_product_store(CHAIR, "active")
+        with self.assertRaises(ValueError):
+            hold(store, quantity=1)
+
+    def test_d11_true_and_false(self):
+        ended = simple_store(10, [(10, "2026-12-10", "active")])
+        self.assertEqual(hold(ended, quantity=10).quantity, 10)
+        live = simple_store(10, [(10, "2026-12-11", "active")])
+        with self.assertRaises(ValueError):
+            hold(live, quantity=1)
+
+    def test_d12_true_and_false(self):
+        store = simple_store(10, [(4, "2026-12-20", "active")])
+        with self.assertRaises(ValueError):
+            hold(store, quantity=7)
+        self.assertEqual(hold(store, quantity=6).quantity, 6)
+
+    def test_d1_d3_d4_d6_true(self):
+        store = simple_store()
+        with self.assertRaises(ValueError):
+            reserve_stock(store, CHAIR, 1, "Eve", TODAY, action="x")
+        with self.assertRaises(KeyError):
+            cancel(store, "RS0001")
+        with self.assertRaises(KeyError):
+            hold(store, "NOPE")
+
+
+if __name__ == "__main__":
+    unittest.main()

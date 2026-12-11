@@ -1,0 +1,87 @@
+"""M7 reserve_stock - white-box: concolic testing (14 iterations)."""
+import unittest
+from stock_control.models import Product, Reservation
+from stock_control.movements.reservations import reserve_stock
+from stock_control.store import Store
+
+
+def make_store(expires="2026-12-12", status="active"):
+    store = Store()
+    store.products["CHR-0001"] = Product("CHR-0001", "Chair", "Furniture",
+                                         45.0, quantity=10)
+    if expires is not None:
+        store.reservations["RS0001"] = Reservation(
+            "RS0001", "CHR-0001", 3, "Ann", "2026-12-05", expires, status)
+    return store
+
+
+def create(store, quantity=2, customer="Eve", hold_days=7,
+           today="2026-12-10", sku="CHR-0001", action="create"):
+    return reserve_stock(store, sku, quantity, customer, today, hold_days,
+                         action)
+
+
+def cancel(store, rid="RS0001"):
+    return reserve_stock(store, None, None, None, "2026-12-10",
+                         action="cancel", reservation_id=rid)
+
+
+class TestReserveStockConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_input(self):
+        self.assertEqual("RS0002", create(make_store()).reservation_id)
+
+    def test_iteration_1_negate_d12_not_enough(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), quantity=8)
+
+    def test_iteration_2_negate_d11_hold_ended(self):
+        store = make_store("2026-12-09")
+        create(store, quantity=8)
+        self.assertEqual("expired", store.reservations["RS0001"].status)
+
+    def test_iteration_3_negate_d10_hold_not_active(self):
+        self.assertEqual(10, create(make_store(status="cancelled"),
+                                    quantity=10).quantity)
+
+    def test_iteration_4_negate_l1_entry_no_holds(self):
+        self.assertEqual("RS0001", create(make_store(None)).reservation_id)
+
+    def test_iteration_5_negate_d9_bad_hold_days(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), hold_days=0)
+
+    def test_iteration_6_negate_d8_bad_customer(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), customer="  ")
+
+    def test_iteration_7_negate_d7_bad_quantity(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), quantity=0)
+
+    def test_iteration_8_negate_d6_unknown_product(self):
+        with self.assertRaises(KeyError):
+            create(make_store(), sku="NOPE")
+
+    def test_iteration_9_negate_d3_cancel(self):
+        self.assertEqual("cancelled", cancel(make_store()).status)
+
+    def test_iteration_10_negate_d5_cannot_cancel(self):
+        with self.assertRaises(ValueError):
+            cancel(make_store(status="cancelled"))
+
+    def test_iteration_11_negate_d4_unknown_reservation(self):
+        with self.assertRaises(KeyError):
+            cancel(make_store(), "RS0009")
+
+    def test_iteration_12_negate_d2_bad_today(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), today="Thursday")
+
+    def test_iteration_13_negate_d1_bad_action(self):
+        with self.assertRaises(ValueError):
+            create(make_store(), action="delete")
+
+
+if __name__ == "__main__":
+    unittest.main()

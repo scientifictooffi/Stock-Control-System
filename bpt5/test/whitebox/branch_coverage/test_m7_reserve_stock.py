@@ -1,0 +1,63 @@
+"""M7 reserve_stock - white-box: branch coverage."""
+import unittest
+from bpt5.test.m7_fixtures import (
+    CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, make_store, simple_store)
+from stock_control.movements.reservations import reserve_stock
+
+
+class TestReserveStockBranchCoverage(unittest.TestCase):
+
+    def setUp(self):
+        self.store = make_store()
+
+    def test_branch_d1_true(self):
+        with self.assertRaises(ValueError):
+            reserve_stock(self.store, CHAIR, 1, "Eve", TODAY, action="")
+
+    def test_branch_d2_true(self):
+        with self.assertRaises(ValueError):
+            hold(self.store, today="tomorrow")
+
+    def test_branch_d3_true_d4_true(self):
+        with self.assertRaises(KeyError):
+            cancel(self.store, None)
+
+    def test_branch_d4_false_d5_true(self):
+        with self.assertRaises(ValueError):
+            cancel(self.store, "RS0002")
+
+    def test_branch_d5_false(self):
+        self.assertEqual(cancel(self.store, "RS0001").status, "cancelled")
+
+    def test_branch_d3_false_d6_true(self):
+        with self.assertRaises(KeyError):
+            hold(self.store, UNKNOWN_SKU)
+
+    def test_branch_d7_true(self):
+        with self.assertRaises(ValueError):
+            hold(self.store, quantity="2")
+
+    def test_branch_d8_true(self):
+        with self.assertRaises(ValueError):
+            hold(self.store, customer=None)
+
+    def test_branch_d9_true(self):
+        with self.assertRaises(ValueError):
+            hold(self.store, hold_days=-1)
+
+    def test_branch_l1_skip_l2_skip(self):
+        self.assertEqual(hold(simple_store(), quantity=10).quantity, 10)
+
+    def test_branch_d12_true(self):
+        with self.assertRaises(ValueError):
+            hold(self.store, quantity=9)
+
+    def test_branch_d10_d11_both_ways_l2_enter(self):
+        reservation = hold(self.store, quantity=7)
+        self.assertEqual(reservation.reservation_id, "RS0005")
+        self.assertEqual(self.store.reservations["RS0002"].status, "expired")
+        self.assertEqual(self.store.reservations["RS0001"].status, "active")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -156,8 +156,14 @@ def m6_check_expiry(store):
 
 
 def m7_reserve_stock(store):
+    action = ask("Action (create/cancel)", str, "create").lower()
+    if action == "cancel":
+        return reservations.reserve_stock(
+            store, None, None, None, today(), action="cancel",
+            reservation_id=ask("Reservation ID"))
     return reservations.reserve_stock(
-        store, ask("SKU"), ask("Quantity", int), ask("Customer"), today())
+        store, ask("SKU"), ask("Quantity", int), ask("Customer"), today(),
+        ask("Hold days", int, 7))
 
 
 def m8_process_return(store):

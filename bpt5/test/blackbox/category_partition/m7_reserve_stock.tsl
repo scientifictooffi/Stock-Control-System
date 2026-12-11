@@ -1,0 +1,53 @@
+Parameters:
+  Action:
+    create.                          [property Create]
+    cancel.                          [property Cancel]
+    unknown action.                  [error]
+
+  Today:
+    valid date.
+    invalid date.                    [error]
+
+  Product:
+    existing product.                [if Create]
+    unknown product.                 [if Create] [error]
+    not used.                        [if Cancel]
+
+  Quantity:
+    whole number above 0.            [if Create]
+    zero or negative.                [if Create] [error]
+    not a whole number.              [if Create] [error]
+    not used.                        [if Cancel]
+
+  Customer:
+    named.                           [if Create]
+    blank.                           [if Create] [error]
+    not used.                        [if Cancel]
+
+  Hold days:
+    whole number above 0.            [if Create]
+    zero or negative.                [if Create] [error]
+    not used.                        [if Cancel]
+
+  Free stock:
+    more than requested.             [if Create]
+    equal to requested.              [if Create] [single]
+    less than requested.             [if Create] [error]
+    not used.                        [if Cancel]
+
+  Other holds:
+    none.                            [if Create]
+    still active.                    [if Create]
+    ended.                           [if Create]
+    not used.                        [if Cancel]
+
+  Reservation:
+    active hold.                     [if Cancel]
+    unknown id.                      [if Cancel] [error]
+    already cancelled.               [if Cancel] [error]
+    already ended.                   [if Cancel] [error]
+    not used.                        [if Create]
+
+Environment:
+  Store:
+    chair with 10 in stock.
