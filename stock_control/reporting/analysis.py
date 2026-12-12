@@ -1,20 +1,60 @@
 import math
 from datetime import date
 
-from stock_control.store import Store
 
-
-def abc_classify(store, yearly_sales):
-    """R5 (Member 4): As David, I want products grouped A, B or C by value so
-    that we keep a closer eye on expensive items.
+def abc_classify(store, yearly_sales, a_limit=80, b_limit=15):
+    """R5 (Member 4): As a business owner, I want products classified as A, B
+    or C by sales value so that I can keep a closer eye on high-value items.
 
     Rules:
         1. Ranked by yearly sales value
         2. Top 80% of value = A, next 15% = B, rest = C
         3. Unused items = C
         4. Empty list handled
+
+    Returns one line per product, highest sales value first.
+    Raises ValueError for wrong limits or a wrong sales number.
     """
-    raise NotImplementedError("R5 abc_classify is not implemented yet")
+    if not _number_above_zero(a_limit) or not _number_above_zero(b_limit):
+        raise ValueError("limits must be numbers above 0")
+    if a_limit + b_limit > 100:
+        raise ValueError("limits cannot add up to more than 100")
+    lines = []
+    for sku in sorted(store.products):
+        sold = yearly_sales.get(sku, 0)
+        if not _number_zero_or_more(sold):
+            raise ValueError(f"sales for {sku} must be a number 0 or more")
+        product = store.products[sku]
+        lines.append({"sku": sku, "name": product.name,
+                      "sales_value": round(sold * product.price, 2)})
+    # Rule 1: ranked by yearly sales value
+    lines.sort(key=lambda line: line["sales_value"], reverse=True)
+    total = sum(line["sales_value"] for line in lines)
+    before = 0
+    for line in lines:
+        # Rule 3: unused items = C
+        if line["sales_value"] == 0:
+            line["class"] = "C"
+        # Rule 2: top 80% = A, next 15% = B, rest = C
+        elif before / total * 100 < a_limit:
+            line["class"] = "A"
+        elif before / total * 100 < a_limit + b_limit:
+            line["class"] = "B"
+        else:
+            line["class"] = "C"
+        before += line["sales_value"]
+    # Rule 4: an empty store gives an empty list
+    return lines
+
+
+def _number_above_zero(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and value > 0)
+
+
+def _number_zero_or_more(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and value >= 0)
 
 
 def _check_date(value, name):

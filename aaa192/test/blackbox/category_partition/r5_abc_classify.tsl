@@ -1,0 +1,21 @@
+# Category Partition specification for
+# stock_control/reporting/analysis.py::abc_classify
+# (R5 ABC Stock Classification)
+# Run: TSLgenerator -s r5_abc_classify.tsl
+
+Parameters:
+  Limits:
+    default.
+    changed.
+    not above 0.                 [error]
+    add up to more than 100.     [error]
+
+  Yearly sales:
+    some products sold.
+    nothing sold.                [single]
+    negative number.             [error]
+
+Environments:
+  Products:
+    none.                        [single]
+    several.
