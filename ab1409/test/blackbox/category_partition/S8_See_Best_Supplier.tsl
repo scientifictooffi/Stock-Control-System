@@ -1,0 +1,3 @@
+# S8 categories: product existing/missing; quantity valid/invalid;
+# supplier links none/active/suspended-only/mixed; rating history <3 or >=3.
+# Expected outcomes: result, KeyError, or ValueError.
