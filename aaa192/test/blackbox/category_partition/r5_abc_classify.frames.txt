@@ -1,0 +1,42 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Limits :  not above 0
+
+
+Test Case 2  		<error>
+   Limits :  add up to more than 100
+
+
+Test Case 3  		<single>
+   Yearly sales :  nothing sold
+
+
+Test Case 4  		<error>
+   Yearly sales :  negative number
+
+
+Test Case 5  		<single>
+   Products :  none
+
+
+Test Case 6  		(Key = 1.1.2.)
+   Limits       :  default
+   Yearly sales :  some products sold
+   Products     :  several
+
+
+Test Case 7  		(Key = 2.1.2.)
+   Limits       :  changed
+   Yearly sales :  some products sold
+   Products     :  several
+
+
+	7 test frames generated and written to the standard output
+
