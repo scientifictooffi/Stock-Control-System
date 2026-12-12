@@ -106,7 +106,7 @@ def p8_import_products(store):
 def p9_convert_quantity(store):
     return units.convert_quantity(
         store, ask("SKU"), ask("Quantity", int),
-        ask("From unit (single/box)"), ask("To unit (single/box)"))
+        ask("From unit (each/box)"), ask("To unit (each/box)"))
 
 
 def m1_receive_stock(store):
