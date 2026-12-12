@@ -1,0 +1,29 @@
+# Category Partition specification for
+# stock_control/products/units.py::convert_quantity (P9)
+# Run: TSLgenerator -s p9_convert_quantity.tsl
+
+Parameters:
+  Product:
+    in the store.
+    not in the store.            [error]
+
+  Box size:
+    1.                           [property set]
+    2 or more.                   [property set, bigger]
+    not set (0).                 [error]
+
+  From unit:
+    each.
+    box.
+    not a unit.                  [error]
+
+  To unit:
+    each.
+    box.
+    not a unit.                  [error]
+
+  Quantity:
+    exact multiple of the box size.        [if set]
+    not a multiple of the box size.        [if bigger]
+    zero or less.                          [error]
+    not a whole number.                    [error]

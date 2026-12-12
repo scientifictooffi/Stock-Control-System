@@ -1,0 +1,130 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Product :  not in the store
+
+
+Test Case 2  		<error>
+   Box size :  not set (0)
+
+
+Test Case 3  		<error>
+   From unit :  not a unit
+
+
+Test Case 4  		<error>
+   To unit :  not a unit
+
+
+Test Case 5  		<error>
+   Quantity :  zero or less
+
+
+Test Case 6  		<error>
+   Quantity :  not a whole number
+
+
+Test Case 7  		(Key = 1.1.1.1.1.)
+   Product    :  in the store
+   Box size   :  1
+   From unit  :  each
+   To unit    :  each
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 8  		(Key = 1.1.1.2.1.)
+   Product    :  in the store
+   Box size   :  1
+   From unit  :  each
+   To unit    :  box
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 9  		(Key = 1.1.2.1.1.)
+   Product    :  in the store
+   Box size   :  1
+   From unit  :  box
+   To unit    :  each
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 10 		(Key = 1.1.2.2.1.)
+   Product    :  in the store
+   Box size   :  1
+   From unit  :  box
+   To unit    :  box
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 11 		(Key = 1.2.1.1.1.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  each
+   To unit    :  each
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 12 		(Key = 1.2.1.1.2.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  each
+   To unit    :  each
+   Quantity   :  not a multiple of the box size
+
+
+Test Case 13 		(Key = 1.2.1.2.1.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  each
+   To unit    :  box
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 14 		(Key = 1.2.1.2.2.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  each
+   To unit    :  box
+   Quantity   :  not a multiple of the box size
+
+
+Test Case 15 		(Key = 1.2.2.1.1.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  box
+   To unit    :  each
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 16 		(Key = 1.2.2.1.2.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  box
+   To unit    :  each
+   Quantity   :  not a multiple of the box size
+
+
+Test Case 17 		(Key = 1.2.2.2.1.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  box
+   To unit    :  box
+   Quantity   :  exact multiple of the box size
+
+
+Test Case 18 		(Key = 1.2.2.2.2.)
+   Product    :  in the store
+   Box size   :  2 or more
+   From unit  :  box
+   To unit    :  box
+   Quantity   :  not a multiple of the box size
+
+
+	18 test frames generated and written to the standard output
+
