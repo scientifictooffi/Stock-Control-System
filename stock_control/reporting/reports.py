@@ -1,4 +1,4 @@
-from stock_control.store import Store
+from datetime import date
 
 
 GROUP_OPTIONS = ("product", "warehouse")
@@ -60,14 +60,58 @@ def stock_level_report(store, group_by='product', category=None):
     return lines
 
 
+def _check_date(value, name):
+    try:
+        checked = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        checked = None
+    if checked is None or checked.isoformat() != value:
+        raise ValueError(f"{name} must be a date in YYYY-MM-DD format")
+    return checked
+
+
+def _whole_above_zero(value):
+    return (isinstance(value, int) and not isinstance(value, bool)
+            and value > 0)
+
+
 def slow_moving_report(store, today, days=90, slow_threshold=5):
-    """R7 (Member 4): As Alex, I want a list of items that are not selling so
-    that we can put them on offer.
+    """R7 (Member 4): As a warehouse manager, I want a list of items that are
+    not selling so that I can put them on offer.
 
     Rules:
         1. No sales in 90+ days = not moving
         2. Very few sales in 90 days = slow
         3. Otherwise active
         4. Limits can be changed but must be above 0
+
+    Returns one line per product (archived products left out), sorted by SKU.
+    Raises ValueError for a wrong date or a limit that is not above 0.
     """
-    raise NotImplementedError("R7 slow_moving_report is not implemented yet")
+    today_date = _check_date(today, "today")
+    # Rule 4: limits can be changed but must be above 0
+    if not _whole_above_zero(days) or not _whole_above_zero(slow_threshold):
+        raise ValueError("limits must be whole numbers above 0")
+    lines = []
+    for sku in sorted(store.products):
+        product = store.products[sku]
+        if product.status == "archived":
+            continue
+        sold = 0
+        for movement in store.movements:
+            if movement.sku == sku and movement.movement_type == "issue":
+                age = (today_date - date.fromisoformat(movement.date)).days
+                if 0 <= age < days:
+                    sold += movement.quantity
+        # Rule 1: no sales in 90+ days = not moving
+        if sold == 0:
+            status = "not moving"
+        # Rule 2: very few sales in 90 days = slow
+        elif sold < slow_threshold:
+            status = "slow"
+        # Rule 3: otherwise active
+        else:
+            status = "active"
+        lines.append({"sku": sku, "name": product.name, "sold": sold,
+                      "status": status})
+    return lines
