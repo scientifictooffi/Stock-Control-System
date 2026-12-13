@@ -1,0 +1,64 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Today :  wrong format
+
+
+Test Case 2  		<error>
+   Limits :  not above 0
+
+
+Test Case 3  		<single>
+   Products :  none
+
+
+Test Case 4  		(Key = 1.1.1.2.)
+   Today               :  a date
+   Limits              :  default
+   Sales in the period :  none
+   Products            :  one
+
+
+Test Case 5  		(Key = 1.1.2.2.)
+   Today               :  a date
+   Limits              :  default
+   Sales in the period :  below the slow limit
+   Products            :  one
+
+
+Test Case 6  		(Key = 1.1.3.2.)
+   Today               :  a date
+   Limits              :  default
+   Sales in the period :  at or above the slow limit
+   Products            :  one
+
+
+Test Case 7  		(Key = 1.2.1.2.)
+   Today               :  a date
+   Limits              :  changed
+   Sales in the period :  none
+   Products            :  one
+
+
+Test Case 8  		(Key = 1.2.2.2.)
+   Today               :  a date
+   Limits              :  changed
+   Sales in the period :  below the slow limit
+   Products            :  one
+
+
+Test Case 9  		(Key = 1.2.3.2.)
+   Today               :  a date
+   Limits              :  changed
+   Sales in the period :  at or above the slow limit
+   Products            :  one
+
+
+	9 test frames generated and written to the standard output
+

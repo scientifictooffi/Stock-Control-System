@@ -1,0 +1,24 @@
+# Category Partition specification for
+# stock_control/reporting/reports.py::slow_moving_report
+# (R7 Slow-Moving Stock Report)
+# Run: TSLgenerator -s r7_slow_moving_report.tsl
+
+Parameters:
+  Today:
+    a date.
+    wrong format.                [error]
+
+  Limits:
+    default.
+    changed.
+    not above 0.                 [error]
+
+Environments:
+  Sales in the period:
+    none.
+    below the slow limit.
+    at or above the slow limit.
+
+  Products:
+    none.                        [single]
+    one.
