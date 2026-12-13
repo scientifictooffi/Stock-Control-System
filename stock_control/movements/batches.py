@@ -4,8 +4,8 @@ from stock_control.store import Store
 
 
 def check_expiry(store: Store, today, days):
-    """M6 (Member 2): As Alex, I want to see which items are close to their
-    use-by date so that we sell them before they go off.
+    """M6 (Member 2): As a warehouse manager, I want to see which batches are
+    close to their use-by date so that I can sell them before they expire.
 
     Rules:
         1. Shows batches expiring within N days

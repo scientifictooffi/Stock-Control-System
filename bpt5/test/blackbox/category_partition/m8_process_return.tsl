@@ -1,0 +1,47 @@
+Parameters:
+  Product:
+    existing product.
+    unknown product.                 [error]
+
+  Warehouse:
+    existing warehouse.
+    unknown warehouse.               [error]
+
+  Quantity returned:
+    whole number above 0.
+    zero or negative.                [error]
+    not a whole number.              [error]
+
+  Quantity bought:
+    whole number above 0.
+    zero or negative.                [error]
+
+  Returned against bought:
+    less than bought.
+    equal to bought.                 [single]
+    more than bought.                [error]
+
+  Condition:
+    good.                            [property Good]
+    damaged.
+    unknown condition.               [error]
+
+  Dates:
+    valid dates.
+    invalid date.                    [error]
+
+  Days since sale:
+    same day.
+    within 30 days.
+    exactly 30 days.                 [single]
+    more than 30 days.               [error]
+    before the sale.                 [error]
+
+  Stock record in warehouse:
+    has a record.                    [if Good]
+    no record.                       [if Good]
+    not used.                        [if !Good]
+
+Environment:
+  Store:
+    drill with 15 in MAIN and 5 in NORTH.

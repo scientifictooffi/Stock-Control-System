@@ -4,8 +4,8 @@ from stock_control.store import Store
 def get_movements(
         store, sku=None, warehouse=None, movement_type=None, start_date=None,
         end_date=None):
-    """M9 (Member 2): As Alex, I want to see the history of a product's stock
-    so that I can find out where items went.
+    """M9 (Member 2): As a warehouse manager, I want to view the movement
+    history of a product's stock so that I can trace where items have gone.
 
     Rules:
         1. Filter by product, warehouse, type and dates

@@ -4,8 +4,9 @@ TOLERANCE_PERCENT = 2
 
 
 def reconcile_count(store: Store, counted, warehouse, date):
-    """M5 (Member 2): As Alex, I want to enter our stock count and compare it
-    with the system so that I can spot mistakes.
+    """M5 (Member 2): As a warehouse manager, I want to enter a physical stock
+    count and compare it with the system so that I can spot and correct
+    stock errors.
 
     Rules:
         1. Difference = counted minus system
