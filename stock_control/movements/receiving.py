@@ -21,8 +21,8 @@ def _parse_date(value, field_name):
 def receive_stock(
         store: Store, sku, quantity, warehouse, date, use_by_date=None,
         user=''):
-    """M1 (Member 2): As Alex, I want to record a delivery when it arrives so
-    that the new stock shows up straight away.
+    """M1 (Member 2): As a warehouse manager, I want to record a delivery when
+    it arrives so that I can see the new stock in the system straight away.
 
     Rules:
         1. Product exists and is active

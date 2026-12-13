@@ -10,8 +10,8 @@ def _use_by_order(batch):
 def issue_stock(
         store: Store, sku, quantity, warehouse, date, allow_partial=False,
         user=''):
-    """M2 (Member 2): As Christen, I want to record items that are sold or sent
-    out so that the stock count stays correct.
+    """M2 (Member 2): As a trade counter assistant, I want to record items that
+    are sold or sent out so that I can keep the stock count correct.
 
     Rules:
         1. Quantity is more than 0

@@ -9,8 +9,9 @@ APPROVAL_VALUE = 500
 def adjust_stock(
         store: Store, sku, quantity_change, reason, warehouse, date,
         approved_by=None, user=''):
-    """M3 (Member 2): As Alex, I want to record broken or missing items with a
-    reason so that the numbers stay honest.
+    """M3 (Member 2): As a warehouse manager, I want to record damaged or
+    missing items with a reason so that I can keep the stock figures
+    accurate.
 
     Rules:
         1. Reason must be damaged, lost or count error
