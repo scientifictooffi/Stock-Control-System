@@ -87,6 +87,7 @@ def slow_moving_report(store, today, days=90, slow_threshold=5):
 
     Returns one line per product (archived products left out), sorted by SKU.
     Raises ValueError for a wrong date or a limit that is not above 0.
+    A sale exactly 90 days old is not counted (rule 1: 90+ days).
     """
     today_date = _check_date(today, "today")
     # Rule 4: limits can be changed but must be above 0
