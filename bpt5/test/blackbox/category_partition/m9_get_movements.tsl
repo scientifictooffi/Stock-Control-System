@@ -1,0 +1,35 @@
+Parameters:
+  History:
+    has movements.
+    empty.                           [single]
+
+  Product filter:
+    not given.
+    given.
+
+  Warehouse filter:
+    not given.
+    existing warehouse.              [single]
+    unknown warehouse.               [error]
+
+  Type filter:
+    not given.
+    given.                           [single]
+    blank.                           [error]
+
+  Date range:
+    none.
+    start only.
+    end only.
+    start before end.
+    start equal to end.              [single]
+    start after end.                 [error]
+    invalid date.                    [error]
+
+  Result:
+    some movements match.
+    nothing matches.                 [error]
+
+Environment:
+  Store:
+    MAIN and NORTH warehouses with seven movements.

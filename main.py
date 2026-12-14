@@ -174,7 +174,12 @@ def m8_process_return(store):
 
 
 def m9_get_movements(store):
-    return history.get_movements(store, ask("SKU", str, "") or None)
+    return history.get_movements(
+        store, ask("SKU (blank for all)", str, "") or None,
+        ask("Warehouse (blank for all)", str, "") or None,
+        ask("Type (blank for all)", str, "") or None,
+        ask("Start date YYYY-MM-DD (blank for none)", str, "") or None,
+        ask("End date YYYY-MM-DD (blank for none)", str, "") or None)
 
 
 def s1_save_supplier(store):
