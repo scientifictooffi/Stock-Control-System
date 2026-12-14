@@ -1,0 +1,3 @@
+# S9 categories: supplier existing/missing; deliveries 0/1/2/3+;
+# on-time count zero/some/all/greater than total; rejected count zero/some/high.
+# Expected: not rated yet / A / B / C / D / KeyError / ValueError.
