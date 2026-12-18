@@ -1,0 +1,2 @@
+# S2 categories: product/supplier existing or missing; product and supplier active/inactive; price positive/zero/negative/bool/infinite; lead time 1/90/outside range/non-whole/bool; pack size 1/greater than 1/invalid; preferred True/False/non-bool; preferred conflict; new link / existing link update.
+# Expected: saved ProductSupplier / KeyError / ValueError; invalid calls do not mutate.
