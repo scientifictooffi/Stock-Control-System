@@ -1,3 +1,5 @@
+"""P5 manage_category - white-box: statement coverage
+(Lecture 9, coverage.py)."""
 import unittest
 
 from stock_control.models import Category, Product

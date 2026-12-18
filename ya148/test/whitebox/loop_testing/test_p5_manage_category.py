@@ -1,3 +1,4 @@
+"""P5 manage_category - white-box: loop testing (Lecture 9)."""
 import unittest
 
 from stock_control.models import Category, Product

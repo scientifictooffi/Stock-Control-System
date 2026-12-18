@@ -1,3 +1,4 @@
+"""P2 update_product - white-box: concolic testing (Lecture 11, research)."""
 import unittest
 
 from stock_control.models import Category, Movement, Product

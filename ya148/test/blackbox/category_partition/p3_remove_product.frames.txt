@@ -1,0 +1,82 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Product :  unknown sku
+
+
+Test Case 2  		<error>
+   Purchase order :  open order
+
+
+Test Case 3  		(Key = 1.1.1.1.1.)
+   Product        :  existing
+   Stock          :  zero
+   History        :  no movements
+   Purchase order :  none
+   Store          :  category Plumbing present
+
+
+Test Case 4  		(Key = 1.1.1.2.1.)
+   Product        :  existing
+   Stock          :  zero
+   History        :  no movements
+   Purchase order :  closed order
+   Store          :  category Plumbing present
+
+
+Test Case 5  		(Key = 1.1.2.1.1.)
+   Product        :  existing
+   Stock          :  zero
+   History        :  has movements
+   Purchase order :  none
+   Store          :  category Plumbing present
+
+
+Test Case 6  		(Key = 1.1.2.2.1.)
+   Product        :  existing
+   Stock          :  zero
+   History        :  has movements
+   Purchase order :  closed order
+   Store          :  category Plumbing present
+
+
+Test Case 7  		(Key = 1.2.1.1.1.)
+   Product        :  existing
+   Stock          :  more than 0
+   History        :  no movements
+   Purchase order :  none
+   Store          :  category Plumbing present
+
+
+Test Case 8  		(Key = 1.2.1.2.1.)
+   Product        :  existing
+   Stock          :  more than 0
+   History        :  no movements
+   Purchase order :  closed order
+   Store          :  category Plumbing present
+
+
+Test Case 9  		(Key = 1.2.2.1.1.)
+   Product        :  existing
+   Stock          :  more than 0
+   History        :  has movements
+   Purchase order :  none
+   Store          :  category Plumbing present
+
+
+Test Case 10 		(Key = 1.2.2.2.1.)
+   Product        :  existing
+   Stock          :  more than 0
+   History        :  has movements
+   Purchase order :  closed order
+   Store          :  category Plumbing present
+
+
+	10 test frames generated and written to the standard output
+

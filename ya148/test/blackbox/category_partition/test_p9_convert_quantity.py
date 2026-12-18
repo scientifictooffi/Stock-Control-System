@@ -1,3 +1,5 @@
+"""P9 convert_quantity - black-box: category partition
+(Lab 8, TSLGenerator)."""
 import unittest
 
 from stock_control.models import Product

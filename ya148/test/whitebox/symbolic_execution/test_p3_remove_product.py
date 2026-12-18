@@ -1,3 +1,4 @@
+"""P3 remove_product - white-box: symbolic execution (Lecture 11, research)."""
 import unittest
 
 from stock_control.models import (Category, Movement, OrderLine, Product,

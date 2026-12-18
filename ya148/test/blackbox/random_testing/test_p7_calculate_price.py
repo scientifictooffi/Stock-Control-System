@@ -1,3 +1,4 @@
+"""P7 calculate_price - black-box: random testing (Lecture 9, Lab 9)."""
 import random
 import unittest
 
@@ -27,7 +28,6 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
         return calculate_price(make_store(), sku, quantity, today)
     return calculate_price(make_store(), sku, quantity, today, offer, start,
                            end)
-
 
 
 SEED = 7007
@@ -70,4 +70,3 @@ class TestCalculatePriceRandom(unittest.TestCase):
                 price("BLT-0001", -rng.randint(0, 50))
             with self.assertRaises(ValueError):
                 price(f"X{rng.randint(0, 999):03d}", 5)
-

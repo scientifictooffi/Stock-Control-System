@@ -1,3 +1,4 @@
+"""P7 calculate_price - white-box: path coverage (Lecture 9, basis paths)."""
 import unittest
 
 from stock_control.models import Product

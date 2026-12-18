@@ -1,3 +1,4 @@
+"""P4 search_products - black-box: random testing (Lecture 9, Lab 9)."""
 import random
 import string
 import unittest

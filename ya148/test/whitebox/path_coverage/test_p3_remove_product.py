@@ -1,3 +1,4 @@
+"""P3 remove_product - white-box: path coverage (Lecture 9, basis paths)."""
 import unittest
 
 from stock_control.models import (Category, Movement, OrderLine, Product,

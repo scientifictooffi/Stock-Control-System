@@ -1,3 +1,4 @@
+"""P8 import_products - white-box: path coverage (Lecture 9, basis paths)."""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os

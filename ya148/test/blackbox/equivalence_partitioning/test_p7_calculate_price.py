@@ -1,3 +1,5 @@
+"""P7 calculate_price - black-box: equivalence partitioning
+(Lecture 8, Lab 8)."""
 import unittest
 
 from stock_control.models import Product
@@ -26,7 +28,6 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
         return calculate_price(make_store(), sku, quantity, today)
     return calculate_price(make_store(), sku, quantity, today, offer, start,
                            end)
-
 
 
 class TestCalculatePriceEquivalencePartitioning(unittest.TestCase):
@@ -66,4 +67,3 @@ class TestCalculatePriceEquivalencePartitioning(unittest.TestCase):
 
     def test_price_never_below_cost(self):
         self.assertEqual(9.8, price("NUT-0001", 50))
-

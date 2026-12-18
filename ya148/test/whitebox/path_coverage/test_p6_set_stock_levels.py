@@ -1,3 +1,4 @@
+"""P6 set_stock_levels - white-box: path coverage (Lecture 9, basis paths)."""
 import unittest
 
 from stock_control.models import Product

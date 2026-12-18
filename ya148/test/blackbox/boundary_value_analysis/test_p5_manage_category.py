@@ -1,3 +1,5 @@
+"""P5 manage_category - black-box: boundary value analysis
+(Lecture 8, Lab 8)."""
 import unittest
 
 from stock_control.models import Category, Product

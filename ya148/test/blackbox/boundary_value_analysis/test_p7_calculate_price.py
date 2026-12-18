@@ -1,3 +1,5 @@
+"""P7 calculate_price - black-box: boundary value analysis
+(Lecture 8, Lab 8)."""
 import unittest
 
 from stock_control.models import Product
@@ -26,7 +28,6 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
         return calculate_price(make_store(), sku, quantity, today)
     return calculate_price(make_store(), sku, quantity, today, offer, start,
                            end)
-
 
 
 class TestCalculatePriceBoundaries(unittest.TestCase):
@@ -81,4 +82,3 @@ class TestCalculatePriceBoundaries(unittest.TestCase):
 
     def test_price_just_above_cost(self):
         self.assertEqual(8.5, price("BOX-0001", 1, 8.5))
-

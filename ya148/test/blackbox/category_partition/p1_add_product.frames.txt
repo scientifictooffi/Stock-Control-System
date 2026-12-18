@@ -1,0 +1,78 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   SKU :  wrong format
+
+
+Test Case 2  		<error>
+   SKU :  already used
+
+
+Test Case 3  		<error>
+   Name :  blank
+
+
+Test Case 4  		<error>
+   Price :  zero
+
+
+Test Case 5  		<error>
+   Price :  negative
+
+
+Test Case 6  		<error>
+   Quantity :  negative
+
+
+Test Case 7  		<error>
+   Category :  unknown category
+
+
+Test Case 8  		(Key = 1.1.1.1.1.1.1.)
+   SKU         :  new, right format
+   Name        :  filled in
+   Price       :  more than 0
+   Quantity    :  zero
+   Cost        :  not given
+   Category    :  existing category
+   Store       :  category Plumbing and product PIP-0001 present
+
+
+Test Case 9  		(Key = 1.1.1.1.2.1.1.)
+   SKU         :  new, right format
+   Name        :  filled in
+   Price       :  more than 0
+   Quantity    :  zero
+   Cost        :  given
+   Category    :  existing category
+   Store       :  category Plumbing and product PIP-0001 present
+
+
+Test Case 10 		(Key = 1.1.1.2.1.1.1.)
+   SKU         :  new, right format
+   Name        :  filled in
+   Price       :  more than 0
+   Quantity    :  more than 0
+   Cost        :  not given
+   Category    :  existing category
+   Store       :  category Plumbing and product PIP-0001 present
+
+
+Test Case 11 		(Key = 1.1.1.2.2.1.1.)
+   SKU         :  new, right format
+   Name        :  filled in
+   Price       :  more than 0
+   Quantity    :  more than 0
+   Cost        :  given
+   Category    :  existing category
+   Store       :  category Plumbing and product PIP-0001 present
+
+
+	11 test frames generated and written to the standard output
+

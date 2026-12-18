@@ -1,3 +1,5 @@
+"""P6 set_stock_levels - black-box: category partition
+(Lab 8, TSLGenerator)."""
 import unittest
 
 from stock_control.models import Product

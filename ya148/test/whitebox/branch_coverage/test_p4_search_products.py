@@ -1,3 +1,4 @@
+"""P4 search_products - white-box: branch coverage (Lecture 9, coverage.py)."""
 import unittest
 
 from stock_control.models import Category, Product

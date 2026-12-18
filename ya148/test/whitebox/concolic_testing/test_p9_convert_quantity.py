@@ -1,3 +1,4 @@
+"""P9 convert_quantity - white-box: concolic testing (Lecture 11, research)."""
 import unittest
 
 from stock_control.models import Product

@@ -1,0 +1,35 @@
+# Category Partition specification for
+# stock_control/products/catalogue.py::add_product (P1)
+# Run: TSLgenerator -s p1_add_product.tsl
+
+Parameters:
+  SKU:
+    new, right format.
+    wrong format.                [error]
+    already used.                [error]
+
+  Name:
+    filled in.
+    blank.                       [error]
+
+  Price:
+    more than 0.
+    zero.                        [error]
+    negative.                    [error]
+
+  Quantity:
+    zero.
+    more than 0.
+    negative.                    [error]
+
+  Cost:
+    not given.
+    given.
+
+  Category:
+    existing category.
+    unknown category.            [error]
+
+Environment:
+  Store:
+    category Plumbing and product PIP-0001 present.

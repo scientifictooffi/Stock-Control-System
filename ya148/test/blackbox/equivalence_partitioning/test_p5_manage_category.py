@@ -1,3 +1,5 @@
+"""P5 manage_category - black-box: equivalence partitioning
+(Lecture 8, Lab 8)."""
 import unittest
 
 from stock_control.models import Category, Product
@@ -109,6 +111,18 @@ class TestManageCategoryEquivalencePartitioning(unittest.TestCase):
     def test_delete_category_with_children(self):
         with self.assertRaises(ValueError):
             manage_category(make_store(), "delete", "Tools")
+
+    def test_add_inside_itself_gives_rule_2_message(self):
+        # found by mutation testing: only the exception type was checked
+        with self.assertRaisesRegex(ValueError, "inside itself"):
+            manage_category(make_store(), "add", "Tools", parent="tools")
+
+    def test_move_to_current_parent_is_allowed(self):
+        # found by mutation testing: the category must ignore itself in
+        # the duplicate check for its own parent
+        store = make_store()
+        cat = manage_category(store, "move", "Drills", "Tools")
+        self.assertEqual("Tools", cat.parent)
 
 
 if __name__ == "__main__":

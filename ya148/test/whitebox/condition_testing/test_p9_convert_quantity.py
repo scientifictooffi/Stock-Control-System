@@ -1,3 +1,4 @@
+"""P9 convert_quantity - white-box: condition testing (Lecture 9)."""
 import unittest
 
 from stock_control.models import Product

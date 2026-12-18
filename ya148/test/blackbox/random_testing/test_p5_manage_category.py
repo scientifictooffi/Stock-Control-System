@@ -1,3 +1,4 @@
+"""P5 manage_category - black-box: random testing (Lecture 9, Lab 9)."""
 import random
 import unittest
 

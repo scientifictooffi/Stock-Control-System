@@ -1,3 +1,4 @@
+"""P1 add_product - black-box: random testing (Lecture 9, Lab 9)."""
 import random
 import string
 import unittest
