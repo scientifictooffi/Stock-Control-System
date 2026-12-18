@@ -1,3 +1,4 @@
+"""P7 calculate_price - white-box: loop testing (Lecture 9)."""
 import unittest
 
 from stock_control.models import Product

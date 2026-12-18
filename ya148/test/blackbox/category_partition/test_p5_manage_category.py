@@ -1,3 +1,4 @@
+"""P5 manage_category - black-box: category partition (Lab 8, TSLGenerator)."""
 import unittest
 
 from stock_control.models import Category, Product

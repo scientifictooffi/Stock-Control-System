@@ -1,3 +1,5 @@
+"""P7 calculate_price - white-box: statement coverage
+(Lecture 9, coverage.py)."""
 import unittest
 
 from stock_control.models import Product

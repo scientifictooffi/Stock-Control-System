@@ -1,3 +1,5 @@
+"""P6 set_stock_levels - white-box: symbolic execution
+(Lecture 11, research)."""
 import unittest
 
 from stock_control.models import Product

@@ -1,3 +1,5 @@
+"""P8 import_products - white-box: statement coverage
+(Lecture 9, coverage.py)."""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os

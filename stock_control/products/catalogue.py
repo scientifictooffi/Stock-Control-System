@@ -3,6 +3,12 @@ import re
 from stock_control.models import Product
 from stock_control.store import Store
 
+# re.compile once at import, then pattern.match() checks the SKU format:
+# https://docs.python.org/3/library/re.html#re.compile
+# str.strip() removes the spaces around a typed name:
+# https://docs.python.org/3/library/stdtypes.html#str.strip
+# setattr() updates a dataclass field by its name:
+# https://docs.python.org/3/library/functions.html#setattr
 SKU_PATTERN = re.compile(r"^[A-Z]{3}-[0-9]{4}$")
 EDITABLE_FIELDS = ("sku", "name", "category", "price", "cost")
 CLOSED_ORDER_STATUSES = ("received", "cancelled", "closed")
@@ -56,8 +62,8 @@ def _check_change(store, product, field, value):
 
 def add_product(
         store, sku, name, category, price, quantity=0, cost=0.0, user=''):
-    """P1 (Member 1): As Alex, the depot manager, I want to add a new product
-    so that we can start selling it.
+    """P1 (Member 1): As a depot manager, I want to add a new product so
+    that we can start selling it.
 
     Rules:
         1. SKU is in the right format (ABC-0001) and not already used
@@ -87,8 +93,8 @@ def add_product(
 
 
 def update_product(store, sku, changes, user=''):
-    """P2 (Member 1): As Alex, I want to edit a product's details so that I can
-    fix a wrong price or name.
+    """P2 (Member 1): As a depot manager, I want to edit a product's details
+    so that I can fix a wrong price or name.
 
     Rules:
         1. Product must exist
@@ -117,8 +123,8 @@ def update_product(store, sku, changes, user=''):
 
 
 def remove_product(store, sku, user=''):
-    """P3 (Member 1): As Alex, I want to remove products we no longer sell so
-    that staff stop offering them.
+    """P3 (Member 1): As a depot manager, I want to remove products we no
+    longer sell so that staff stop offering them.
 
     Rules:
         1. Delete only if stock is 0 and it has no history

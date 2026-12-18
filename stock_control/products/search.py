@@ -1,5 +1,9 @@
 from stock_control.store import Store
 
+# "in" on a lower-cased name gives the partial, case-insensitive match:
+# https://docs.python.org/3/library/stdtypes.html#str.lower
+# sorted() with a key function orders the results by name:
+# https://docs.python.org/3/howto/sorting.html#key-functions
 AVAILABILITY = ("in_stock", "low", "out")
 
 

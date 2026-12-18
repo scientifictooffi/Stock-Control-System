@@ -1,0 +1,25 @@
+# Category Partition specification for
+# stock_control/products/catalogue.py::remove_product (P3)
+# Run: TSLgenerator -s p3_remove_product.tsl
+
+Parameters:
+  Product:
+    existing.
+    unknown sku.                 [error]
+
+  Stock:
+    zero.
+    more than 0.
+
+  History:
+    no movements.
+    has movements.
+
+  Purchase order:
+    none.
+    closed order.
+    open order.                  [error]
+
+Environment:
+  Store:
+    category Plumbing present.

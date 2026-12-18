@@ -1,3 +1,4 @@
+"""P6 set_stock_levels - black-box: random testing (Lecture 9, Lab 9)."""
 import random
 import unittest
 

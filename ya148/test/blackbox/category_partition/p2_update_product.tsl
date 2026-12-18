@@ -1,0 +1,31 @@
+# Category Partition specification for
+# stock_control/products/catalogue.py::update_product (P2)
+# Run: TSLgenerator -s p2_update_product.tsl
+# Properties are used instead of "or" in [if].
+
+Parameters:
+  Product:
+    active.
+    archived.                    [error]
+    unknown sku.                 [error]
+
+  Change:
+    name.                        [property Edit]
+    price.                       [property Edit]
+    category.                    [property Edit]
+    cost.                        [property Edit]
+    sku.                         [property Edit, SkuChange]
+    field that cannot be edited. [error]
+    no changes.                  [error]
+
+  New value:
+    valid.                       [if Edit]
+    invalid.                     [if Edit] [error]
+
+  Stock history:
+    none.
+    has history.                 [if SkuChange] [error]
+
+Environment:
+  Store:
+    category Plumbing and Tools, products PIP-0001 and TAP-0001 present.

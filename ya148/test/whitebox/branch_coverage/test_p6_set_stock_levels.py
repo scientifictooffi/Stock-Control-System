@@ -1,3 +1,5 @@
+"""P6 set_stock_levels - white-box: branch coverage
+(Lecture 9, coverage.py)."""
 import unittest
 
 from stock_control.models import Product

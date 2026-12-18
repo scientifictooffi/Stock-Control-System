@@ -1,3 +1,4 @@
+"""P4 search_products - white-box: concolic testing (Lecture 11, research)."""
 import unittest
 
 from stock_control.models import Category, Product

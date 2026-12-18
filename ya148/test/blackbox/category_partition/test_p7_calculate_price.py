@@ -1,3 +1,4 @@
+"""P7 calculate_price - black-box: category partition (Lab 8, TSLGenerator)."""
 import unittest
 
 from stock_control.models import Product

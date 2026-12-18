@@ -1,3 +1,4 @@
+"""P4 search_products - white-box: path coverage (Lecture 9, basis paths)."""
 import unittest
 
 from stock_control.models import Category, Product

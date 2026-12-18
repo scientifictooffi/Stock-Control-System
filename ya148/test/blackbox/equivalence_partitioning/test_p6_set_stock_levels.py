@@ -1,3 +1,5 @@
+"""P6 set_stock_levels - black-box: equivalence partitioning
+(Lecture 8, Lab 8)."""
 import unittest
 
 from stock_control.models import Product

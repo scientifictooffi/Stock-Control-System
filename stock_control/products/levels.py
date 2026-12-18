@@ -1,5 +1,8 @@
 from stock_control.store import Store
 
+# dict.get() returns None instead of raising KeyError for a missing SKU:
+# https://docs.python.org/3/library/stdtypes.html#dict.get
+
 
 def set_stock_levels(store, sku, min_level, max_level, reorder_level,
                      user=''):

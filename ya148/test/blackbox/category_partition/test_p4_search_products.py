@@ -1,3 +1,4 @@
+"""P4 search_products - black-box: category partition (Lab 8, TSLGenerator)."""
 import unittest
 
 from stock_control.models import Category, Product

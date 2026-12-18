@@ -1,3 +1,4 @@
+"""P6 set_stock_levels - white-box: loop testing (Lecture 9)."""
 import unittest
 
 from stock_control.models import Product

@@ -1,3 +1,4 @@
+"""P7 calculate_price - white-box: concolic testing (Lecture 11, research)."""
 import unittest
 
 from stock_control.models import Product
