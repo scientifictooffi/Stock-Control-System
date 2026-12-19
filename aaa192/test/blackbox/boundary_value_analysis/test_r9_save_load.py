@@ -1,7 +1,9 @@
-"""R9 save_data / load_data - black-box: boundary value analysis.
+"""R9 save_data / load_data - black-box: boundary value analysis (BVA).
 
 Tests at the edges: 0, 1 and 2 items, an empty file, the smallest saved
 file, and 1 and 2 saves.
+
+Tools: unittest, coverage.py.
 """
 import os
 import unittest
@@ -35,6 +37,7 @@ class TestSaveLoadBoundaryValues(FileTestCase):
         save_data(store, self.data_file)
         return load_data(self.data_file)
 
+    # BVA: products 0 1 2, expected the same store, the same count
     def test_products_0_1_2(self):
         for count in (0, 1, 2):
             with self.subTest(products=count):
@@ -43,6 +46,7 @@ class TestSaveLoadBoundaryValues(FileTestCase):
                 self.assertEqual(store, loaded)
                 self.assertEqual(count, len(loaded.products))
 
+    # BVA: order lines 0 1 2, expected the same count, True
     def test_order_lines_0_1_2(self):
         for count in (0, 1, 2):
             with self.subTest(lines=count):
@@ -52,29 +56,35 @@ class TestSaveLoadBoundaryValues(FileTestCase):
                 self.assertTrue(all(isinstance(line, OrderLine)
                                     for line in lines))
 
+    # BVA: empty file 0 bytes loads backup, expected the first saved store
     def test_empty_file_0_bytes_loads_backup(self):
         self.save_good(self.backup_file, make_store())
         self.write_text(self.data_file, "")
         self.assertEqual(make_store(), load_data(self.data_file))
 
+    # BVA: smallest saved data 2 bytes, expected an empty store
     def test_smallest_saved_data_2_bytes(self):
         self.write_text(self.data_file, "{}")
         self.assertEqual(Store(), load_data(self.data_file))
 
+    # BVA: one character short loads backup, expected the first saved store
     def test_one_character_short_loads_backup(self):
         self.save_good(self.backup_file, make_store())
         self.write_text(self.data_file, "{")
         self.assertEqual(make_store(), load_data(self.data_file))
 
+    # BVA: json list instead of object fails, expected ValueError
     def test_json_list_instead_of_object_fails(self):
         self.write_text(self.data_file, "[]")
         with self.assertRaisesRegex(ValueError, "does not hold saved data"):
             load_data(self.data_file)
 
+    # BVA: one save no backup yet, expected no backup file
     def test_one_save_no_backup_yet(self):
         save_data(make_store(), self.data_file)
         self.assertFalse(os.path.exists(self.backup_file))
 
+    # BVA: two saves first is backup, expected the first saved store
     def test_two_saves_first_is_backup(self):
         save_data(make_store(), self.data_file)
         save_data(other_store(), self.data_file)

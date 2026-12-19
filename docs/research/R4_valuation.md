@@ -54,6 +54,8 @@ F1: sum(BQ) >= Q                     Q = 10, BQ = 10 -> 70
 F2: sum(BQ) < Q                      Q = 15, BQ = 10 at 7 -> 95
 A1: no batch for the product         no batches -> 50
 A2: batches for the product          hammer store -> 60
+D5=F: batch of another product       TLS-0002 batch skipped -> A1, 50
+D6=T: BR is None                     BQ = 10 at 8 used -> 80
 ```
 
 ## Concolic testing

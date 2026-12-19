@@ -1,0 +1,31 @@
+# Category Partition specification for
+# stock_control/reporting/reports.py::stock_level_report
+# (R3 Stock Level Report)
+# Run: TSLgenerator -s r3_stock_level_report.tsl
+
+Parameters:
+  Group by:
+    product.
+    warehouse.
+    other text.                  [error]
+
+  Category filter:
+    none.
+    an existing category.
+    unknown category.            [error]
+
+Environments:
+  Products in the store:
+    none.                        [single]
+    some.                        [property some]
+
+  Stock of the product:
+    zero.                        [if some]
+    below the minimum.           [if some]
+    between minimum and maximum. [if some]
+    above the maximum.           [if some]
+    no maximum set.              [if some] [single]
+
+  Product status:
+    active.                      [if some]
+    archived.                    [if some] [single]

@@ -1,0 +1,64 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Username :  not in the store
+
+
+Test Case 2  		<single>
+   Account :  locked
+
+
+Test Case 3  		<single>
+   Account :  inactive
+
+
+Test Case 4  		(Key = 2.3.1.1.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  correct
+   Wrong tries before this one :  none
+
+
+Test Case 5  		(Key = 2.3.1.2.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  correct
+   Wrong tries before this one :  one
+
+
+Test Case 6  		(Key = 2.3.1.3.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  correct
+   Wrong tries before this one :  two
+
+
+Test Case 7  		(Key = 2.3.2.1.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  wrong
+   Wrong tries before this one :  none
+
+
+Test Case 8  		(Key = 2.3.2.2.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  wrong
+   Wrong tries before this one :  one
+
+
+Test Case 9  		(Key = 2.3.2.3.)
+   Username                    :  an existing user
+   Account                     :  active and not locked
+   Password                    :  wrong
+   Wrong tries before this one :  two
+
+
+	9 test frames generated and written to the standard output
+
