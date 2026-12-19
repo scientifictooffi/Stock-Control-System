@@ -57,6 +57,10 @@ L7: average > 0 & something sold         hammer store -> 1.2, 304
 C1: MT receive                           receive 4 -> 4
 C2: MT issue                             issue 4 -> -4
 C3: MT transfer                          transfer in 4 -> 0
+Loop decisions, one solution each (Q = 10, C = 1, November):
+D6=F: MK != K                            issue of TLS-0002 -> average 10
+D7=T: MD > E                             issue 5 on 2026-12-05 -> average 15
+D8=F: MD < S                             issue 5 on 2026-10-31 -> average 10
 K1 is reached by L1 and L2, K2 by every other leaf.
 ```
 
@@ -92,9 +96,14 @@ It8 input: hammer store, 1-10 Nov
     negate D6: movement of another product
 It9 input: Q = 10, an issue of TLS-0002 in November
     path: D6=F D11=F -> L6
+    negate D8: movement before S -> issue 5 on 2026-10-31, and a
+                                    transfer out 2 on 2026-12-05
+It10 input: Q = 10, C = 5, those two movements, November
+    path: D6=T D8=F (October sale skipped); D6=T D7=T with C3 (transfer
+          gives 0) -> average 50, D11=F -> L6
 
-All leaves of turnover_ratio have been run and there is nothing left
-to negate. C1-C3 are run directly in the symbolic execution tests.
+All leaves and loop branches of turnover_ratio have been run and there
+is nothing left to negate. C1 and C2 are run in It7, C3 in It10.
 The tests are in aaa192/test/whitebox/concolic_testing/test_r6_turnover_ratio.py.
 ```
 

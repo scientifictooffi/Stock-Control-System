@@ -1,0 +1,158 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Group by :  other text
+
+
+Test Case 2  		<error>
+   Category filter :  unknown category
+
+
+Test Case 3  		<single>
+   Products in the store :  none
+
+
+Test Case 4  		<single>  (follows [if])
+   Stock of the product :  no maximum set
+
+
+Test Case 5  		<single>  (follows [if])
+   Product status :  archived
+
+
+Test Case 6  		(Key = 1.1.2.1.1.)
+   Group by              :  product
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  zero
+   Product status        :  active
+
+
+Test Case 7  		(Key = 1.1.2.2.1.)
+   Group by              :  product
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  below the minimum
+   Product status        :  active
+
+
+Test Case 8  		(Key = 1.1.2.3.1.)
+   Group by              :  product
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  between minimum and maximum
+   Product status        :  active
+
+
+Test Case 9  		(Key = 1.1.2.4.1.)
+   Group by              :  product
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  above the maximum
+   Product status        :  active
+
+
+Test Case 10 		(Key = 1.2.2.1.1.)
+   Group by              :  product
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  zero
+   Product status        :  active
+
+
+Test Case 11 		(Key = 1.2.2.2.1.)
+   Group by              :  product
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  below the minimum
+   Product status        :  active
+
+
+Test Case 12 		(Key = 1.2.2.3.1.)
+   Group by              :  product
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  between minimum and maximum
+   Product status        :  active
+
+
+Test Case 13 		(Key = 1.2.2.4.1.)
+   Group by              :  product
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  above the maximum
+   Product status        :  active
+
+
+Test Case 14 		(Key = 2.1.2.1.1.)
+   Group by              :  warehouse
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  zero
+   Product status        :  active
+
+
+Test Case 15 		(Key = 2.1.2.2.1.)
+   Group by              :  warehouse
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  below the minimum
+   Product status        :  active
+
+
+Test Case 16 		(Key = 2.1.2.3.1.)
+   Group by              :  warehouse
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  between minimum and maximum
+   Product status        :  active
+
+
+Test Case 17 		(Key = 2.1.2.4.1.)
+   Group by              :  warehouse
+   Category filter       :  none
+   Products in the store :  some
+   Stock of the product  :  above the maximum
+   Product status        :  active
+
+
+Test Case 18 		(Key = 2.2.2.1.1.)
+   Group by              :  warehouse
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  zero
+   Product status        :  active
+
+
+Test Case 19 		(Key = 2.2.2.2.1.)
+   Group by              :  warehouse
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  below the minimum
+   Product status        :  active
+
+
+Test Case 20 		(Key = 2.2.2.3.1.)
+   Group by              :  warehouse
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  between minimum and maximum
+   Product status        :  active
+
+
+Test Case 21 		(Key = 2.2.2.4.1.)
+   Group by              :  warehouse
+   Category filter       :  an existing category
+   Products in the store :  some
+   Stock of the product  :  above the maximum
+   Product status        :  active
+
+
+	21 test frames generated and written to the standard output
+

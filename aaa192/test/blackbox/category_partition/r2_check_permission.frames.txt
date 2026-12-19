@@ -1,0 +1,76 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Username :  not in the store
+
+
+Test Case 2  		<error>
+   Action :  unknown action
+
+
+Test Case 3  		<single>
+   Role of the user :  unknown role
+
+
+Test Case 4  		(Key = 2.2.1.)
+   Username         :  an existing user
+   Action           :  allowed for every role
+   Role of the user :  admin
+
+
+Test Case 5  		(Key = 2.2.2.)
+   Username         :  an existing user
+   Action           :  allowed for every role
+   Role of the user :  manager
+
+
+Test Case 6  		(Key = 2.2.3.)
+   Username         :  an existing user
+   Action           :  allowed for every role
+   Role of the user :  clerk
+
+
+Test Case 7  		(Key = 2.3.1.)
+   Username         :  an existing user
+   Action           :  allowed for manager and admin
+   Role of the user :  admin
+
+
+Test Case 8  		(Key = 2.3.2.)
+   Username         :  an existing user
+   Action           :  allowed for manager and admin
+   Role of the user :  manager
+
+
+Test Case 9  		(Key = 2.3.3.)
+   Username         :  an existing user
+   Action           :  allowed for manager and admin
+   Role of the user :  clerk
+
+
+Test Case 10 		(Key = 2.4.1.)
+   Username         :  an existing user
+   Action           :  allowed for admin only
+   Role of the user :  admin
+
+
+Test Case 11 		(Key = 2.4.2.)
+   Username         :  an existing user
+   Action           :  allowed for admin only
+   Role of the user :  manager
+
+
+Test Case 12 		(Key = 2.4.3.)
+   Username         :  an existing user
+   Action           :  allowed for admin only
+   Role of the user :  clerk
+
+
+	12 test frames generated and written to the standard output
+

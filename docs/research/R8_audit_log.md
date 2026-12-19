@@ -123,6 +123,9 @@ It13 input: U0 = manager, A0 = "view"
     negate: A0 an action             -> A0 = add
 It14 input: U0 = manager, A0 = add
     path: D2=F D3=F -> W3
+It15 input (query): R = manager, no filters (U, A, S and E not given)
+    path: D6=F D7=F D8=F D9=F (each filter skipped), every entry
+          D10-D13=F -> J5, J5, J5, L7    result AU0001, AU0002, AU0003
 
 All leaves have been run and there is nothing left to negate.
 The tests are in aaa192/test/whitebox/concolic_testing/test_r8_audit_log.py.

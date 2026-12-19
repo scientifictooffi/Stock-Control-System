@@ -1,0 +1,24 @@
+# Category Partition specification for
+# stock_control/reporting/auth.py::login
+# (R1 Login)
+# Run: TSLgenerator -s r1_login.tsl
+
+Parameters:
+  Username:
+    not in the store.            [error]
+    an existing user.
+
+  Account:
+    locked.                      [single]
+    inactive.                    [single]
+    active and not locked.       [property open]
+
+  Password:
+    correct.                     [if open]
+    wrong.                       [if open]
+
+Environments:
+  Wrong tries before this one:
+    none.                        [if open]
+    one.                         [if open]
+    two.                         [if open]

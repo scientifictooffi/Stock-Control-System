@@ -1,6 +1,8 @@
 """R4 value_inventory - white-box: symbolic execution.
 
 One test per leaf in docs/research/R4_valuation.md.
+
+Tools: unittest, coverage.py.
 """
 import unittest
 
@@ -65,6 +67,21 @@ class TestValueInventorySymbolicExecution(unittest.TestCase):
     def test_leaf_a2(self):
         store = hammer_store()
         self.assertEqual(60, _average_value(store,
+                                            store.products["TLS-0001"]))
+
+    # D5 = F: a batch of another product is skipped -> A1, 50
+    def test_d5_false_other_product(self):
+        store = make_store(10, 5.0)
+        store.batches.append(Batch("B0009", "TLS-0002", "WH1", 4,
+                                   "2026-11-01", cost=9.0,
+                                   received_quantity=4))
+        self.assertEqual(50, _average_value(store,
+                                            store.products["TLS-0001"]))
+
+    # D6 = T: no received quantity, so BQ is used -> 10 x 8 = 80
+    def test_d6_true_received_missing(self):
+        store = make_store(10, 5.0, [(10, "2026-11-01", 8.0, None)])
+        self.assertEqual(80, _average_value(store,
                                             store.products["TLS-0001"]))
 
 

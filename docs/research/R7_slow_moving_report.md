@@ -83,9 +83,12 @@ It7 input: 3 sold on 2026-12-01 (AGE 10)
     negate: SOLD >= N                -> 10 sold on 2026-12-01
 It8 input: 10 sold on 2026-12-01
     path: M3, D7=F -> S3
+    negate D4: the movement is not a sale -> 10 received on 2026-12-01
+It9 input: 10 received on 2026-12-01
+    path: D4=F -> M1, D6=T -> S1     result "not moving"
 
-All leaves of slow_moving_report have been run except M1 (a movement
-that is not a sale), which is run in the symbolic execution tests.
+All leaves of slow_moving_report have been run and there is nothing
+left to negate.
 The tests are in
 aaa192/test/whitebox/concolic_testing/test_r7_slow_moving_report.py.
 ```

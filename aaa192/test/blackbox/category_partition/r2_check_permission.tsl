@@ -1,0 +1,22 @@
+# Category Partition specification for
+# stock_control/reporting/auth.py::check_permission
+# (R2 Role Permissions)
+# Run: TSLgenerator -s r2_check_permission.tsl
+
+Parameters:
+  Username:
+    not in the store.            [error]
+    an existing user.
+
+  Action:
+    unknown action.              [error]
+    allowed for every role.
+    allowed for manager and admin.
+    allowed for admin only.
+
+Environments:
+  Role of the user:
+    admin.
+    manager.
+    clerk.
+    unknown role.                [single]
