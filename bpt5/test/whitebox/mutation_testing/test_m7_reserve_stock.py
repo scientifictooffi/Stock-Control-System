@@ -7,6 +7,8 @@ killed 1 (score 1.1%), so only the 9 tests that killed it are kept.
 TestReserveStockMutants runs 25 hand-made mutants (Lecture 10 operators)
 against the other M7 tests: 24 killed, 1 equivalent,
 score = 24 / (25 - 1) = 100%.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 import os
 import shutil
@@ -94,6 +96,7 @@ def suite_passes(source_text):
 
 class TestReserveStockPynguinMutation(unittest.TestCase):
 
+    # Pynguin test that catches its mutants
     def test_3(self):
         var_0 = str
         with self.assertRaises(ValueError):
@@ -107,6 +110,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 action=var_0,
             )
 
+    # Pynguin test that catches its mutants
     def test_5(self):
         var_0 = "=ZA-lh1)#FK"
         var_1 = 0
@@ -135,6 +139,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 action="qe+Gv.]}",
             )
 
+    # Pynguin test that catches its mutants
     def test_11(self):
         var_0 = "8is\ne\njOX{(qL{"
         var_1 = str
@@ -161,6 +166,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 action=-4035.86,
             )
 
+    # Pynguin test that catches its mutants
     def test_14(self):
         with self.assertRaises(ValueError):
             reservations_.reserve_stock(
@@ -172,6 +178,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 action=b"@sT\xae|x\x89",
             )
 
+    # Pynguin test that catches its mutants
     def test_15(self):
         def var_0(*args, **kwargs):
             return -924
@@ -202,6 +209,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 action=b"\xba\xd9l\x82!\x14\xa0\x81\xf5\x08\xba\xe1",
             )
 
+    # Pynguin test that catches its mutants
     def test_21(self):
         var_0 = tuple
         with self.assertRaises(ValueError):
@@ -228,6 +236,7 @@ class TestReserveStockPynguinMutation(unittest.TestCase):
                 reservation_id=var_0,
             )
 
+    # Pynguin test that catches its mutants
     def test_28(self):
         var_0 = reservations_.Store(warehouses=False, transfers=False)
 
@@ -263,6 +272,7 @@ class TestReserveStockMutants(unittest.TestCase):
                 self.assertFalse(
                     suite_passes(self.original.replace(old, new, 1)))
 
+    # The equivalent mutant cannot be caught
     def test_equivalent_mutant_survives(self):
         for operator, old, new in EQUIVALENT:
             with self.subTest(operator=operator, mutant=new):

@@ -1,3 +1,7 @@
+# Category Partition specification for
+# stock_control/movements/history.py::get_movements (M9)
+# Run: TSLgenerator -s m9_get_movements.tsl
+
 Parameters:
   History:
     has movements.

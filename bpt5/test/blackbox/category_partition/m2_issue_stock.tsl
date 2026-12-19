@@ -1,0 +1,36 @@
+# Category Partition specification for
+# stock_control/movements/issuing.py::issue_stock (M2)
+# Run: TSLgenerator -s m2_issue_stock.tsl
+
+Parameters:
+  Product:
+    exists.
+    unknown.                         [error]
+
+  Quantity:
+    whole number above 0.
+    zero or negative.                [error]
+    not a whole number.              [error]
+
+  Warehouse:
+    existing.
+    unknown.                         [error]
+
+  Batches:
+    one batch.
+    several batches with use-by dates.
+
+  Requested amount:
+    less than stock.
+    equal to stock.                  [single]
+    more than stock.                 [property Short]
+
+  Short handling:
+    no shortage.                     [if !Short]
+    part orders not allowed.         [if Short]
+    part orders allowed.             [if Short]
+    nothing in stock.                [if Short]
+
+Environment:
+  Store:
+    MAIN and NORTH warehouses, pipe and tap with batches in MAIN.

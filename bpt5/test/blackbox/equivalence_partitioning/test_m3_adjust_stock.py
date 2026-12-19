@@ -1,3 +1,7 @@
+"""M3 adjust_stock - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
@@ -15,6 +19,7 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
             adjust_stock(self.store, *args)
         self.assertEqual(self.store, self.before)
 
+    # All rules pass
     def test_valid_class_all_rules_pass(self):
         self.assertEqual(
             adjust_stock(self.store, SKU, -2, "damaged", "MAIN", TODAY),
@@ -31,11 +36,13 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
             adjust_stock(self.store, SKU, 3, "count error", "MAIN", TODAY),
             MAIN_QTY + 3)
 
+    # Big change approved
     def test_valid_class_big_change_approved(self):
         self.assertEqual(
             adjust_stock(self.store, SKU, -20, "lost", "MAIN", TODAY, "kim"),
             MAIN_QTY - 20)
 
+    # Saved in history
     def test_valid_class_saved_in_history(self):
         adjust_stock(self.store, SKU, -20, "damaged", "MAIN", TODAY, "kim",
                      "alex")
@@ -50,9 +57,11 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
     def test_unknown_product(self):
         self.assert_refused(KeyError, UNKNOWN_SKU, -1, "lost", "MAIN", TODAY)
 
+    # Reject invalid reason stolen
     def test_invalid_reason_stolen(self):
         self.assert_refused(ValueError, SKU, -1, "stolen", "MAIN", TODAY)
 
+    # Reject empty reason
     def test_empty_reason(self):
         self.assert_refused(ValueError, SKU, -1, "", "MAIN", TODAY)
 
@@ -66,6 +75,7 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
         self.assert_refused(ValueError, SKU, True, "count error", "MAIN",
                             TODAY)
 
+    # Reject unknown warehouse
     def test_unknown_warehouse(self):
         self.assert_refused(ValueError, SKU, -1, "lost", "EAST", TODAY)
 
@@ -73,21 +83,26 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
         self.assert_refused(ValueError, SKU, -51, "lost", "MAIN", TODAY,
                             "kim")
 
+    # Reject big change not approved
     def test_big_change_not_approved(self):
         self.assert_refused(ValueError, SKU, -20, "lost", "MAIN", TODAY)
 
+    # Reject big value not approved
     def test_big_value_not_approved(self):
         self.assert_refused(ValueError, DEAR_SKU, -3, "damaged", "MAIN",
                             TODAY)
 
+    # Reject approver not manager
     def test_approver_not_manager(self):
         self.assert_refused(ValueError, SKU, -20, "lost", "MAIN", TODAY,
                             "sam")
 
+    # Reject approver inactive
     def test_approver_inactive(self):
         self.assert_refused(ValueError, SKU, -20, "lost", "MAIN", TODAY,
                             "lee")
 
+    # Reject unknown approver
     def test_unknown_approver(self):
         self.assert_refused(ValueError, SKU, -20, "lost", "MAIN", TODAY,
                             "bob")

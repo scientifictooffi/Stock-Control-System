@@ -1,4 +1,7 @@
-"""M7 reserve_stock - white-box: concolic testing (14 iterations)."""
+"""M7 reserve_stock - white-box: concolic testing (14 iterations).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
@@ -28,22 +31,27 @@ def cancel(store, rid="RS0001"):
 
 class TestReserveStockConcolic(unittest.TestCase):
 
+    # Iteration 0, seed input
     def test_iteration_0_seed_input(self):
         self.assertEqual("RS0002", create(make_store()).reservation_id)
 
+    # Reject iteration 1, negate D12 not enough
     def test_iteration_1_negate_d12_not_enough(self):
         with self.assertRaises(ValueError):
             create(make_store(), quantity=8)
 
+    # Iteration 2, negate D11 hold ended
     def test_iteration_2_negate_d11_hold_ended(self):
         store = make_store("2026-12-09")
         create(store, quantity=8)
         self.assertEqual("expired", store.reservations["RS0001"].status)
 
+    # Iteration 3, negate D10 hold not active
     def test_iteration_3_negate_d10_hold_not_active(self):
         self.assertEqual(10, create(make_store(status="cancelled"),
                                     quantity=10).quantity)
 
+    # Iteration 4, negate l1 entry no holds
     def test_iteration_4_negate_l1_entry_no_holds(self):
         self.assertEqual("RS0001", create(make_store(None)).reservation_id)
 
@@ -51,10 +59,12 @@ class TestReserveStockConcolic(unittest.TestCase):
         with self.assertRaises(ValueError):
             create(make_store(), hold_days=0)
 
+    # Reject iteration 6, negate D8 bad customer
     def test_iteration_6_negate_d8_bad_customer(self):
         with self.assertRaises(ValueError):
             create(make_store(), customer="  ")
 
+    # Reject iteration 7, negate D7 bad quantity
     def test_iteration_7_negate_d7_bad_quantity(self):
         with self.assertRaises(ValueError):
             create(make_store(), quantity=0)
@@ -63,6 +73,7 @@ class TestReserveStockConcolic(unittest.TestCase):
         with self.assertRaises(KeyError):
             create(make_store(), sku="NOPE")
 
+    # Iteration 9, negate D3 cancel
     def test_iteration_9_negate_d3_cancel(self):
         self.assertEqual("cancelled", cancel(make_store()).status)
 

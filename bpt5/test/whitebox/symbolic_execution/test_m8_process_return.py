@@ -1,4 +1,7 @@
-"""M8 process_return - white-box: symbolic execution (12 leaves)."""
+"""M8 process_return - white-box: symbolic execution (12 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Warehouse
 from stock_control.movements.returns import process_return
@@ -22,6 +25,7 @@ def run(store, sku="DRL-0001", quantity=1, sold=2, sale="2026-12-01",
 
 class TestProcessReturnSymbolicExecution(unittest.TestCase):
 
+    # Leaf 1, unknown product, rejected
     def test_leaf_l1_pc_unknown_product(self):
         with self.assertRaises(KeyError):
             run(make_store(), sku="NOPE")
@@ -38,6 +42,7 @@ class TestProcessReturnSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(make_store(), sold=-1)
 
+    # Leaf 5, more than bought, rejected
     def test_leaf_l5_pc_more_than_bought(self):
         with self.assertRaises(ValueError):
             run(make_store(), quantity=3)
@@ -46,22 +51,27 @@ class TestProcessReturnSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(make_store(), condition="new")
 
+    # Leaf 7, bad sale date, rejected
     def test_leaf_l7_pc_bad_sale_date(self):
         with self.assertRaises(ValueError):
             run(make_store(), sale=None)
 
+    # Leaf 8, bad return date, rejected
     def test_leaf_l8_pc_bad_return_date(self):
         with self.assertRaises(ValueError):
             run(make_store(), returned="2026-13-01")
 
+    # Leaf 9, before sale, rejected
     def test_leaf_l9_pc_before_sale(self):
         with self.assertRaises(ValueError):
             run(make_store(), sale="2026-12-14")
 
+    # Leaf 10, after 30 days, rejected
     def test_leaf_l10_pc_after_30_days(self):
         with self.assertRaises(ValueError):
             run(make_store(), sale="2026-11-12")
 
+    # Leaf 11, good
     def test_leaf_l11_pc_good(self):
         store = make_store()
         run(store, sale="2026-11-13")

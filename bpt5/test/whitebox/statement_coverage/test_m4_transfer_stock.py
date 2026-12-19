@@ -1,3 +1,7 @@
+"""M4 transfer_stock - white-box: statement coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
@@ -22,14 +26,17 @@ class TestTransferStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             transfer_stock(self.store, SKU, 0, "MAIN", "NORTH")
 
+    # Statement raise same warehouse
     def test_statement_raise_same_warehouse(self):
         with self.assertRaises(ValueError):
             transfer_stock(self.store, SKU, 1, "NORTH", "NORTH")
 
+    # Statement raise unknown warehouse
     def test_statement_raise_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             transfer_stock(self.store, SKU, 1, "MAIN", "EAST")
 
+    # Statement raise not enough stock
     def test_statement_raise_not_enough_stock(self):
         with self.assertRaises(ValueError):
             transfer_stock(self.store, SKU, MAIN_QTY + 1, "MAIN", "NORTH")
@@ -40,6 +47,7 @@ class TestTransferStockStatementCoverage(unittest.TestCase):
         self.assertEqual(transfer.status, "pending")
         self.assertIs(self.store.transfers["TR0001"], transfer)
 
+    # Statement raise action
     def test_statement_raise_action(self):
         with self.assertRaises(ValueError):
             self.change("move")
@@ -48,11 +56,13 @@ class TestTransferStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.change("dispatch")
 
+    # Statement raise wrong status
     def test_statement_raise_wrong_status(self):
         add_transfer(self.store, "received")
         with self.assertRaises(ValueError):
             self.change("cancel")
 
+    # Statements dispatch
     def test_statements_dispatch(self):
         add_transfer(self.store, "pending")
         self.assertEqual(self.change("dispatch").status, "in transit")
@@ -62,6 +72,7 @@ class TestTransferStockStatementCoverage(unittest.TestCase):
         self.assertEqual(self.change("receive").status, "received")
         self.assertEqual(stock(self.store, "NORTH"), NORTH_QTY + 10)
 
+    # Statements cancel
     def test_statements_cancel(self):
         add_transfer(self.store, "pending")
         self.assertEqual(self.change("cancel").status, "cancelled")

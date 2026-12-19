@@ -1,3 +1,7 @@
+"""M2 issue_stock - black-box: random testing (seeded).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from datetime import date, timedelta
@@ -75,6 +79,7 @@ def expected_batches(store, sku, warehouse, amount):
 
 class TestIssueStockRandom(unittest.TestCase):
 
+    # Random inputs follow the rules
     def test_random_inputs_follow_the_rules(self):
         rng = random.Random(SEED)
         accepted = refused = 0

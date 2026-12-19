@@ -1,3 +1,7 @@
+"""M2 issue_stock - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, batch, make_store, snapshot)
@@ -8,6 +12,7 @@ class TestIssueStockValidClasses(unittest.TestCase):
     def setUp(self):
         self.store = make_store()
 
+    # All rules pass
     def test_valid_class_all_rules_pass(self):
         self.assertEqual(issue_stock(self.store, SKU, 5, "MAIN", TODAY), 5)
         product = self.store.products[SKU]
@@ -20,6 +25,7 @@ class TestIssueStockValidClasses(unittest.TestCase):
         self.assertEqual(self.store.products[SKU].stock_by_warehouse["MAIN"],
                          0)
 
+    # Earliest use by first
     def test_valid_class_earliest_use_by_first(self):
         issue_stock(self.store, SKU, 3, "MAIN", TODAY)
         self.assertEqual(batch(self.store, "B0002").quantity, 0)
@@ -30,6 +36,7 @@ class TestIssueStockValidClasses(unittest.TestCase):
         issue_stock(self.store, SKU, 5, "MAIN", TODAY)
         self.assertEqual(batch(self.store, "B0004").quantity, 5)
 
+    # Saved in history
     def test_valid_class_saved_in_history(self):
         issue_stock(self.store, SKU, 5, "MAIN", TODAY, user="christen")
         movement = self.store.movements[-1]
@@ -56,18 +63,23 @@ class TestIssueStockInvalidClasses(unittest.TestCase):
     def test_quantity_not_positive(self):
         self.assert_refused(ValueError, SKU, -2, "MAIN", TODAY)
 
+    # Reject quantity not whole number
     def test_quantity_not_whole_number(self):
         self.assert_refused(ValueError, SKU, 2.5, "MAIN", TODAY)
 
+    # Reject quantity is text
     def test_quantity_is_text(self):
         self.assert_refused(ValueError, SKU, "3", "MAIN", TODAY)
 
+    # Reject quantity not int
     def test_quantity_not_int(self):
         self.assert_refused(ValueError, SKU, True, "MAIN", TODAY)
 
+    # Reject unknown warehouse
     def test_unknown_warehouse(self):
         self.assert_refused(ValueError, SKU, 1, "EAST", TODAY)
 
+    # Reject not enough stock
     def test_not_enough_stock(self):
         self.assert_refused(ValueError, SKU, 15, "MAIN", TODAY)
 

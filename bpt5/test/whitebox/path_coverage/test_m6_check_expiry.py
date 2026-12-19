@@ -1,3 +1,7 @@
+"""M6 check_expiry - white-box: path coverage (8 paths).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m6_fixtures import MILK, TODAY, make_store, one_batch_store
 from stock_control.movements.batches import check_expiry
@@ -11,11 +15,13 @@ class TestCheckExpiryPathCoverage(unittest.TestCase):
             check_expiry(make_store(), TODAY, 1.5)
         self.assertIn("whole number", str(ctx.exception))
 
+    # Reject path 2, bad today
     def test_path_2_bad_today(self):
         with self.assertRaises(ValueError) as ctx:
             check_expiry(make_store(), "20261130", 7)
         self.assertIn("today", str(ctx.exception))
 
+    # Path 3, no batches
     def test_path_3_no_batches(self):
         result = check_expiry(Store(), TODAY, 7)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))
@@ -25,6 +31,7 @@ class TestCheckExpiryPathCoverage(unittest.TestCase):
                               TODAY, 7)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))
 
+    # Reject path 5, bad use by
     def test_path_5_bad_use_by(self):
         with self.assertRaises(ValueError) as ctx:
             check_expiry(one_batch_store("30-11-2026"), TODAY, 7)
@@ -36,10 +43,12 @@ class TestCheckExpiryPathCoverage(unittest.TestCase):
         self.assertEqual(result["expired"][0]["days_left"], -10)
         self.assertEqual(store.products[MILK].quantity, 0)
 
+    # Path 7, expiring
     def test_path_7_expiring(self):
         result = check_expiry(one_batch_store("2026-12-05"), TODAY, 7)
         self.assertEqual(result["expiring"][0]["days_left"], 5)
 
+    # Path 8, not shown
     def test_path_8_not_shown(self):
         result = check_expiry(one_batch_store("2026-12-25"), TODAY, 7)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))

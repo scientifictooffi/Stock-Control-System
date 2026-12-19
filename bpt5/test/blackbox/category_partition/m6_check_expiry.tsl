@@ -1,3 +1,7 @@
+# Category Partition specification for
+# stock_control/movements/batches.py::check_expiry (M6)
+# Run: TSLgenerator -s m6_check_expiry.tsl
+
 Parameters:
   Days N:
     whole number above 0.

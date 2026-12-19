@@ -1,3 +1,7 @@
+"""M1 receive_stock - white-box: symbolic execution (9 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
@@ -23,6 +27,7 @@ class TestReceiveStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "OLD-0001", 5, "MAIN", "2026-11-07")
 
+    # Leaf 3, bad quantity, rejected
     def test_leaf_l3_pc_bad_quantity(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 0, "MAIN", "2026-11-07")
@@ -35,6 +40,7 @@ class TestReceiveStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-02-30")
 
+    # Leaf 6, no use by
     def test_leaf_l6_pc_no_use_by(self):
         store = make_store()
         total = receive_stock(store, "PIP-0001", 5, "MAIN", "2026-11-07")
@@ -42,16 +48,19 @@ class TestReceiveStockSymbolicExecution(unittest.TestCase):
         self.assertEqual(5, store.products["PIP-0001"].stock_by_warehouse[
             "MAIN"])
 
+    # Leaf 7, bad use by, rejected
     def test_leaf_l7_pc_bad_use_by(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-07",
                           "2026-13-01")
 
+    # Leaf 8, use by before date, rejected
     def test_leaf_l8_pc_use_by_before_date(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-07",
                           "2026-11-06")
 
+    # Leaf 9, all rules hold
     def test_leaf_l9_pc_all_rules_hold(self):
         store = make_store()
         total = receive_stock(store, "PIP-0001", 5, "MAIN", "2026-11-07",

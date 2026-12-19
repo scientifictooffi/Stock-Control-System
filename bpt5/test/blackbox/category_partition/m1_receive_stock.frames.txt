@@ -1,0 +1,72 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Product :  unknown
+
+
+Test Case 2  		<error>
+   Product :  not active
+
+
+Test Case 3  		<error>
+   Quantity :  zero or negative
+
+
+Test Case 4  		<error>
+   Quantity :  not a whole number
+
+
+Test Case 5  		<single>
+   Warehouse :  no stock yet
+
+
+Test Case 6  		<error>
+   Warehouse :  unknown
+
+
+Test Case 7  		<error>
+   Delivery date :  invalid date
+
+
+Test Case 8  		<single>
+   Use-by date :  same as the delivery date
+
+
+Test Case 9  		<single>
+   Use-by date :  not given
+
+
+Test Case 10 		<error>
+   Use-by date :  before the delivery date
+
+
+Test Case 11 		<error>
+   Use-by date :  invalid date
+
+
+Test Case 12 		(Key = 1.1.1.1.1.1.)
+   Product       :  active
+   Quantity      :  one
+   Warehouse     :  has stock already
+   Delivery date :  valid date
+   Use-by date   :  after the delivery date
+   Store         :  MAIN and NORTH warehouses, one active and one archived product
+
+
+Test Case 13 		(Key = 1.2.1.1.1.1.)
+   Product       :  active
+   Quantity      :  more than one
+   Warehouse     :  has stock already
+   Delivery date :  valid date
+   Use-by date   :  after the delivery date
+   Store         :  MAIN and NORTH warehouses, one active and one archived product
+
+
+	13 test frames generated and written to the standard output
+

@@ -1,3 +1,7 @@
+"""M4 transfer_stock - white-box: path coverage (12 paths).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
@@ -43,11 +47,13 @@ class TestTransferStockPathCoverage(unittest.TestCase):
         self.assert_path_refused(
             ValueError, "must exist", SKU, 1, "MAIN", "WEST")
 
+    # Path 5, not enough stock
     def test_path_5_not_enough_stock(self):
         self.assert_path_refused(
             ValueError, "not enough stock", SKU, MAIN_QTY + 1, "MAIN",
             "NORTH")
 
+    # Path 6, create
     def test_path_6_create(self):
         transfer = transfer_stock(self.store, SKU, 10, "MAIN", "NORTH",
                                   user="alex", date=TODAY)
@@ -61,22 +67,26 @@ class TestTransferStockPathCoverage(unittest.TestCase):
             ValueError, "action", None, None, None, None, "remove",
             "TR0001")
 
+    # Path 8, unknown transfer
     def test_path_8_unknown_transfer(self):
         self.assert_path_refused(
             KeyError, "does not exist", None, None, None, None, "cancel",
             "TR0001")
 
+    # Path 9, wrong status
     def test_path_9_wrong_status(self):
         self.use_transfer("cancelled")
         self.assert_path_refused(
             ValueError, "cannot receive", None, None, None, None,
             "receive", "TR0001")
 
+    # Path 10, dispatch
     def test_path_10_dispatch(self):
         self.use_transfer("pending")
         self.assert_path_changed("dispatch", "in transit")
         self.assertEqual(self.store.movements, [])
 
+    # Path 11, receive
     def test_path_11_receive(self):
         self.use_transfer("in transit")
         self.assert_path_changed("receive", "received")
@@ -84,6 +94,7 @@ class TestTransferStockPathCoverage(unittest.TestCase):
         self.assertEqual(self.store.movements[-1].movement_type,
                          "transfer in")
 
+    # Path 12, cancel
     def test_path_12_cancel(self):
         self.use_transfer("pending")
         self.assert_path_changed("cancel", "cancelled")

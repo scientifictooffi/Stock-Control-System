@@ -1,4 +1,7 @@
-"""M7 reserve_stock - white-box: symbolic execution (11 leaves)."""
+"""M7 reserve_stock - white-box: symbolic execution (11 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
@@ -37,6 +40,7 @@ class TestReserveStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             create(make_store(), today=None)
 
+    # Leaf 3, unknown reservation, rejected
     def test_leaf_l3_pc_unknown_reservation(self):
         with self.assertRaises(KeyError):
             cancel(make_store())
@@ -45,18 +49,22 @@ class TestReserveStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             cancel(make_store([(2, "2026-12-10", "active")]))
 
+    # Leaf 5, cancelled
     def test_leaf_l5_pc_cancelled(self):
         store = make_store([(2, "2026-12-11", "active")])
         self.assertEqual("cancelled", cancel(store).status)
 
+    # Leaf 6, unknown product, rejected
     def test_leaf_l6_pc_unknown_product(self):
         with self.assertRaises(KeyError):
             create(make_store(), sku="NOPE")
 
+    # Leaf 7, bad quantity, rejected
     def test_leaf_l7_pc_bad_quantity(self):
         with self.assertRaises(ValueError):
             create(make_store(), quantity=-1)
 
+    # Leaf 8, bad customer, rejected
     def test_leaf_l8_pc_bad_customer(self):
         with self.assertRaises(ValueError):
             create(make_store(), customer="")
@@ -65,10 +73,12 @@ class TestReserveStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             create(make_store(), hold_days=True)
 
+    # Leaf 10, not enough free, rejected
     def test_leaf_l10_pc_not_enough_free(self):
         with self.assertRaises(ValueError):
             create(make_store([(9, "2026-12-11", "active")]), quantity=2)
 
+    # Leaf 11, created
     def test_leaf_l11_pc_created(self):
         store = make_store([(9, "2026-12-10", "active"),
                             (5, "2026-12-11", "cancelled")])

@@ -64,3 +64,26 @@ number, invalid today, invalid use-by date) give 4 frames and the single
 choices (batch quantity 0, no use-by date) give 2. The other choices give
 1 x (passed: 2 stock choices + today, within N, exactly N, after N: 1 each)
 = 2 + 4 = 6 frames, so 12 frames in total.
+
+## Mutation testing
+
+Lecture 10 and Lab 10. Mutation score = killed / (total - equivalent).
+Both parts are in `bpt5/test/whitebox/mutation_testing/test_m6_check_expiry.py`.
+
+```
+Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
+    76 mutants created, 2 killed, score 2.6%, branch coverage 26%
+    test_0 kills all 2, so it is kept.
+
+Hand-made mutants (one change each, all other M6 tests run against it):
+    ROR  relational operator    5 mutants   all killed
+    COR  conditional operator   2 mutants   all killed
+    UOI  unary operator         1 mutant    killed
+    AOR  arithmetic operator    2 mutants   all killed
+    SVR  value replacement      6 mutants   all killed
+    score = 16 / (16 - 0) = 100%
+```
+
+The Pynguin random tests from Lab 9 are in
+`bpt5/test/blackbox/random_testing/pynguin/test_m6_check_expiry_pynguin.py`.

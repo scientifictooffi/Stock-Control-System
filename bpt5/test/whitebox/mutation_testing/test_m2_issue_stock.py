@@ -1,0 +1,161 @@
+"""M2 issue_stock - white-box: mutation testing.
+
+Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
+changed from pytest to unittest. Pynguin made 74 mutants and its tests
+killed 3 (score 4.1%). test_1 kills all 3, so it is kept.
+TestIssueStockMutants runs 19 hand-made mutants (Lecture 10 operators)
+against the other M2 tests: 18 are killed and 1 is equivalent (remaining is
+never below 0), score = 18 / (19 - 1) = 100%.
+
+Tools: Pynguin, unittest, coverage.py.
+"""
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import stock_control.movements.issuing
+
+issuing_ = sys.modules["stock_control.movements.issuing"]
+
+ROOT = os.path.dirname(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        )
+    )
+)
+SOURCE = os.path.join("stock_control", "movements", "issuing.py")
+SUITES = [
+    "bpt5.test.blackbox.equivalence_partitioning.test_m2_issue_stock",
+    "bpt5.test.blackbox.boundary_value_analysis.test_m2_issue_stock",
+    "bpt5.test.blackbox.random_testing.test_m2_issue_stock",
+    "bpt5.test.blackbox.category_partition.test_m2_issue_stock",
+    "bpt5.test.whitebox.statement_coverage.test_m2_issue_stock",
+    "bpt5.test.whitebox.branch_coverage.test_m2_issue_stock",
+    "bpt5.test.whitebox.path_coverage.test_m2_issue_stock",
+    "bpt5.test.whitebox.condition_testing.test_m2_issue_stock",
+    "bpt5.test.whitebox.loop_testing.test_m2_issue_stock",
+    "bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock",
+    "bpt5.test.whitebox.concolic_testing.test_m2_issue_stock",
+]
+MUTANTS = [
+    ("ROR", "if product is None:", "if product is not None:"),
+    ("ROR", "            or quantity <= 0):", "            or quantity < 0):"),
+    (
+        "ROR",
+        "if warehouse not in store.warehouses:",
+        "if warehouse in store.warehouses:",
+    ),
+    ("ROR", "if quantity > available:", "if quantity >= available:"),
+    ("UOI", "if not allow_partial:", "if allow_partial:"),
+    ("ROR", "if available == 0:", "if available != 0:"),
+    ("ROR", "b.quantity > 0)", "b.quantity >= 0)"),
+    ("ROR", "if remaining > 0:", "if remaining >= 0:"),
+    (
+        "COR",
+        "if b.sku == sku and b.warehouse == warehouse",
+        "if b.sku == sku or b.warehouse == warehouse",
+    ),
+    ("AOR", "batch.quantity -= taken", "batch.quantity += taken"),
+    ("AOR", "product.quantity -= to_issue", "product.quantity += to_issue"),
+    ("AOR", "available - to_issue", "available + to_issue"),
+    ("SVR", "        to_issue = available", "        to_issue = quantity"),
+    (
+        "SVR",
+        "taken = min(batch.quantity, remaining)",
+        "taken = max(batch.quantity, remaining)",
+    ),
+    ("SVR", "key=_use_by_order)", "key=lambda b: b.batch_id)"),
+    (
+        "SVR",
+        "return (batch.use_by_date is None,",
+        "return (batch.use_by_date is not None,",
+    ),
+    ("SVR", 'sku, "issue", to_issue,', 'sku, "issue", quantity,'),
+    ("SVR", "    return to_issue", "    return quantity"),
+]
+EQUIVALENT = [
+    ("ROR", "if remaining == 0:", "if remaining <= 0:"),
+]
+
+
+def suite_passes(source_text):
+    with tempfile.TemporaryDirectory() as tmp:
+        for folder in ("stock_control", "bpt5"):
+            shutil.copytree(
+                os.path.join(ROOT, folder),
+                os.path.join(tmp, folder),
+                ignore=shutil.ignore_patterns("__pycache__"),
+            )
+        with open(os.path.join(tmp, SOURCE), "w") as handle:
+            handle.write(source_text)
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", *SUITES],
+            cwd=tmp,
+            capture_output=True,
+        )
+        return result.returncode == 0
+
+
+class TestIssueStockPynguinMutation(unittest.TestCase):
+
+    # Pynguin test that catches its mutants
+    def test_1(self):
+        def var_0(*args, **kwargs):
+            return 3510
+
+        var_1 = complex
+        var_2 = issuing_.Store(
+            warehouses=var_1, transfers=2669.31, product_suppliers=-1436.64
+        )
+        var_4 = var_2.__eq__(other=var_0)
+        with self.assertRaises(KeyError):
+            issuing_.issue_stock(
+                store=var_2,
+                sku=var_4,
+                quantity=var_0,
+                warehouse=var_0,
+                date=None,
+            )
+
+
+class TestIssueStockMutants(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, SOURCE)) as handle:
+            cls.original = handle.read()
+
+    def test_original_code_passes(self):
+        self.assertTrue(suite_passes(self.original))
+
+    # Every mutant is caught by the other tests
+    def test_every_mutant_is_killed(self):
+        for operator, old, new in MUTANTS:
+            with self.subTest(operator=operator, mutant=new):
+                self.assertIn(old, self.original)
+                self.assertFalse(
+                    suite_passes(self.original.replace(old, new, 1))
+                )
+
+    # The equivalent mutant cannot be caught
+    def test_equivalent_mutant_survives(self):
+        for operator, old, new in EQUIVALENT:
+            with self.subTest(operator=operator, mutant=new):
+                self.assertIn(old, self.original)
+                self.assertTrue(
+                    suite_passes(self.original.replace(old, new, 1))
+                )
+
+    def test_mutation_score(self):
+        total = len(MUTANTS) + len(EQUIVALENT)
+        self.assertEqual(len(MUTANTS) / (total - len(EQUIVALENT)), 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

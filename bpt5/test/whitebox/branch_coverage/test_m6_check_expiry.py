@@ -1,3 +1,7 @@
+"""M6 check_expiry - white-box: branch coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m6_fixtures import TODAY, ids, make_store, one_batch_store
 from stock_control.movements.batches import check_expiry
@@ -10,14 +14,17 @@ class TestCheckExpiryBranchCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_expiry(make_store(), TODAY, -1)
 
+    # Reject branch D2 true
     def test_branch_d2_true(self):
         with self.assertRaises(ValueError):
             check_expiry(make_store(), "today", 7)
 
+    # Branch l1 skip l2 skip
     def test_branch_l1_skip_l2_skip(self):
         result = check_expiry(Store(), TODAY, 7)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))
 
+    # Branch D3 true
     def test_branch_d3_true(self):
         result = check_expiry(one_batch_store(None), TODAY, 7)
         self.assertEqual(result["expiring"], [])
@@ -26,6 +33,7 @@ class TestCheckExpiryBranchCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_expiry(one_batch_store("2026-02-30"), TODAY, 7)
 
+    # Branch D3 false D5 true D6 true D6 false l2 enter
     def test_branch_d3_false_d5_true_d6_true_d6_false_l2_enter(self):
         result = check_expiry(make_store(), TODAY, 7)
         self.assertEqual(ids(result["expired"]), ["B1"])

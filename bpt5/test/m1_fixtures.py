@@ -1,3 +1,4 @@
+"""Shared test data for M1 receive_stock tests (Member 2)."""
 import copy
 from stock_control.models import Product, Warehouse
 from stock_control.store import Store

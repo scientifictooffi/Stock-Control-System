@@ -7,6 +7,8 @@ killed 18 (score 25.7%). test_3 and test_18 kill all 18, so they are kept.
 TestGetMovementsMutants runs 25 hand-made mutants (Lecture 10 operators)
 against the other M9 tests: 24 are killed and 1 is equivalent (a date is
 never false), score = 24 / (25 - 1) = 100%.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 import os
 import shutil
@@ -92,6 +94,7 @@ def suite_passes(source_text):
 
 class TestGetMovementsPynguinMutation(unittest.TestCase):
 
+    # Pynguin test that catches its mutants
     def test_3(self):
         var_0 = history_.Store(products=680.77,
                                purchase_orders=[-314.0, 3, -1191.99])
@@ -100,6 +103,7 @@ class TestGetMovementsPynguinMutation(unittest.TestCase):
             history_.get_movements(store=var_0, movement_type=var_1,
                                    end_date=True)
 
+    # Pynguin test that catches its mutants
     def test_18(self):
         var_0 = abs
         var_1 = history_.Store(
@@ -121,6 +125,7 @@ class TestGetMovementsMutants(unittest.TestCase):
     def test_original_code_passes(self):
         self.assertTrue(suite_passes(self.original))
 
+    # Every mutant is caught by the other tests
     def test_every_mutant_is_killed(self):
         for operator, old, new in MUTANTS:
             with self.subTest(operator=operator, mutant=new):
@@ -128,6 +133,7 @@ class TestGetMovementsMutants(unittest.TestCase):
                 self.assertFalse(
                     suite_passes(self.original.replace(old, new, 1)))
 
+    # The equivalent mutant cannot be caught
     def test_equivalent_mutant_survives(self):
         for operator, old, new in EQUIVALENT:
             with self.subTest(operator=operator, mutant=new):

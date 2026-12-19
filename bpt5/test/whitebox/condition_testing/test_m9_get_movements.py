@@ -10,6 +10,8 @@ D10 start given and day < start, D11 end given and day > end,
 D12 nothing found.
 Rows that cannot happen: C4 = F with C5 not checked is impossible
 (C5 is only checked when C4 is F); C8 is only checked when C6 and C7.
+
+Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m9_fixtures import history, make_store
@@ -25,6 +27,7 @@ class TestGetMovementsConditionTesting(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_movements(self.store, **filters)
 
+    # D1 conditions FF, tf tt, rejected
     def test_d1_ff_tf_tt(self):
         self.assertEqual(len(history(self.store)), 7)
         self.assertEqual(len(history(self.store, warehouse="MAIN")), 5)
@@ -39,10 +42,12 @@ class TestGetMovementsConditionTesting(unittest.TestCase):
     def test_d2_t_ft(self):
         self.refused(movement_type="   ")
 
+    # D2 conditions T, ff
     def test_d2_t_ff(self):
         self.assertEqual(history(self.store, movement_type="adjust"),
                          ["MV0005"])
 
+    # D5 rows, rejected
     def test_d5_rows(self):
         self.assertEqual(len(history(self.store, start_date="2026-12-01")),
                          6)
@@ -51,6 +56,7 @@ class TestGetMovementsConditionTesting(unittest.TestCase):
                                      end_date="2026-12-31")), 6)
         self.refused(start_date="2026-12-31", end_date="2026-12-01")
 
+    # D6 D7 D8 given and differs
     def test_d6_d7_d8_given_and_differs(self):
         self.assertEqual(history(self.store, sku="SAW-0001"),
                          ["MV0006", "MV0003"])
@@ -58,6 +64,7 @@ class TestGetMovementsConditionTesting(unittest.TestCase):
         self.assertEqual(len(history(self.store,
                                      movement_type="transfer out")), 1)
 
+    # D9 rows
     def test_d9_rows(self):
         self.assertIn("MV0007", history(self.store))
         self.assertNotIn("MV0007", history(self.store,
@@ -71,6 +78,7 @@ class TestGetMovementsConditionTesting(unittest.TestCase):
         self.assertEqual(history(self.store, end_date="2026-12-01"),
                          ["MV0001"])
 
+    # D12 is true and false
     def test_d12_true_and_false(self):
         with self.assertRaises(LookupError):
             get_movements(self.store, sku="NOPE")

@@ -5,6 +5,8 @@ are dictionary lookups. What can grow is the number of products in the
 store and the number of movements already saved (the new movement id
 comes after them), so each is tested with 0, 1, 2, m, n-1, n and n+1
 (n = 6), like P6, P7 and P9.
+
+Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m8_fixtures import DRILL, give_back, make_store
@@ -39,21 +41,26 @@ class TestProcessReturnStoreSize(unittest.TestCase):
         for n in range(count):
             self.assertEqual(store.products[f"EXT-{n:04d}"].quantity, 1)
 
+    # No other products
     def test_no_other_products(self):
         self.other_products(0)
 
     def test_one_other_product(self):
         self.other_products(1)
 
+    # Two other products
     def test_two_other_products(self):
         self.other_products(2)
 
+    # M other products
     def test_m_other_products(self):
         self.other_products(3)
 
+    # N minus one other products
     def test_n_minus_one_other_products(self):
         self.other_products(N - 1)
 
+    # N other products
     def test_n_other_products(self):
         self.other_products(N)
 
@@ -72,9 +79,11 @@ class TestProcessReturnHistorySize(unittest.TestCase):
     def test_no_movements(self):
         self.saved_movements(0)
 
+    # One movement
     def test_one_movement(self):
         self.saved_movements(1)
 
+    # Two movements
     def test_two_movements(self):
         self.saved_movements(2)
 
@@ -87,6 +96,7 @@ class TestProcessReturnHistorySize(unittest.TestCase):
     def test_n_movements(self):
         self.saved_movements(N)
 
+    # N plus one movements
     def test_n_plus_one_movements(self):
         self.saved_movements(N + 1)
 

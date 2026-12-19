@@ -1,3 +1,7 @@
+"""M6 check_expiry - white-box: symbolic execution (9 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.batches import check_expiry
@@ -22,10 +26,12 @@ def run(store, days=7, today="2026-11-30"):
 
 class TestCheckExpirySymbolicExecution(unittest.TestCase):
 
+    # Leaf 1, days not valid, rejected
     def test_leaf_l1_pc_days_not_valid(self):
         with self.assertRaises(ValueError):
             run(make_store(), days=False)
 
+    # Leaf 2, today not valid, rejected
     def test_leaf_l2_pc_today_not_valid(self):
         with self.assertRaises(ValueError):
             run(make_store(), today=None)
@@ -34,6 +40,7 @@ class TestCheckExpirySymbolicExecution(unittest.TestCase):
         result = run(make_store(use_by=None))
         self.assertEqual([], result["expiring"])
 
+    # Leaf 4, use by not valid, rejected
     def test_leaf_l4_pc_use_by_not_valid(self):
         with self.assertRaises(ValueError):
             run(make_store(use_by="2026-11-31"))
@@ -53,10 +60,12 @@ class TestCheckExpirySymbolicExecution(unittest.TestCase):
         self.assertEqual(7, run(make_store(use_by="2026-12-07"))
                          ["expiring"][0]["days_left"])
 
+    # Leaf 8, not shown
     def test_leaf_l8_pc_not_shown(self):
         result = run(make_store(use_by="2026-12-08"))
         self.assertEqual(([], []), (result["expiring"], result["expired"]))
 
+    # Leaf 9, no batches
     def test_leaf_l9_pc_no_batches(self):
         result = run(make_store(batch=False))
         self.assertEqual(([], []), (result["expiring"], result["expired"]))

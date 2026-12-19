@@ -1,3 +1,7 @@
+"""M3 adjust_stock - white-box: statement coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m3_fixtures import (
     MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store)
@@ -9,6 +13,7 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
     def setUp(self):
         self.store = make_store()
 
+    # Statement raise unknown product
     def test_statement_raise_unknown_product(self):
         with self.assertRaises(KeyError):
             adjust_stock(self.store, UNKNOWN_SKU, -1, "lost", "MAIN", TODAY)
@@ -17,6 +22,7 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -1, "broken", "MAIN", TODAY)
 
+    # Statement raise change
     def test_statement_raise_change(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, 0, "lost", "MAIN", TODAY)
@@ -25,6 +31,7 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -1, "lost", "EAST", TODAY)
 
+    # Statement raise below zero
     def test_statement_raise_below_zero(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -60, "lost", "MAIN", TODAY)
@@ -33,6 +40,7 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -20, "lost", "MAIN", TODAY)
 
+    # Statements success path
     def test_statements_success_path(self):
         self.assertEqual(
             adjust_stock(self.store, SKU, -20, "lost", "MAIN", TODAY, "kim"),

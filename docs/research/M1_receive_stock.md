@@ -56,3 +56,45 @@ Iteration 7: negate D2 -> status != "active"     => SKU="OLD-0001"
 Iteration 8: negate D1 -> SKU not in PRODUCTS    => SKU="TAP-0001"
 After iteration 8 no unexplored branch remains: 9 paths, 9 inputs.
 ```
+
+## Condition testing, loop testing and category partition
+
+The quantity check `not an int or a bool or not above 0` is tested with
+1.0 (T, -, -), True (F, T, -), 0 and -3 (F, F, T) and 1 (F, F, F); (T, T)
+cannot happen because a bool is always an int. The date check in
+`_parse_date` is tested with 2026-02-30 (not a date), 20261107 (a date, but
+not written as YYYY-MM-DD) and a valid date, and None is refused too. The
+use-by check is tested with no use-by date, a date before the delivery and
+the same day as the delivery (accepted). receive_stock has no loop of its
+own, so like P6, P7 and P9 the loop tests grow what can grow: the number of
+batches and movements already saved (the new ids come after them), each
+with 0, 1, 2, m, n-1, n and n+1 (n = 6). The category partition in
+`m1_receive_stock.tsl` has 5 categories. The error choices (unknown or not
+active product, quantity zero or not whole, unknown warehouse, invalid
+delivery date, use-by before the delivery or invalid) give 8 frames and the
+single choices (warehouse with no stock yet, use-by on the delivery day, no
+use-by date) give 3. The other choices give 2 quantity choices x 1 = 2
+frames, so 13 frames in total.
+
+## Mutation testing
+
+Lecture 10 and Lab 10. Mutation score = killed / (total - equivalent).
+Both parts are in `bpt5/test/whitebox/mutation_testing/test_m1_receive_stock.py`.
+
+```
+Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
+    52 mutants created, 3 killed, score 6.0%, branch coverage 9%
+    test_1 kills all 3, so it is kept.
+
+Hand-made mutants (one change each, all other M1 tests run against it):
+    ROR  relational operator    7 mutants   all killed
+    COR  conditional operator   2 mutants   all killed
+    UOI  unary operator         1 mutant    killed
+    AOR  arithmetic operator    2 mutants   all killed
+    SVR  value replacement      6 mutants   all killed
+    score = 18 / (18 - 0) = 100%
+```
+
+The Pynguin random tests from Lab 9 are in
+`bpt5/test/blackbox/random_testing/pynguin/test_m1_receive_stock_pynguin.py`.

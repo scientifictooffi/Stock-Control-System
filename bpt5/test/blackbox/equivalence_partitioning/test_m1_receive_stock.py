@@ -1,3 +1,7 @@
+"""M1 receive_stock - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m1_fixtures import (
     ACTIVE_SKU, ARCHIVED_SKU, START_QTY, TODAY, UNKNOWN_SKU, make_store,
@@ -10,6 +14,7 @@ class TestReceiveStockValidClasses(unittest.TestCase):
     def setUp(self):
         self.store = make_store()
 
+    # All rules pass
     def test_valid_class_all_rules_pass(self):
         result = receive_stock(self.store, ACTIVE_SKU, 10, "MAIN", TODAY)
         self.assertEqual(result, START_QTY + 10)
@@ -20,6 +25,7 @@ class TestReceiveStockValidClasses(unittest.TestCase):
         self.assertEqual(result, START_QTY + 10)
         self.assertEqual(self.store.batches[-1].use_by_date, "2027-03-01")
 
+    # Saved in history
     def test_valid_class_saved_in_history(self):
         receive_stock(self.store, ACTIVE_SKU, 6, "NORTH", TODAY, user="alex")
         product = self.store.products[ACTIVE_SKU]
@@ -47,24 +53,29 @@ class TestReceiveStockInvalidClasses(unittest.TestCase):
     def test_unknown_product(self):
         self.assert_refused(KeyError, UNKNOWN_SKU, 10, "MAIN", TODAY)
 
+    # Reject archived product
     def test_archived_product(self):
         self.assert_refused(ValueError, ARCHIVED_SKU, 10, "MAIN", TODAY)
 
+    # Reject quantity not positive
     def test_quantity_not_positive(self):
         self.assert_refused(ValueError, ACTIVE_SKU, -5, "MAIN", TODAY)
 
     def test_quantity_not_whole_number(self):
         self.assert_refused(ValueError, ACTIVE_SKU, 2.5, "MAIN", TODAY)
 
+    # Reject unknown warehouse
     def test_unknown_warehouse(self):
         self.assert_refused(ValueError, ACTIVE_SKU, 10, "EAST", TODAY)
 
     def test_date_wrong_format(self):
         self.assert_refused(ValueError, ACTIVE_SKU, 10, "MAIN", "07/11/2026")
 
+    # Reject date compact format
     def test_date_compact_format(self):
         self.assert_refused(ValueError, ACTIVE_SKU, 10, "MAIN", "20261107")
 
+    # Reject use by in the past
     def test_use_by_in_the_past(self):
         self.assert_refused(
             ValueError, ACTIVE_SKU, 10, "MAIN", TODAY, "2026-10-01")

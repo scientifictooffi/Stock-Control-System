@@ -1,3 +1,7 @@
+"""M5 reconcile_count - black-box: random testing (seeded).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from bpt5.test.m5_fixtures import TODAY, UNKNOWN_SKU, product, snapshot
@@ -73,6 +77,7 @@ class TestReconcileCountRandom(unittest.TestCase):
             and sku not in counted]
         self.assertEqual(result["not_counted"], expected_missing)
 
+    # Random counts follow the rules
     def test_random_counts_follow_the_rules(self):
         rng = random.Random(SEED)
         accepted = recount = refused = 0

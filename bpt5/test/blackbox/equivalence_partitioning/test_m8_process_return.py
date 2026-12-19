@@ -1,4 +1,7 @@
-"""M8 process_return - black-box: equivalence partitioning."""
+"""M8 process_return - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m8_fixtures import (
     DRILL, TODAY, UNKNOWN_SKU, give_back, make_store, snapshot, stock)
@@ -20,6 +23,7 @@ class TestProcessReturnEquivalencePartitioning(unittest.TestCase):
         self.assertEqual(stock(self.store), 17)
         self.assertEqual(self.store.products[DRILL].quantity, 22)
 
+    # Good return is saved as stock in
     def test_good_return_is_saved_as_stock_in(self):
         movement = give_back(self.store, quantity=2, sold=3)
         self.assertEqual(
@@ -28,6 +32,7 @@ class TestProcessReturnEquivalencePartitioning(unittest.TestCase):
             (DRILL, "IN", 2, "MAIN", TODAY, "counter"))
         self.assertIs(self.store.movements[-1], movement)
 
+    # Damaged items are kept aside
     def test_damaged_items_are_kept_aside(self):
         movement = give_back(self.store, condition="damaged")
         self.assertEqual(movement.movement_type, "return damaged")
@@ -39,9 +44,11 @@ class TestProcessReturnEquivalencePartitioning(unittest.TestCase):
         movement = give_back(self.store, sale_date="2026-11-20")
         self.assertIn("23 days", movement.reason)
 
+    # Return on the day of sale
     def test_return_on_the_day_of_sale(self):
         self.assertEqual(give_back(self.store, sale_date=TODAY).quantity, 1)
 
+    # Return to other warehouse
     def test_return_to_other_warehouse(self):
         give_back(self.store, warehouse="NORTH")
         self.assertEqual(stock(self.store, "NORTH"), 6)
@@ -50,15 +57,18 @@ class TestProcessReturnEquivalencePartitioning(unittest.TestCase):
         give_back(self.store, condition=" Good ")
         self.assertEqual(stock(self.store), 16)
 
+    # Reject after 30, days
     def test_after_30_days(self):
         self.assert_refused(ValueError, sale_date="2026-11-01")
 
+    # Reject more than was bought
     def test_more_than_was_bought(self):
         self.assert_refused(ValueError, quantity=3, sold=2)
 
     def test_return_before_sale(self):
         self.assert_refused(ValueError, sale_date="2026-12-20")
 
+    # Reject unknown product
     def test_unknown_product(self):
         self.assert_refused(KeyError, sku=UNKNOWN_SKU)
 
@@ -74,18 +84,23 @@ class TestProcessReturnEquivalencePartitioning(unittest.TestCase):
     def test_quantity_bool(self):
         self.assert_refused(ValueError, quantity=True)
 
+    # Reject sold quantity negative
     def test_sold_quantity_negative(self):
         self.assert_refused(ValueError, sold=-2)
 
+    # Reject condition unknown
     def test_condition_unknown(self):
         self.assert_refused(ValueError, condition="used")
 
+    # Reject condition not text
     def test_condition_not_text(self):
         self.assert_refused(ValueError, condition=None)
 
+    # Reject sale date not a date
     def test_sale_date_not_a_date(self):
         self.assert_refused(ValueError, sale_date="1st December")
 
+    # Reject return date not a date
     def test_return_date_not_a_date(self):
         self.assert_refused(ValueError, return_date="2026/12/13")
 

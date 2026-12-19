@@ -1,3 +1,7 @@
+"""M6 check_expiry - black-box: category partition (12 frames).
+
+Tools: TSLgenerator, unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m6_fixtures import MILK, TODAY, one_batch_store, snapshot
 from stock_control.movements.batches import check_expiry
@@ -19,12 +23,14 @@ class TestCheckExpiryCategoryPartition(unittest.TestCase):
     def test_frame_01_days_zero_or_negative_error(self):
         self.refused(days=0)
 
+    # Reject frame 2, days not whole number
     def test_frame_02_days_not_whole_number_error(self):
         self.refused(days=3.5)
 
     def test_frame_03_today_invalid_error(self):
         self.refused(today="2026-13-01")
 
+    # Frame 4, batch quantity zero
     def test_frame_04_batch_quantity_zero_single(self):
         store, result = self.run_check("2026-11-01", quantity=0)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))
@@ -36,17 +42,20 @@ class TestCheckExpiryCategoryPartition(unittest.TestCase):
     def test_frame_06_use_by_invalid_error(self):
         self.refused(use_by="soon")
 
+    # Frame 7, passed stock covers batch
     def test_frame_07_passed_stock_covers_batch(self):
         store, result = self.run_check("2026-11-25", quantity=10, stock=15)
         self.assertEqual(result["expired"][0]["batch_id"], "B1")
         self.assertEqual(store.products[MILK].stock_by_warehouse["MAIN"], 5)
 
+    # Frame 8, passed stock less than batch
     def test_frame_08_passed_stock_less_than_batch(self):
         store, result = self.run_check("2026-11-25", quantity=10, stock=4)
         self.assertEqual(result["expired"][0]["batch_id"], "B1")
         self.assertEqual(store.products[MILK].stock_by_warehouse["MAIN"], 0)
         self.assertEqual(store.movements[-1].quantity, 4)
 
+    # Frame 9, today
     def test_frame_09_today(self):
         store, result = self.run_check("2026-11-30")
         self.assertEqual(result["expiring"][0]["days_left"], 0)
@@ -55,10 +64,12 @@ class TestCheckExpiryCategoryPartition(unittest.TestCase):
         store, result = self.run_check("2026-12-03")
         self.assertEqual(result["expiring"][0]["days_left"], 3)
 
+    # Frame 11, exactly n
     def test_frame_11_exactly_n(self):
         store, result = self.run_check("2026-12-07")
         self.assertEqual(result["expiring"][0]["days_left"], 7)
 
+    # Frame 12, after n
     def test_frame_12_after_n(self):
         store, result = self.run_check("2026-12-20")
         self.assertEqual((result["expiring"], result["expired"]), ([], []))

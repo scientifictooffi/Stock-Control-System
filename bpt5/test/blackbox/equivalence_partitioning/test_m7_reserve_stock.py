@@ -1,4 +1,7 @@
-"""M7 reserve_stock - black-box: equivalence partitioning."""
+"""M7 reserve_stock - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TABLE, TODAY, UNKNOWN_SKU, cancel, hold, make_store, snapshot)
@@ -16,6 +19,7 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
             call()
         self.assertEqual(self.store, self.before)
 
+    # Hold is created
     def test_hold_is_created(self):
         reservation = hold(self.store, quantity=2, customer="Eve")
         self.assertEqual(
@@ -30,6 +34,7 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
         with self.assertRaises(ValueError):
             hold(self.store, quantity=1)
 
+    # Hold does not change stock
     def test_hold_does_not_change_stock(self):
         hold(self.store, quantity=2)
         self.assertEqual(self.store.products[CHAIR].quantity, 10)
@@ -38,6 +43,7 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
         self.assertEqual(hold(self.store, hold_days=3).expires_date,
                          "2026-12-13")
 
+    # Default hold is seven days
     def test_default_hold_is_seven_days(self):
         reservation = reserve_stock(self.store, CHAIR, 1, "Eve", TODAY)
         self.assertEqual(reservation.expires_date, "2026-12-17")
@@ -46,6 +52,7 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
         hold(self.store, quantity=7)
         self.assertEqual(self.store.reservations["RS0002"].status, "expired")
 
+    # Cancelled hold does not count
     def test_cancelled_hold_does_not_count(self):
         self.assertEqual(hold(self.store, quantity=7).quantity, 7)
 
@@ -64,30 +71,37 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
     def test_not_enough_free(self):
         self.assert_refused(ValueError, lambda: hold(self.store, quantity=8))
 
+    # Reject unknown product
     def test_unknown_product(self):
         self.assert_refused(KeyError, lambda: hold(self.store, UNKNOWN_SKU))
 
     def test_quantity_zero(self):
         self.assert_refused(ValueError, lambda: hold(self.store, quantity=0))
 
+    # Reject quantity negative
     def test_quantity_negative(self):
         self.assert_refused(ValueError, lambda: hold(self.store, quantity=-2))
 
+    # Reject quantity float
     def test_quantity_float(self):
         self.assert_refused(ValueError,
                             lambda: hold(self.store, quantity=1.5))
 
+    # Reject quantity bool
     def test_quantity_bool(self):
         self.assert_refused(ValueError,
                             lambda: hold(self.store, quantity=True))
 
+    # Reject customer blank
     def test_customer_blank(self):
         self.assert_refused(ValueError,
                             lambda: hold(self.store, customer="   "))
 
+    # Reject customer not text
     def test_customer_not_text(self):
         self.assert_refused(ValueError, lambda: hold(self.store, customer=5))
 
+    # Reject hold days zero
     def test_hold_days_zero(self):
         self.assert_refused(ValueError, lambda: hold(self.store, hold_days=0))
 
@@ -95,10 +109,12 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
         self.assert_refused(ValueError,
                             lambda: hold(self.store, hold_days=2.5))
 
+    # Reject today not a date
     def test_today_not_a_date(self):
         self.assert_refused(ValueError,
                             lambda: hold(self.store, today="10/12/2026"))
 
+    # Reject unknown action
     def test_unknown_action(self):
         self.assert_refused(ValueError, lambda: reserve_stock(
             self.store, CHAIR, 1, "Eve", TODAY, action="extend"))
@@ -106,9 +122,11 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
     def test_cancel_unknown_hold(self):
         self.assert_refused(KeyError, lambda: cancel(self.store, "RS0099"))
 
+    # Reject cancel already cancelled
     def test_cancel_already_cancelled(self):
         self.assert_refused(ValueError, lambda: cancel(self.store, "RS0003"))
 
+    # Reject cancel already ended
     def test_cancel_already_ended(self):
         self.assert_refused(ValueError, lambda: cancel(self.store, "RS0002"))
 
