@@ -7,6 +7,8 @@ killed 11 (score 14.3%). test_1 alone kills all 11, so it is the one kept.
 TestProcessReturnMutants runs 26 hand-made mutants (Lecture 10 operators)
 against the other M8 tests: 25 killed, 1 equivalent,
 score = 25 / (26 - 1) = 100%.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 import os
 import shutil
@@ -96,6 +98,7 @@ def suite_passes(source_text):
 
 class TestProcessReturnPynguinMutation(unittest.TestCase):
 
+    # Pynguin test that catches its mutants
     def test_1(self):
         def var_0(*args, **kwargs):
             return -104
@@ -126,6 +129,7 @@ class TestProcessReturnMutants(unittest.TestCase):
     def test_original_code_passes(self):
         self.assertTrue(suite_passes(self.original))
 
+    # Every mutant is caught by the other tests
     def test_every_mutant_is_killed(self):
         for operator, old, new in MUTANTS:
             with self.subTest(operator=operator, mutant=new):
@@ -133,6 +137,7 @@ class TestProcessReturnMutants(unittest.TestCase):
                 self.assertFalse(
                     suite_passes(self.original.replace(old, new, 1)))
 
+    # The equivalent mutant cannot be caught
     def test_equivalent_mutant_survives(self):
         for operator, old, new in EQUIVALENT:
             with self.subTest(operator=operator, mutant=new):

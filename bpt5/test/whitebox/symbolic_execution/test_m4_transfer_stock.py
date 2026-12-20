@@ -1,3 +1,7 @@
+"""M4 transfer_stock - white-box: symbolic execution (12 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Transfer, Warehouse
 from stock_control.movements.transfers import transfer_stock
@@ -29,18 +33,22 @@ class TestTransferStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(KeyError):
             transfer_stock(make_store(), "XYZ-9999", 5, "MAIN", "NORTH")
 
+    # Leaf 2, quantity not positive, rejected
     def test_leaf_l2_pc_quantity_not_positive(self):
         with self.assertRaises(ValueError):
             transfer_stock(make_store(), "PIP-0001", 0, "MAIN", "NORTH")
 
+    # Leaf 3, same warehouse, rejected
     def test_leaf_l3_pc_same_warehouse(self):
         with self.assertRaises(ValueError):
             transfer_stock(make_store(), "PIP-0001", 5, "MAIN", "MAIN")
 
+    # Leaf 4, unknown warehouse, rejected
     def test_leaf_l4_pc_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             transfer_stock(make_store(), "PIP-0001", 5, "MAIN", "EAST")
 
+    # Leaf 5, not enough stock, rejected
     def test_leaf_l5_pc_not_enough_stock(self):
         with self.assertRaises(ValueError):
             transfer_stock(make_store(), "PIP-0001", 21, "MAIN", "NORTH")
@@ -60,6 +68,7 @@ class TestTransferStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(KeyError):
             change(make_store(), "dispatch")
 
+    # Leaf 9, status not allowed, rejected
     def test_leaf_l9_pc_status_not_allowed(self):
         with self.assertRaises(ValueError):
             change(make_store("received"), "cancel")
@@ -68,12 +77,14 @@ class TestTransferStockSymbolicExecution(unittest.TestCase):
         self.assertEqual("in transit",
                          change(make_store("pending"), "dispatch").status)
 
+    # Leaf 11, receive
     def test_leaf_l11_pc_receive(self):
         store = make_store("in transit")
         self.assertEqual("received", change(store, "receive").status)
         self.assertEqual(5, store.products["PIP-0001"].stock_by_warehouse[
             "NORTH"])
 
+    # Leaf 12, cancel
     def test_leaf_l12_pc_cancel(self):
         store = make_store("in transit")
         self.assertEqual("cancelled", change(store, "cancel").status)

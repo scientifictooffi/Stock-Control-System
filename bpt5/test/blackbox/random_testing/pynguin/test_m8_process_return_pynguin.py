@@ -4,6 +4,8 @@ Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
 changed from pytest to unittest. Branch coverage 8%: every random
 input breaks the first rule, so each test expects an error.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 
 import sys
@@ -33,6 +35,7 @@ class TestProcessReturnPynguinRandom(unittest.TestCase):
                 warehouse=(),
             )
 
+    # Random input from Pynguin raises KeyError
     def test_1(self):
         var_0 = "@A6{v_%hx/7NRz-sw"
         var_1 = returns_.Movement(
@@ -59,6 +62,7 @@ class TestProcessReturnPynguinRandom(unittest.TestCase):
                 user=var_4,
             )
 
+    # Random input from Pynguin raises KeyError
     def test_2(self):
         var_0 = returns_.Store()
         var_1 = complex
@@ -74,6 +78,7 @@ class TestProcessReturnPynguinRandom(unittest.TestCase):
                 warehouse=var_1,
             )
 
+    # Random input from Pynguin raises KeyError
     def test_3(self):
         var_0 = bool
         var_1 = "pN`:G"
@@ -103,6 +108,7 @@ class TestProcessReturnPynguinRandom(unittest.TestCase):
                 warehouse=3563.9,
             )
 
+    # Random input from Pynguin raises KeyError
     def test_4(self):
         def var_0(*args, **kwargs):
             return "kGmPt-)p4?(\noW([V.<"

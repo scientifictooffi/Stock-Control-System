@@ -113,3 +113,27 @@ and "not zero" is the only other choice when it shows none.
 Frames: 1 single + 5 error + (3 + 2 + 2 differences) x 2 uncounted
 = 20 frames, one test per frame in `test_m5_reconcile_count.py` in the same
 package.
+
+## Mutation testing
+
+Lecture 10 and Lab 10. Mutation score = killed / (total - equivalent).
+Both parts are in `bpt5/test/whitebox/mutation_testing/test_m5_reconcile_count.py`.
+
+```
+Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
+    75 mutants created, 5 killed, score 6.7%, branch coverage 8%
+    test_17 kills all 5, so it is kept.
+
+Hand-made mutants (one change each, all other M5 tests run against it):
+    ROR  relational operator    6 mutants   all killed
+    UOI  unary operator         1 mutant    killed
+    COR  conditional operator   2 mutants   all killed
+    AOR  arithmetic operator    2 mutants   all killed
+    ABS  abs() removal          1 mutant    killed
+    SVR  value replacement      4 mutants   all killed
+    score = 16 / (16 - 0) = 100%
+```
+
+The Pynguin random tests from Lab 9 are in
+`bpt5/test/blackbox/random_testing/pynguin/test_m5_reconcile_count_pynguin.py`.

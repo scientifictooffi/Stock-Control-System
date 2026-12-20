@@ -1,3 +1,7 @@
+"""M2 issue_stock - white-box: symbolic execution (9 leaves).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
@@ -24,6 +28,7 @@ def make_store():
 
 class TestIssueStockSymbolicExecution(unittest.TestCase):
 
+    # Leaf 1, unknown sku, rejected
     def test_leaf_l1_pc_unknown_sku(self):
         with self.assertRaises(KeyError):
             issue_stock(make_store(), "XYZ-9999", 1, "MAIN", "2026-11-11")
@@ -32,10 +37,12 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 0, "MAIN", "2026-11-11")
 
+    # Leaf 3, unknown warehouse, rejected
     def test_leaf_l3_pc_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 1, "EAST", "2026-11-11")
 
+    # Leaf 4, not enough stock, rejected
     def test_leaf_l4_pc_not_enough_stock(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 11, "MAIN", "2026-11-11")
@@ -45,6 +52,7 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
             issue_stock(make_store(), "PIP-0001", 1, "NORTH", "2026-11-11",
                         True)
 
+    # Leaf 6, all rules hold
     def test_leaf_l6_pc_all_rules_hold(self):
         store = make_store()
         self.assertEqual(
@@ -64,6 +72,7 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
             5, issue_stock(store, "TAP-0001", 8, "MAIN", "2026-11-11", True))
         self.assertEqual(0, store.products["TAP-0001"].quantity)
 
+    # Leaf 9, part order needs unbatched stock
     def test_leaf_l9_pc_part_order_needs_unbatched_stock(self):
         store = make_store()
         self.assertEqual(

@@ -3,6 +3,8 @@
 The loop goes over every saved movement. It is tested with 0, 1, 2, m,
 n-1, n and n+1 passes (n = 6), with and without a filter that keeps
 only every second movement.
+
+Tools: unittest, coverage.py.
 """
 import unittest
 from datetime import date, timedelta
@@ -41,18 +43,22 @@ class TestGetMovementsLoop(unittest.TestCase):
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
     def test_two_passes(self):
         self.passes(2)
 
+    # Loop runs m times
     def test_m_passes(self):
         self.passes(3)
 
+    # Loop runs n-1 times
     def test_n_minus_one_passes(self):
         self.passes(N - 1)
 
+    # Loop runs n times
     def test_n_passes(self):
         self.passes(N)
 

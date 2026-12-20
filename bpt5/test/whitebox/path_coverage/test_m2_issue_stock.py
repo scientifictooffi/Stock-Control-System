@@ -1,3 +1,7 @@
+"""M2 issue_stock - white-box: path coverage (10 basis paths, V(G) = 10).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
@@ -20,14 +24,17 @@ class TestIssueStockPathCoverage(unittest.TestCase):
         self.assertEqual(issue_stock(self.store, *args), expected)
         self.assertEqual(self.store.movements[-1].reason, reason)
 
+    # Path 1, unknown product
     def test_path_1_unknown_product(self):
         self.assert_path_refused(
             KeyError, "does not exist", UNKNOWN_SKU, 1, "MAIN", TODAY)
 
+    # Path 2, bad quantity
     def test_path_2_bad_quantity(self):
         self.assert_path_refused(
             ValueError, "quantity", SKU, True, "MAIN", TODAY)
 
+    # Path 3, unknown warehouse
     def test_path_3_unknown_warehouse(self):
         self.assert_path_refused(
             ValueError, "warehouse", SKU, 1, "EAST", TODAY)
@@ -40,15 +47,18 @@ class TestIssueStockPathCoverage(unittest.TestCase):
         self.assert_path_refused(
             ValueError, "no stock", SKU, 3, "NORTH", TODAY, True)
 
+    # Path 6, success stops early
     def test_path_6_success_stops_early(self):
         self.assert_path_issued(
             3, "issued from B0002:3", SKU, 3, "MAIN", TODAY)
 
+    # Path 6, success uses all batches
     def test_path_6_success_uses_all_batches(self):
         self.assert_path_issued(
             9, "issued from B0002:3, B0001:4, B0003:2",
             SKU, 9, "MAIN", TODAY)
 
+    # Path 7, success no batches
     def test_path_7_success_no_batches(self):
         self.store.batches = []
         self.assert_path_issued(
@@ -63,10 +73,18 @@ class TestIssueStockPathCoverage(unittest.TestCase):
         self.assert_path_issued(
             5, "issued from B0004:5", OTHER_SKU, 8, "MAIN", TODAY, True)
 
+    # Path 9, part order with unbatched
     def test_path_9_part_order_with_unbatched(self):
         self.assert_path_issued(
             MAIN_QTY, "issued from B0002:3, B0001:4, B0003:2, no batch:1",
             SKU, 25, "MAIN", TODAY, True)
+
+    # Path 10, batches of other products or sites are skipped
+    def test_path_10_only_other_batches(self):
+        self.store.batches = [b for b in self.store.batches
+                              if b.sku != SKU or b.warehouse != "MAIN"]
+        self.assert_path_issued(2, "issued from no batch:2",
+                                SKU, 2, "MAIN", TODAY)
 
 
 if __name__ == "__main__":

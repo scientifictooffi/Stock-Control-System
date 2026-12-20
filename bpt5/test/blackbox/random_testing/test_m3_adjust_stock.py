@@ -1,3 +1,7 @@
+"""M3 adjust_stock - black-box: random testing (seeded).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from bpt5.test.m3_fixtures import SKU, TODAY, UNKNOWN_SKU, snapshot
@@ -59,6 +63,7 @@ def expected_error(store, sku, change, reason, warehouse, day, approver):
 
 class TestAdjustStockRandom(unittest.TestCase):
 
+    # Random inputs follow the rules
     def test_random_inputs_follow_the_rules(self):
         rng = random.Random(SEED)
         accepted = refused = 0

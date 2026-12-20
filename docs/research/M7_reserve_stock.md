@@ -107,4 +107,4 @@ M7 tests run against it):
 ```
 
 The Pynguin random tests from Lab 9 are in
-`bpt5/test/blackbox/random_testing/test_m7_reserve_stock_pynguin.py`.
+`bpt5/test/blackbox/random_testing/pynguin/test_m7_reserve_stock_pynguin.py`.

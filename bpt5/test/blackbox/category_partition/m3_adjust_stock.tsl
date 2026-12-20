@@ -1,0 +1,44 @@
+# Category Partition specification for
+# stock_control/movements/adjustments.py::adjust_stock (M3)
+# Run: TSLgenerator -s m3_adjust_stock.tsl
+
+Parameters:
+  Product:
+    exists.
+    unknown.                         [error]
+
+  Reason:
+    damaged.
+    lost.                            [single]
+    count error.                     [single]
+    any other reason.                [error]
+
+  Change:
+    negative.
+    positive.                        [single]
+    zero.                            [error]
+    not a whole number.              [error]
+
+  Warehouse:
+    existing.
+    unknown.                         [error]
+
+  Stock after change:
+    0 or more.
+    below 0.                         [error]
+
+  Size:
+    small.                           [property Small]
+    over 10 percent.                 [property Big]
+    over 500 pounds.                 [property Big]
+
+  Approval:
+    not needed.                      [if Small]
+    active manager.                  [if Big]
+    not a manager.                   [if Big]
+    inactive manager.                [if Big]
+    missing.                         [if Big]
+
+Environment:
+  Store:
+    MAIN and NORTH warehouses, pipe and dear tap, managers and staff.

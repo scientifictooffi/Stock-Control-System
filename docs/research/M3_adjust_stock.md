@@ -56,3 +56,44 @@ Iteration 6: negate D2 -> REASON not allowed     => REASON="stolen"
 Iteration 7: negate D1 -> SKU not in PRODUCTS    => SKU="XYZ-9999"
 After iteration 7 no unexplored branch remains: 8 paths, 8 inputs.
 ```
+
+## Condition testing, loop testing and category partition
+
+The change check is tested with -2.0 (T, -, -), False (F, T, -), 0
+(F, F, T) and 1 (F, F, F). The size check `over 10% or over 500 pounds` is
+tested with (T, -) 6 of 50, (F, T) 3 dear taps (750 pounds) and (F, F) 5 of
+50. The approval check `no such user or not a manager or not active` is
+tested with (T, -, -) nobody, (F, T, -) sam (staff), (F, F, T) lee
+(inactive) and (F, F, F) kim (active manager). adjust_stock has no loop of
+its own, so like P6, P7 and P9 the loop tests grow the number of other
+products and the number of movements already saved, each with 0, 1, 2, m,
+n-1, n and n+1 (n = 6). The category partition in `m3_adjust_stock.tsl` has
+7 categories. The error choices (unknown product, other reason, change zero
+or not whole, unknown warehouse, stock below 0) give 6 frames and the
+single choices (lost, count error, positive change) give 3. The other
+choices give 1 small change + 2 big kinds x 4 approval choices = 9 frames, so
+18 frames in total.
+
+## Mutation testing
+
+Lecture 10 and Lab 10. Mutation score = killed / (total - equivalent).
+Both parts are in `bpt5/test/whitebox/mutation_testing/test_m3_adjust_stock.py`.
+
+```
+Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
+    83 mutants created, 17 killed, score 20.5%, branch coverage 7%
+    test_18 kills all 17, so it is kept.
+
+Hand-made mutants (one change each, all other M3 tests run against it):
+    ROR  relational operator    9 mutants   all killed
+    UOI  unary operator         1 mutant    killed
+    COR  conditional operator   2 mutants   all killed
+    AOR  arithmetic operator    3 mutants   all killed
+    SVR  value replacement      4 mutants   all killed
+    ABS  abs() removal          1 mutant    killed
+    score = 20 / (20 - 0) = 100%
+```
+
+The Pynguin random tests from Lab 9 are in
+`bpt5/test/blackbox/random_testing/pynguin/test_m3_adjust_stock_pynguin.py`.

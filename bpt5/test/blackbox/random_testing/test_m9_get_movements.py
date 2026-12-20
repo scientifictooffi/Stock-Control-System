@@ -1,4 +1,7 @@
-"""M9 get_movements - black-box: random testing (seeded, 500 runs)."""
+"""M9 get_movements - black-box: random testing (seeded, 500 runs).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from datetime import date, timedelta
@@ -59,6 +62,7 @@ class TestGetMovementsRandom(unittest.TestCase):
                  reverse=True)
         return [m.movement_id for m in out]
 
+    # Random filters follow the rules
     def test_random_filters_follow_the_rules(self):
         rng = random.Random(SEED)
         found = empty = refused = 0

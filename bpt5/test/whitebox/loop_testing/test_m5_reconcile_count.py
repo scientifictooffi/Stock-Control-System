@@ -1,3 +1,7 @@
+"""M5 reconcile_count - white-box: loop testing.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m5_fixtures import TODAY, UNKNOWN_SKU, product
 from stock_control.models import Warehouse
@@ -29,6 +33,7 @@ class TestReconcileCountLoopsL1L2(unittest.TestCase):
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
@@ -38,12 +43,15 @@ class TestReconcileCountLoopsL1L2(unittest.TestCase):
     def test_m_passes(self):
         self.passes(3)
 
+    # Loop runs n-1 times
     def test_n_minus_one_passes(self):
         self.passes(N - 1)
 
+    # Loop runs n times
     def test_n_passes(self):
         self.assertEqual(self.passes(N)["recount"], [])
 
+    # Reject n plus one passes
     def test_n_plus_one_passes_is_refused(self):
         counted = {sku: 10 for sku in SKUS[:N]}
         counted[UNKNOWN_SKU] = 10
@@ -62,21 +70,26 @@ class TestReconcileCountLoopL3(unittest.TestCase):
         result = reconcile_count(make_store(size), {}, "MAIN", TODAY)
         self.assertEqual(result["not_counted"], SKUS[:size])
 
+    # Loop is skipped
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
+    # Loop runs twice
     def test_two_passes(self):
         self.passes(2)
 
+    # Loop runs m times
     def test_m_passes(self):
         self.passes(3)
 
     def test_n_minus_one_passes(self):
         self.passes(N - 1)
 
+    # Loop runs n times
     def test_n_passes(self):
         self.passes(N)
 

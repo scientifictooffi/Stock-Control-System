@@ -1,3 +1,7 @@
+"""M5 reconcile_count - white-box: statement coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m5_fixtures import (
     PIPE, TAP, TODAY, UNKNOWN_SKU, VALVE, make_store, statuses)
@@ -9,6 +13,7 @@ class TestReconcileCountStatementCoverage(unittest.TestCase):
     def setUp(self):
         self.store = make_store()
 
+    # Statement raise unknown warehouse
     def test_statement_raise_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             reconcile_count(self.store, {PIPE: 1}, "EAST", TODAY)
@@ -17,6 +22,7 @@ class TestReconcileCountStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             reconcile_count(self.store, None, "MAIN", TODAY)
 
+    # Statement raise unknown product
     def test_statement_raise_unknown_product(self):
         with self.assertRaises(KeyError):
             reconcile_count(self.store, {UNKNOWN_SKU: 1}, "MAIN", TODAY)
@@ -25,6 +31,7 @@ class TestReconcileCountStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             reconcile_count(self.store, {PIPE: -5}, "MAIN", TODAY)
 
+    # Statements full report
     def test_statements_full_report(self):
         result = reconcile_count(self.store, {PIPE: 100, TAP: 40}, "MAIN",
                                  TODAY)

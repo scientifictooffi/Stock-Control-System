@@ -1,3 +1,4 @@
+"""Shared test data for M7 reserve_stock tests (Member 2)."""
 import copy
 from stock_control.models import Product, Reservation, Warehouse
 from stock_control.movements.reservations import reserve_stock

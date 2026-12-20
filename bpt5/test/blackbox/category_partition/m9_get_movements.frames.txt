@@ -3,8 +3,7 @@
   TSLgenerator
 
   (C) University of California Irvine,
-      Oregon State University, and
-      Georgia Institute of Technology, 2001-2014
+      and Oregon State University, 2001
 ----------------------------------------
 
 Test Case 1  		<single>

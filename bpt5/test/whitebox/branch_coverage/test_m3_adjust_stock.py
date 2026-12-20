@@ -1,3 +1,7 @@
+"""M3 adjust_stock - white-box: branch coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m3_fixtures import (
     MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store)
@@ -9,14 +13,17 @@ class TestAdjustStockBranchCoverage(unittest.TestCase):
     def setUp(self):
         self.store = make_store()
 
+    # Reject branch product true
     def test_branch_product_true(self):
         with self.assertRaises(KeyError):
             adjust_stock(self.store, UNKNOWN_SKU, -1, "lost", "MAIN", TODAY)
 
+    # Reject branch reason true
     def test_branch_reason_true(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -1, "theft", "MAIN", TODAY)
 
+    # Reject branch change true
     def test_branch_change_true(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, 2.5, "lost", "MAIN", TODAY)
@@ -29,11 +36,13 @@ class TestAdjustStockBranchCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -51, "lost", "MAIN", TODAY, "kim")
 
+    # Reject branch approver true
     def test_branch_approver_true(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, -10, "damaged", "MAIN", TODAY,
                          "sam")
 
+    # Branch big change true
     def test_branch_big_change_true(self):
         self.assertEqual(
             adjust_stock(self.store, SKU, -10, "damaged", "MAIN", TODAY,

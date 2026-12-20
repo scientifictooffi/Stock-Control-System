@@ -1,4 +1,7 @@
-"""M7 reserve_stock - white-box: statement coverage."""
+"""M7 reserve_stock - white-box: statement coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, make_store)
@@ -18,10 +21,12 @@ class TestReserveStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(KeyError):
             cancel(self.store, "RS0042")
 
+    # Statement raise cannot cancel
     def test_statement_raise_cannot_cancel(self):
         with self.assertRaises(ValueError):
             cancel(self.store, "RS0003")
 
+    # Statements cancel
     def test_statements_cancel(self):
         self.assertEqual(cancel(self.store, "RS0001").status, "cancelled")
 
@@ -29,6 +34,7 @@ class TestReserveStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(KeyError):
             hold(self.store, UNKNOWN_SKU)
 
+    # Statement raise quantity
     def test_statement_raise_quantity(self):
         with self.assertRaises(ValueError):
             hold(self.store, quantity=0)
@@ -37,14 +43,17 @@ class TestReserveStockStatementCoverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             hold(self.store, customer="")
 
+    # Statement raise hold days
     def test_statement_raise_hold_days(self):
         with self.assertRaises(ValueError):
             hold(self.store, hold_days=0)
 
+    # Statement raise not enough free
     def test_statement_raise_not_enough_free(self):
         with self.assertRaises(ValueError):
             hold(self.store, quantity=8)
 
+    # Statements create
     def test_statements_create(self):
         reservation = hold(self.store, quantity=7)
         self.assertEqual(reservation.status, "active")

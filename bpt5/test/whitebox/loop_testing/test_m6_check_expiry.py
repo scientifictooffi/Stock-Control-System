@@ -1,3 +1,7 @@
+"""M6 check_expiry - white-box: loop testing.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from datetime import date, timedelta
 from stock_control.models import Batch, Product, Warehouse
@@ -35,18 +39,23 @@ class TestCheckExpiryLoopL1(unittest.TestCase):
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
+    # Loop runs twice
     def test_two_passes(self):
         self.passes(2)
 
+    # Loop runs m times
     def test_m_passes(self):
         self.passes(3)
 
+    # Loop runs n-1 times
     def test_n_minus_one_passes(self):
         self.passes(N - 1)
 
+    # Loop runs n times
     def test_n_passes(self):
         self.passes(N)
 
@@ -68,9 +77,11 @@ class TestCheckExpiryLoopL2(unittest.TestCase):
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
+    # Loop runs twice
     def test_two_passes(self):
         self.passes(2)
 
@@ -83,6 +94,7 @@ class TestCheckExpiryLoopL2(unittest.TestCase):
     def test_n_passes(self):
         self.passes(N)
 
+    # Loop runs n+1 times
     def test_n_plus_one_passes(self):
         self.passes(N + 1)
 

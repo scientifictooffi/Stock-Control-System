@@ -4,6 +4,8 @@ Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
 changed from pytest to unittest. Branch coverage 8%: every random
 input breaks the first rule, so each test expects ValueError.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 
 import sys
@@ -34,6 +36,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 store=var_0, sku=False, quantity=var_0, customer=(), today=None
             )
 
+    # Random input from Pynguin raises ValueError
     def test_2(self):
         var_0 = hash
         with self.assertRaises(ValueError):
@@ -47,6 +50,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_3(self):
         var_0 = str
         with self.assertRaises(ValueError):
@@ -60,6 +64,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_4(self):
         var_0 = abs
         with self.assertRaises(ValueError):
@@ -112,6 +117,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=[],
             )
 
+    # Random input from Pynguin raises ValueError
     def test_7(self):
         var_0 = set
         var_1 = reservations_.Reservation(
@@ -156,6 +162,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=complex(-4118.0, 369.252942),
             )
 
+    # Random input from Pynguin raises ValueError
     def test_9(self):
         var_0 = "uMINY$DQQ"
         var_1 = -3298
@@ -189,6 +196,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=-1685.96,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_10(self):
         def var_0(*args, **kwargs):
             return "I{LH]W?h/%bwd|dy3_"
@@ -202,6 +210,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_11(self):
         var_0 = "8is\ne\njOX{(qL{"
         var_1 = str
@@ -228,6 +237,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=-4035.86,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_12(self):
         with self.assertRaises(ValueError):
             reservations_.reserve_stock(
@@ -318,6 +328,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=b"\xba\xd9l\x82!\x14\xa0\x81\xf5\x08\xba\xe1",
             )
 
+    # Random input from Pynguin raises ValueError
     def test_18(self):
         var_0 = str
         var_1 = reservations_.Store(
@@ -337,6 +348,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_19(self):
         var_0 = float
         with self.assertRaises(ValueError):
@@ -348,6 +360,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today="qO}5/ s+0V 1R",
             )
 
+    # Random input from Pynguin raises ValueError
     def test_20(self):
         var_0 = tuple
         var_1 = reservations_.Reservation(
@@ -379,6 +392,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=(),
             )
 
+    # Random input from Pynguin raises ValueError
     def test_21(self):
         var_0 = tuple
         with self.assertRaises(ValueError):
@@ -392,6 +406,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=False,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_22(self):
         var_0 = float
         with self.assertRaises(ValueError):
@@ -405,6 +420,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_23(self):
         var_0 = dict
         with self.assertRaises(ValueError):
@@ -417,6 +433,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_24(self):
         var_0 = float
         with self.assertRaises(ValueError):
@@ -430,6 +447,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_25(self):
         var_0 = hash
         with self.assertRaises(ValueError):
@@ -474,6 +492,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_5,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_27(self):
         var_0 = ")p\x0bgN+[ ZK]Y;|h3\t/"
         var_1 = 'B"xO'
@@ -525,6 +544,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=var_1,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_29(self):
         def var_0(*args, **kwargs):
             return []

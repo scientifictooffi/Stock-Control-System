@@ -1,3 +1,7 @@
+# Category Partition specification for
+# stock_control/movements/reservations.py::reserve_stock (M7)
+# Run: TSLgenerator -s m7_reserve_stock.tsl
+
 Parameters:
   Action:
     create.                          [property Create]

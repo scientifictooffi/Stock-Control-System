@@ -1,3 +1,7 @@
+"""M1 receive_stock - white-box: concolic testing (9 iterations).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
@@ -21,11 +25,13 @@ class TestReceiveStockConcolic(unittest.TestCase):
                               "2026-12-01")
         self.assertEqual(5, total)
 
+    # Reject iteration 1, negate D8 use by before date
     def test_iteration_1_negate_d8_use_by_before_date(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-07",
                           "2026-11-06")
 
+    # Reject iteration 2, negate D7 use by not valid
     def test_iteration_2_negate_d7_use_by_not_valid(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-07",
@@ -41,14 +47,17 @@ class TestReceiveStockConcolic(unittest.TestCase):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-02-30")
 
+    # Reject iteration 5, negate D4 warehouse
     def test_iteration_5_negate_d4_warehouse(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 5, "EAST", "2026-11-07")
 
+    # Reject iteration 6, negate D3 quantity
     def test_iteration_6_negate_d3_quantity(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "PIP-0001", 0, "MAIN", "2026-11-07")
 
+    # Reject iteration 7, negate D2 not active
     def test_iteration_7_negate_d2_not_active(self):
         with self.assertRaises(ValueError):
             receive_stock(make_store(), "OLD-0001", 5, "MAIN", "2026-11-07")

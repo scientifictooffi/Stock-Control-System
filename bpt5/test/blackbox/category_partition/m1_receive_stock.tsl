@@ -1,0 +1,35 @@
+# Category Partition specification for
+# stock_control/movements/receiving.py::receive_stock (M1)
+# Run: TSLgenerator -s m1_receive_stock.tsl
+
+Parameters:
+  Product:
+    active.
+    unknown.                         [error]
+    not active.                      [error]
+
+  Quantity:
+    one.
+    more than one.
+    zero or negative.                [error]
+    not a whole number.              [error]
+
+  Warehouse:
+    has stock already.
+    no stock yet.                    [single]
+    unknown.                         [error]
+
+  Delivery date:
+    valid date.
+    invalid date.                    [error]
+
+  Use-by date:
+    after the delivery date.
+    same as the delivery date.       [single]
+    not given.                       [single]
+    before the delivery date.        [error]
+    invalid date.                    [error]
+
+Environment:
+  Store:
+    MAIN and NORTH warehouses, one active and one archived product.

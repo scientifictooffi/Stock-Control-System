@@ -1,4 +1,7 @@
-"""M8 process_return - black-box: random testing (seeded, 500 runs)."""
+"""M8 process_return - black-box: random testing (seeded, 500 runs).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from datetime import date, timedelta
@@ -13,6 +16,7 @@ CONDITIONS = ["good", "damaged", "Good", " DAMAGED ", "used", ""]
 
 class TestProcessReturnRandom(unittest.TestCase):
 
+    # Random returns follow the rules
     def test_random_returns_follow_the_rules(self):
         rng = random.Random(SEED)
         good = damaged = refused = 0

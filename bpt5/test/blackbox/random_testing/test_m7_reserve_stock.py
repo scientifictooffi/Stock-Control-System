@@ -1,4 +1,7 @@
-"""M7 reserve_stock - black-box: random testing (seeded, 500 runs)."""
+"""M7 reserve_stock - black-box: random testing (seeded, 500 runs).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from datetime import date, timedelta
@@ -86,6 +89,7 @@ class TestReserveStockRandom(unittest.TestCase):
         self.assertEqual(store.reservations[rid].status, "cancelled")
         return "cancelled"
 
+    # Random holds follow the rules
     def test_random_holds_follow_the_rules(self):
         rng = random.Random(SEED)
         counts = {"created": 0, "cancelled": 0, "refused": 0}

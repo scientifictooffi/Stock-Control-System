@@ -1,3 +1,4 @@
+"""Shared test data for M8 process_return tests (Member 2)."""
 import copy
 from stock_control.models import Product, Warehouse
 from stock_control.movements.returns import process_return

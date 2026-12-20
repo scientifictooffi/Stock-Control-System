@@ -4,6 +4,8 @@ Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
 changed from pytest to unittest. Branch coverage 24%: random inputs are
 not a real Store, so each test expects an error.
+
+Tools: Pynguin, unittest, coverage.py.
 """
 
 import sys
@@ -26,6 +28,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
                 end_date=3,
             )
 
+    # Random input from Pynguin raises AttributeError
     def test_1(self):
         def var_0(*args, **kwargs):
             return 930
@@ -43,6 +46,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             history_.get_movements(store=None, start_date=var_0)
 
+    # Random input from Pynguin raises ValueError
     def test_3(self):
         var_0 = history_.Store(
             products=680.77, purchase_orders=[-314.0, 3, -1191.99]
@@ -53,16 +57,19 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
                 store=var_0, movement_type=var_1, end_date=True
             )
 
+    # Random input from Pynguin raises AttributeError
     def test_4(self):
         with self.assertRaises(AttributeError):
             history_.get_movements(
                 store=b"\xcc\xca\x1d\xdcA\"\xa7\x85\xd1\xa6\xa5X\x1d\xdf'"
             )
 
+    # Random input from Pynguin raises ValueError
     def test_5(self):
         with self.assertRaises(ValueError):
             history_.get_movements(store=None, end_date=b"[\xb1\x07X")
 
+    # Random input from Pynguin raises AttributeError
     def test_6(self):
         with self.assertRaises(AttributeError):
             history_.get_movements(store=1888.55)
@@ -103,10 +110,12 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(AttributeError):
             history_.get_movements(store=[], warehouse=149, start_date=None)
 
+    # Random input from Pynguin raises AttributeError
     def test_12(self):
         with self.assertRaises(AttributeError):
             history_.get_movements(store=True, warehouse=set())
 
+    # Random input from Pynguin raises ValueError
     def test_13(self):
         with self.assertRaises(ValueError):
             history_.get_movements(
@@ -121,6 +130,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             history_.get_movements(store="Rz-swE'!V{fS", start_date=var_0)
 
+    # Random input from Pynguin raises AttributeError
     def test_15(self):
         def var_0(*args, **kwargs):
             return ["^l\tv&\x0cC{ 2}Wp7QlM#", -817.36, 1558.67]
@@ -128,17 +138,20 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(AttributeError):
             history_.get_movements(store=var_0, sku=var_0, warehouse=var_0)
 
+    # Random input from Pynguin raises ValueError
     def test_16(self):
         with self.assertRaises(ValueError):
             history_.get_movements(
                 store=b"@sT\xae|x\x89", start_date="$Ei9ij4N?+e\\"
             )
 
+    # Random input from Pynguin raises ValueError
     def test_17(self):
         var_0 = int
         with self.assertRaises(ValueError):
             history_.get_movements(store=var_0, movement_type=var_0)
 
+    # Random input from Pynguin raises LookupError
     def test_18(self):
         var_0 = abs
         var_1 = history_.Store(
@@ -149,6 +162,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(LookupError):
             history_.get_movements(store=var_1, sku=var_1)
 
+    # Random input from Pynguin raises ValueError
     def test_19(self):
         var_0 = tuple
         var_1 = history_.Store(products=var_0, audit_log=None)
@@ -162,6 +176,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
                 store=b"z\xfd\xe7\xb7\xf8\xd8\xa7", sku=var_0
             )
 
+    # Random input from Pynguin raises ValueError
     def test_21(self):
         var_0 = complex
         with self.assertRaises(ValueError):
@@ -174,10 +189,12 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             history_.get_movements(store=-2811.38, movement_type=var_0)
 
+    # Random input from Pynguin raises ValueError
     def test_23(self):
         with self.assertRaises(ValueError):
             history_.get_movements(store="", sku=None, end_date="\tP:VZD")
 
+    # Random input from Pynguin raises AttributeError
     def test_24(self):
         var_0 = str
         with self.assertRaises(AttributeError):
@@ -188,6 +205,7 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
                 end_date=var_0,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_25(self):
         with self.assertRaises(ValueError):
             history_.get_movements(
@@ -199,10 +217,12 @@ class TestGetMovementsPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             history_.get_movements(store=var_0, end_date=[])
 
+    # Random input from Pynguin raises ValueError
     def test_27(self):
         with self.assertRaises(ValueError):
             history_.get_movements(store=(), warehouse=None, end_date=[])
 
+    # Random input from Pynguin raises ValueError
     def test_28(self):
         with self.assertRaises(ValueError):
             history_.get_movements(

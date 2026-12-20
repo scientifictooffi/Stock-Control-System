@@ -1,3 +1,7 @@
+"""M5 reconcile_count - white-box: path coverage (10 paths).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m5_fixtures import (
     BOX, PIPE, TAP, TODAY, UNKNOWN_SKU, make_store, product, statuses)
@@ -22,6 +26,7 @@ class TestReconcileCountPathCoverage(unittest.TestCase):
             reconcile_count(make_store(), {}, "EAST", TODAY)
         self.assertIn("warehouse", str(ctx.exception))
 
+    # Reject path 2, not a map
     def test_path_2_not_a_map(self):
         with self.assertRaises(ValueError) as ctx:
             reconcile_count(make_store(), [], "MAIN", TODAY)
@@ -31,6 +36,7 @@ class TestReconcileCountPathCoverage(unittest.TestCase):
         with self.assertRaises(KeyError):
             reconcile_count(make_store(), {UNKNOWN_SKU: 2}, "MAIN", TODAY)
 
+    # Reject path 4, bad quantity
     def test_path_4_bad_quantity(self):
         with self.assertRaises(ValueError) as ctx:
             reconcile_count(make_store(), {PIPE: -2}, "MAIN", TODAY)
@@ -40,22 +46,26 @@ class TestReconcileCountPathCoverage(unittest.TestCase):
         result = reconcile_count(store_with(), {}, "MAIN", TODAY)
         self.assertEqual((result["lines"], result["not_counted"]), ([], []))
 
+    # Path 6, nothing counted product listed
     def test_path_6_nothing_counted_product_listed(self):
         result = reconcile_count(store_with((TAP, {"MAIN": 5})), {},
                                  "MAIN", TODAY)
         self.assertEqual(result["not_counted"], [TAP])
 
+    # Path 7, nothing counted product elsewhere
     def test_path_7_nothing_counted_product_elsewhere(self):
         result = reconcile_count(store_with((BOX, {"NORTH": 5})), {},
                                  "MAIN", TODAY)
         self.assertEqual(result["not_counted"], [])
 
+    # Path 8, counted accepted
     def test_path_8_counted_accepted(self):
         result = reconcile_count(store_with((PIPE, {"MAIN": 100})),
                                  {PIPE: 101}, "MAIN", TODAY)
         self.assertEqual(statuses(result), {PIPE: "accepted"})
         self.assertEqual(result["not_counted"], [])
 
+    # Path 9, counted recount
     def test_path_9_counted_recount(self):
         result = reconcile_count(store_with((PIPE, {"MAIN": 100})),
                                  {PIPE: 110}, "MAIN", TODAY)

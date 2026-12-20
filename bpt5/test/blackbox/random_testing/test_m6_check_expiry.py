@@ -1,3 +1,7 @@
+"""M6 check_expiry - black-box: random testing (seeded).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from datetime import date, timedelta
@@ -48,6 +52,7 @@ class TestCheckExpiryRandom(unittest.TestCase):
                 expiring.append(batch.batch_id)
         return sorted(expiring), sorted(expired), removed
 
+    # Random batches follow the rules
     def test_random_batches_follow_the_rules(self):
         rng = random.Random(SEED)
         shown = marked = refused = 0

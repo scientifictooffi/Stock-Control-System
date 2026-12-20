@@ -114,3 +114,33 @@ status is only chosen when a change action points at an existing transfer.
 Frames: 10 error + 1 single + 1 create + 3 change actions x 4 statuses
 = 23 frames, one test per frame in `test_m4_transfer_stock.py` in the same
 package.
+
+## Loop testing
+
+transfer_stock has no loop of its own: the product, warehouse and transfer
+checks are dictionary lookups. Like P6, P7 and P9 the loop tests grow what
+can grow: the number of transfers and movements already saved (the new
+transfer and movement ids come after them), each with 0, 1, 2, m, n-1, n
+and n+1 (n = 6).
+
+## Mutation testing
+
+Lecture 10 and Lab 10. Mutation score = killed / (total - equivalent).
+Both parts are in `bpt5/test/whitebox/mutation_testing/test_m4_transfer_stock.py`.
+
+```
+Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
+--seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
+    92 mutants created, 26 killed, score 28.3%, branch coverage 17%
+    test_0 and test_14 kill all 26, so they are kept.
+
+Hand-made mutants (one change each, all other M4 tests run against it):
+    ROR  relational operator   10 mutants   all killed
+    COR  conditional operator   1 mutant    killed
+    AOR  arithmetic operator    2 mutants   all killed
+    SVR  value replacement      5 mutants   all killed
+    score = 18 / (18 - 0) = 100%
+```
+
+The Pynguin random tests from Lab 9 are in
+`bpt5/test/blackbox/random_testing/pynguin/test_m4_transfer_stock_pynguin.py`.

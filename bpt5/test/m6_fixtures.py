@@ -1,3 +1,4 @@
+"""Shared test data for M6 check_expiry tests (Member 2)."""
 import copy
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.store import Store

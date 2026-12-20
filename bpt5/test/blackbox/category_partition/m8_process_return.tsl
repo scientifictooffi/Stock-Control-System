@@ -1,3 +1,7 @@
+# Category Partition specification for
+# stock_control/movements/returns.py::process_return (M8)
+# Run: TSLgenerator -s m8_process_return.tsl
+
 Parameters:
   Product:
     existing product.

@@ -1,0 +1,115 @@
+"""M2 issue_stock - white-box: condition testing.
+
+D1 product is None.
+D2 C1 or C2 or C3: C1 = quantity not an int, C2 = quantity is a bool,
+C3 = quantity <= 0. Rows (T, -, -), (F, T, -), (F, F, T), (F, F, F).
+D3 warehouse unknown. D4 quantity > stock. D5 part orders not allowed.
+D6 stock == 0.
+Batch filter C4 and C5 and C6: C4 = same product, C5 = same warehouse,
+C6 = batch quantity > 0. Rows (F, -, -), (T, F, -), (T, T, F), (T, T, T).
+D7 nothing left to issue (stops the loop). D8 stock left with no batch.
+
+Tools: unittest, coverage.py.
+"""
+import unittest
+from bpt5.test.m2_fixtures import (
+    MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, batch, make_store)
+from stock_control.models import Batch
+from stock_control.movements.issuing import issue_stock
+
+
+class TestIssueStockConditionTesting(unittest.TestCase):
+
+    def setUp(self):
+        self.store = make_store()
+
+    def issue(self, quantity=3, warehouse="MAIN", partial=False, sku=SKU):
+        return issue_stock(self.store, sku, quantity, warehouse, TODAY,
+                           partial)
+
+    def test_d1_true(self):
+        with self.assertRaises(KeyError):
+            self.issue(sku=UNKNOWN_SKU)
+
+    def test_d2_t_not_int(self):
+        with self.assertRaises(ValueError):
+            self.issue(quantity=2.0)
+
+    # D2 conditions FT, bool, rejected
+    def test_d2_ft_bool(self):
+        with self.assertRaises(ValueError):
+            self.issue(quantity=True)
+
+    def test_d2_fft_not_above_zero(self):
+        with self.assertRaises(ValueError):
+            self.issue(quantity=0)
+
+    def test_d2_fff_whole_above_zero(self):
+        self.assertEqual(self.issue(quantity=1), 1)
+
+    # D3 is true, rejected
+    def test_d3_true(self):
+        with self.assertRaises(ValueError):
+            self.issue(warehouse="EAST")
+
+    def test_d4_false(self):
+        self.assertEqual(self.issue(quantity=MAIN_QTY), MAIN_QTY)
+
+    def test_d4_true_d5_true(self):
+        with self.assertRaises(ValueError):
+            self.issue(quantity=MAIN_QTY + 1)
+
+    # D4 is true, D5 false D6 true, rejected
+    def test_d4_true_d5_false_d6_true(self):
+        with self.assertRaises(ValueError):
+            self.issue(quantity=1, warehouse="NORTH", partial=True)
+
+    # D4 is true, D5 false D6 false
+    def test_d4_true_d5_false_d6_false(self):
+        self.assertEqual(self.issue(quantity=MAIN_QTY + 1, partial=True),
+                         MAIN_QTY)
+
+    # Filter rows
+    def test_filter_rows(self):
+        self.store.batches.append(
+            Batch("B0005", SKU, "NORTH", 9, "2026-10-01", "2026-11-12"))
+        self.store.batches.append(
+            Batch("B0006", SKU, "MAIN", 0, "2026-10-01", "2026-11-12"))
+        self.issue(quantity=3)
+        self.assertEqual(batch(self.store, "B0004").quantity, 5)
+        self.assertEqual(batch(self.store, "B0005").quantity, 9)
+        self.assertEqual(batch(self.store, "B0006").quantity, 0)
+        self.assertEqual(batch(self.store, "B0002").quantity, 0)
+        self.assertEqual(self.store.products[OTHER_SKU].quantity, 5)
+
+    # D7 is true, stops early
+    def test_d7_true_stops_early(self):
+        self.issue(quantity=3)
+        self.assertEqual(batch(self.store, "B0001").quantity, 4)
+        self.assertEqual(batch(self.store, "B0003").quantity, 2)
+
+    # D8 is true and false
+    def test_d8_true_and_false(self):
+        self.store.batches = []
+        self.issue(quantity=2)
+        self.assertIn("no batch:2", self.store.movements[-1].reason)
+        self.store = make_store()
+        self.issue(quantity=2)
+        self.assertNotIn("no batch", self.store.movements[-1].reason)
+
+    # Filter leaves empty batch out of the note
+    def test_filter_leaves_empty_batch_out_of_the_note(self):
+        self.store.batches.append(
+            Batch("B0006", SKU, "MAIN", 0, "2026-10-01", "2026-11-12"))
+        self.issue(quantity=3)
+        self.assertEqual(self.store.movements[-1].reason,
+                         "issued from B0002:3")
+
+    # D4 is true, D5 false movement has amount issued
+    def test_d4_true_d5_false_movement_has_amount_issued(self):
+        self.issue(quantity=MAIN_QTY + 4, partial=True)
+        self.assertEqual(self.store.movements[-1].quantity, MAIN_QTY)
+
+
+if __name__ == "__main__":
+    unittest.main()

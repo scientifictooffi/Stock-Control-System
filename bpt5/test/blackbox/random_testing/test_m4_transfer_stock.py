@@ -1,3 +1,7 @@
+"""M4 transfer_stock - black-box: random testing (seeded).
+
+Tools: unittest, coverage.py.
+"""
 import random
 import unittest
 from bpt5.test.m4_fixtures import SKU, TODAY, UNKNOWN_SKU, snapshot
@@ -91,6 +95,7 @@ class TestTransferStockRandom(unittest.TestCase):
         self.assertEqual(store.products[SKU].quantity,
                          before.products[SKU].quantity)
 
+    # Random inputs follow the rules
     def test_random_inputs_follow_the_rules(self):
         rng = random.Random(SEED)
         accepted = refused = 0

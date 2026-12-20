@@ -1,3 +1,7 @@
+"""M4 transfer_stock - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
@@ -23,7 +27,7 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
         return transfer_stock(self.store, None, None, None, None, action,
                               "TR0001", "alex", TODAY)
 
-    # valid classes
+    # Create
     def test_valid_class_create(self):
         transfer = transfer_stock(self.store, SKU, 10, "MAIN", "NORTH",
                                   user="alex", date=TODAY)
@@ -35,6 +39,7 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
         self.assertEqual(self.store.products[SKU].quantity,
                          MAIN_QTY + NORTH_QTY)
 
+    # Create saved in history
     def test_valid_class_create_saved_in_history(self):
         transfer_stock(self.store, SKU, 10, "MAIN", "NORTH", user="alex",
                        date=TODAY)
@@ -44,11 +49,13 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
              movement.warehouse, movement.date, movement.user),
             (SKU, "transfer out", 10, "MAIN", TODAY, "alex"))
 
+    # Dispatch pending
     def test_valid_class_dispatch_pending(self):
         self.use_transfer("pending")
         self.assertEqual(self.change("dispatch").status, "in transit")
         self.assertEqual(stock(self.store, "NORTH"), NORTH_QTY)
 
+    # Receive in transit
     def test_valid_class_receive_in_transit(self):
         self.use_transfer("in transit")
         self.assertEqual(self.change("receive").status, "received")
@@ -56,18 +63,19 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
         self.assertEqual(self.store.movements[-1].movement_type,
                          "transfer in")
 
+    # Cancel pending
     def test_valid_class_cancel_pending(self):
         self.use_transfer("pending")
         self.assertEqual(self.change("cancel").status, "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
 
+    # Cancel in transit
     def test_valid_class_cancel_in_transit(self):
         self.use_transfer("in transit")
         self.assertEqual(self.change("cancel").status, "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
         self.assertEqual(stock(self.store, "NORTH"), NORTH_QTY)
 
-    # invalid classes for create
     def test_unknown_product(self):
         self.assert_refused(KeyError, UNKNOWN_SKU, 1, "MAIN", "NORTH")
 
@@ -83,29 +91,33 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
     def test_quantity_bool(self):
         self.assert_refused(ValueError, SKU, True, "MAIN", "NORTH")
 
+    # Reject same warehouse
     def test_same_warehouse(self):
         self.assert_refused(ValueError, SKU, 1, "MAIN", "MAIN")
 
     def test_unknown_from_warehouse(self):
         self.assert_refused(ValueError, SKU, 1, "EAST", "NORTH")
 
+    # Reject unknown to warehouse
     def test_unknown_to_warehouse(self):
         self.assert_refused(ValueError, SKU, 1, "MAIN", "EAST")
 
     def test_not_enough_stock(self):
         self.assert_refused(ValueError, SKU, 6, "NORTH", "MAIN")
 
-    # invalid classes for status changes
+    # Reject invalid action
     def test_invalid_action(self):
         self.use_transfer("pending")
         self.assert_refused(ValueError, None, None, None, None, "ship",
                             "TR0001")
 
+    # Reject unknown transfer
     def test_unknown_transfer(self):
         self.use_transfer("pending")
         self.assert_refused(KeyError, None, None, None, None, "dispatch",
                             "TR9999")
 
+    # Reject receive pending
     def test_receive_pending(self):
         self.use_transfer("pending")
         self.assert_refused(ValueError, None, None, None, None, "receive",
@@ -116,11 +128,13 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
         self.assert_refused(ValueError, None, None, None, None, "dispatch",
                             "TR0001")
 
+    # Reject cancel received
     def test_cancel_received(self):
         self.use_transfer("received")
         self.assert_refused(ValueError, None, None, None, None, "cancel",
                             "TR0001")
 
+    # Reject dispatch cancelled
     def test_dispatch_cancelled(self):
         self.use_transfer("cancelled")
         self.assert_refused(ValueError, None, None, None, None, "dispatch",

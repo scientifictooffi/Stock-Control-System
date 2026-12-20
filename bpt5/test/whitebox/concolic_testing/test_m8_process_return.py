@@ -1,4 +1,7 @@
-"""M8 process_return - white-box: concolic testing (12 iterations)."""
+"""M8 process_return - white-box: concolic testing (12 iterations).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Product, Warehouse
 from stock_control.movements.returns import process_return
@@ -33,26 +36,32 @@ class TestProcessReturnConcolic(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(sale="2026-11-01")
 
+    # Reject iteration 3, negate D9 before sale
     def test_iteration_3_negate_d9_before_sale(self):
         with self.assertRaises(ValueError):
             run(sale="2026-12-20")
 
+    # Reject iteration 4, negate D8 bad return date
     def test_iteration_4_negate_d8_bad_return_date(self):
         with self.assertRaises(ValueError):
             run(returned="tomorrow")
 
+    # Reject iteration 5, negate D7 bad sale date
     def test_iteration_5_negate_d7_bad_sale_date(self):
         with self.assertRaises(ValueError):
             run(sale="yesterday")
 
+    # Reject iteration 6, negate D6 bad condition
     def test_iteration_6_negate_d6_bad_condition(self):
         with self.assertRaises(ValueError):
             run(condition="scratched")
 
+    # Reject iteration 7, negate D5 more than bought
     def test_iteration_7_negate_d5_more_than_bought(self):
         with self.assertRaises(ValueError):
             run(quantity=3)
 
+    # Reject iteration 8, negate D4 bad bought
     def test_iteration_8_negate_d4_bad_bought(self):
         with self.assertRaises(ValueError):
             run(sold=0)
@@ -61,6 +70,7 @@ class TestProcessReturnConcolic(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(quantity=0)
 
+    # Reject iteration 10, negate D2 unknown warehouse
     def test_iteration_10_negate_d2_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             run(warehouse="EAST")

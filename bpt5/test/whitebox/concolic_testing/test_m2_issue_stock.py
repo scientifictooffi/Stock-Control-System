@@ -1,3 +1,7 @@
+"""M2 issue_stock - white-box: concolic testing (9 iterations).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
@@ -24,10 +28,12 @@ def make_store():
 
 class TestIssueStockConcolic(unittest.TestCase):
 
+    # Iteration 0, seed input success
     def test_iteration_0_seed_input_success(self):
         self.assertEqual(
             5, issue_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-11"))
 
+    # Iteration 1, negate D9 needs unbatched stock
     def test_iteration_1_negate_d9_needs_unbatched_stock(self):
         store = make_store()
         self.assertEqual(
@@ -38,6 +44,7 @@ class TestIssueStockConcolic(unittest.TestCase):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 11, "MAIN", "2026-11-11")
 
+    # Iteration 3, negate D5 part order
     def test_iteration_3_negate_d5_part_order(self):
         self.assertEqual(
             10, issue_stock(make_store(), "PIP-0001", 11, "MAIN",
@@ -53,11 +60,13 @@ class TestIssueStockConcolic(unittest.TestCase):
             issue_stock(make_store(), "TAP-0001", 8, "NORTH", "2026-11-11",
                         True)
 
+    # Reject iteration 6, negate D3 warehouse
     def test_iteration_6_negate_d3_warehouse(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "TAP-0001", 8, "EAST", "2026-11-11",
                         True)
 
+    # Reject iteration 7, negate D2 quantity
     def test_iteration_7_negate_d2_quantity(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "TAP-0001", 0, "EAST", "2026-11-11",

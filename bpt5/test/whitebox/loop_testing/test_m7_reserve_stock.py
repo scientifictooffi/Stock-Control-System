@@ -1,4 +1,7 @@
-"""M7 reserve_stock - white-box: loop testing."""
+"""M7 reserve_stock - white-box: loop testing.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m7_fixtures import CHAIR, hold
 from stock_control.models import Product, Reservation
@@ -27,9 +30,11 @@ class TestReserveStockLoopL1(unittest.TestCase):
         with self.assertRaises(ValueError):
             hold(store, quantity=1)
 
+    # Loop is skipped
     def test_skip_loop(self):
         self.passes(0)
 
+    # Loop runs once
     def test_one_pass(self):
         self.passes(1)
 
@@ -45,6 +50,7 @@ class TestReserveStockLoopL1(unittest.TestCase):
     def test_n_passes(self):
         self.passes(N)
 
+    # Loop runs n+1 times
     def test_n_plus_one_passes(self):
         self.passes(N + 1)
 
@@ -58,24 +64,29 @@ class TestReserveStockLoopL2(unittest.TestCase):
         self.assertEqual(statuses.count("expired"), k)
         self.assertEqual(statuses.count("active"), 2)
 
+    # Loop is skipped
     def test_skip_loop(self):
         self.passes(0)
 
     def test_one_pass(self):
         self.passes(1)
 
+    # Loop runs twice
     def test_two_passes(self):
         self.passes(2)
 
+    # Loop runs m times
     def test_m_passes(self):
         self.passes(3)
 
+    # Loop runs n-1 times
     def test_n_minus_one_passes(self):
         self.passes(N - 1)
 
     def test_n_passes(self):
         self.passes(N)
 
+    # Loop runs n+1 times
     def test_n_plus_one_passes(self):
         self.passes(N + 1)
 

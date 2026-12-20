@@ -1,3 +1,7 @@
+"""M3 adjust_stock - white-box: path coverage (9 basis paths, V(G) = 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
@@ -29,6 +33,7 @@ class TestAdjustStockPathCoverage(unittest.TestCase):
         self.assert_path_refused(
             ValueError, "reason", SKU, -1, "missing", "MAIN", TODAY)
 
+    # Path 3, invalid change
     def test_path_3_invalid_change(self):
         self.assert_path_refused(
             ValueError, "change", SKU, True, "lost", "MAIN", TODAY)
@@ -37,22 +42,33 @@ class TestAdjustStockPathCoverage(unittest.TestCase):
         self.assert_path_refused(
             ValueError, "warehouse", SKU, -1, "lost", "EAST", TODAY)
 
+    # Path 5, below zero
     def test_path_5_below_zero(self):
         self.assert_path_refused(
             ValueError, "below 0", SKU, -1, "lost", "NORTH", TODAY, "kim")
 
+    # Path 6, success
     def test_path_6_success(self):
         self.assert_path_adjusted(
             MAIN_QTY - 3, SKU, -3, "damaged", "MAIN", TODAY)
 
+    # Path 7, not approved
     def test_path_7_not_approved(self):
         self.assert_path_refused(
             ValueError, "manager approval", DEAR_SKU, -3, "damaged", "MAIN",
             TODAY, "lee")
 
+    # Path 8, success approved
     def test_path_8_success_approved(self):
         self.assert_path_adjusted(
             97, DEAR_SKU, -3, "damaged", "MAIN", TODAY, "kim")
+
+    # Path 9, small change with an approver named in the note
+    def test_path_9_small_change_with_approver(self):
+        self.assert_path_adjusted(
+            MAIN_QTY - 3, SKU, -3, "damaged", "MAIN", TODAY, "kim")
+        self.assertEqual(self.store.movements[-1].reason,
+                         "damaged, approved by kim")
 
 
 if __name__ == "__main__":
