@@ -1,3 +1,5 @@
+import difflib
+import json
 from datetime import date
 
 from stock_control.seed import seed_demo_data
@@ -13,6 +15,31 @@ from stock_control.reporting import (
     auth, reports, valuation, analysis, audit, storage, passwords)
 
 DATA_FILE = "data/stock.json"
+# R1: the person who logged in
+CURRENT = {"user": None}
+# R2: the permission each menu option needs (R1 needs none)
+PERMISSIONS = {
+    "P1": "add_product", "P2": "edit_product", "P3": "remove_product",
+    "P4": "search_products", "P5": "manage_category",
+    "P6": "set_stock_levels", "P7": "search_products",
+    "P8": "import_products", "P9": "search_products",
+    "M1": "receive_stock", "M2": "issue_stock", "M3": "adjust_stock",
+    "M4": "transfer_stock", "M5": "stocktake", "M6": "adjust_stock",
+    "M7": "reserve_stock", "M8": "process_return", "M9": "view_history",
+    "S1": "manage_suppliers", "S2": "manage_suppliers",
+    "S3": "create_order", "S4": "approve_order", "S5": "receive_stock",
+    "S6": "view_reports", "S7": "view_reports", "S8": "view_reports",
+    "S9": "view_reports", "R1": None, "R2": "view_reports",
+    "R3": "view_reports", "R4": "view_reports", "R5": "view_reports",
+    "R6": "view_reports", "R7": "view_reports", "R8": "view_audit_log",
+    "R9": "save_data",
+}
+AUDIT_ACTIONS = {
+    "P1": "add", "P2": "edit", "P3": "delete", "P5": "edit", "P6": "edit",
+    "P8": "add", "M1": "add", "M2": "edit", "M3": "edit", "M4": "edit",
+    "M6": "edit", "M7": "add", "M8": "add", "S1": "add", "S2": "add",
+    "S3": "add", "S4": "edit", "S5": "edit",
+}
 
 
 def ask(prompt, cast=str, default=None):
@@ -27,9 +54,25 @@ def today():
     return date.today().isoformat()
 
 
-def run(action):
+def run(action, store=None, label="R1"):
     try:
+        # R2: check the role of the person logged in first
+        permission = PERMISSIONS[label.split()[0]]
+        if permission and not auth.check_permission(
+                store, CURRENT["user"].username, permission):
+            print(f"Not allowed: a {CURRENT['user'].role} cannot "
+                  f"{permission}.")
+            return
+        before = json.dumps(store, default=vars, indent=1,
+                            sort_keys=True).splitlines()
         result = action()
+        change = AUDIT_ACTIONS.get(label.split()[0])
+        if change:
+            after = json.dumps(store, default=vars, indent=1,
+                               sort_keys=True).splitlines()
+            audit.record(store, CURRENT["user"].username, change, label,
+                         "\n".join(difflib.unified_diff(
+                             before, after, lineterm="", n=1)), result)
         if result is not None:
             print("->", result)
     except NotImplementedError as exc:
@@ -231,7 +274,9 @@ def s9_rate_supplier(store):
 def r1_login(store):
     username = ask("Username")
     password = passwords.hash_for_user(store, username, ask("Password"))
-    return auth.login(store, username, password)
+    user = auth.login(store, username, password)
+    CURRENT["user"] = user
+    return f"Logged in as {user.username} ({user.role})"
 
 
 def r2_check_permission(store):
@@ -239,30 +284,63 @@ def r2_check_permission(store):
 
 
 def r3_stock_level_report(store):
-    return reports.stock_level_report(
-        store, ask("Group by", str, "product"))
+    lines = reports.stock_level_report(
+        store, ask("Group by (product/warehouse)", str, "product"),
+        ask("Category (blank for all)", str, "") or None)
+    return "\n".join(
+        f"{line['sku']} {line['name']} qty={line['quantity']} "
+        f"{line['status']} {line.get('warehouse', '')}"
+        for line in lines) or "No products found"
 
 
 def r4_value_inventory(store):
-    return valuation.value_inventory(
+    value = valuation.value_inventory(
         store, ask("Method (fifo/average)", str, "average"))
+    return "\n".join(
+        [f"Method: {value['method']}"]
+        + [f"{line['sku']} {line['name']} qty={line['quantity']} "
+           f"value={line['value']}" for line in value["lines"]]
+        + [f"Total: {value['total']}"])
 
 
 def r5_abc_classify(store):
-    return analysis.abc_classify(store, {})
+    sold = reports.slow_moving_report(store, today(), 365)
+    lines = analysis.abc_classify(
+        store, {line["sku"]: line["sold"] for line in sold})
+    return "\n".join(
+        f"{line['class']} {line['sku']} {line['name']} "
+        f"sales={line['sales_value']}"
+        for line in lines) or "No products found"
 
 
 def r6_turnover_ratio(store):
-    return analysis.turnover_ratio(
+    ratio = analysis.turnover_ratio(
         store, ask("SKU"), ask("Start date"), ask("End date"))
+    return "\n".join(f"{key}: {value}" for key, value in ratio.items())
 
 
 def r7_slow_moving_report(store):
-    return reports.slow_moving_report(store, today())
+    lines = reports.slow_moving_report(
+        store, today(), ask("Days", int, 90),
+        ask("Slow if fewer sold than", int, 5))
+    return "\n".join(
+        f"{line['sku']} {line['name']} sold={line['sold']} "
+        f"{line['status']}" for line in lines) or "No products found"
 
 
 def r8_query_audit_log(store):
-    return audit.query_audit_log(store, ask("Your username"))
+    entries = audit.query_audit_log(
+        store, CURRENT["user"].username,
+        ask("User (blank for all)", str, "") or None,
+        ask("Action add/edit/delete (blank for all)", str, "") or None,
+        ask("Start date YYYY-MM-DD (blank for none)", str, "") or None,
+        ask("End date YYYY-MM-DD (blank for none)", str, "") or None)
+    return "\n".join(
+        f"\n{e.entry_id} {e.timestamp} {e.user} {e.action} {e.entity}\n"
+        + "\n".join("...\n" + part.split("\n", 1)[-1]
+                    for part in e.old_value.split("\n@@")[1:])
+        + f"\nNew value: {e.new_value}"
+        for e in entries) or "No entries found"
 
 
 def r9_save_data(store):
@@ -321,6 +399,9 @@ def load_store():
 
 def main():
     store = load_store()
+    # R1: log in before the menu is shown
+    while CURRENT["user"] is None:
+        run(lambda: r1_login(store))
     while True:
         print("\n=== Stock Control System ===")
         for number, (label, _) in enumerate(MENU, start=1):
@@ -332,8 +413,8 @@ def main():
             print("Goodbye.")
             return
         if choice.isdigit() and 1 <= int(choice) <= len(MENU):
-            action = MENU[int(choice) - 1][1]
-            run(lambda: action(store))
+            label, action = MENU[int(choice) - 1]
+            run(lambda: action(store), store, label)
         else:
             print("Please choose a number from the menu.")
 
