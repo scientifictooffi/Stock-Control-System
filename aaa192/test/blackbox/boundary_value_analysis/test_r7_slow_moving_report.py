@@ -1,4 +1,7 @@
-"""R7 slow_moving_report - black-box: boundary value analysis."""
+"""R7 slow_moving_report - black-box: boundary value analysis.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r7_fixtures import TODAY, one_sale, statuses

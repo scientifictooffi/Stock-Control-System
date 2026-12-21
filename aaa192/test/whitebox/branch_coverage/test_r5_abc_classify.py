@@ -1,4 +1,7 @@
-"""R5 abc_classify - white-box: branch coverage."""
+"""R5 abc_classify - white-box: branch coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r5_fixtures import (TOOLS_SALES, classes, make_store,

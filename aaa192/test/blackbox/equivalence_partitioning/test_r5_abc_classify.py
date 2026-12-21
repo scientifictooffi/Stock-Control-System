@@ -1,4 +1,7 @@
-"""R5 abc_classify - black-box: equivalence partitioning."""
+"""R5 abc_classify - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r5_fixtures import (TOOLS_SALES, classes, make_store,

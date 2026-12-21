@@ -1,4 +1,7 @@
-"""R8 query_audit_log and record - white-box: branch coverage."""
+"""R8 query_audit_log and record - white-box: branch coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r8_fixtures import december_store, make_store, view

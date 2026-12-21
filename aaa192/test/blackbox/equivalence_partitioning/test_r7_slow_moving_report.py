@@ -1,4 +1,7 @@
-"""R7 slow_moving_report - black-box: equivalence partitioning."""
+"""R7 slow_moving_report - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r7_fixtures import TODAY, shop_store, statuses

@@ -1,6 +1,8 @@
 """R4 value_inventory - white-box: concolic testing.
 
 One test per iteration It1-It9 in docs/research/R4_valuation.md.
+
+Tools: unittest, coverage.py.
 """
 import unittest
 

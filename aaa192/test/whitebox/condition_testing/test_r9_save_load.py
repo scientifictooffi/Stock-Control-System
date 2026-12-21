@@ -6,6 +6,8 @@ A = the data file is missing, B = the backup is missing.
 All 2^2 = 4 combinations are possible, so there is one test for each.
 Every other decision in storage.py has a single condition; each one is
 also made True and False (tests 5-9).
+
+Tools: unittest, coverage.py.
 """
 import os
 import unittest

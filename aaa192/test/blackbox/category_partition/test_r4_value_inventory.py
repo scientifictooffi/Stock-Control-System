@@ -1,6 +1,8 @@
 """R4 value_inventory - black-box: category partition.
 
 Spec r4_value_inventory.tsl, 8 frames in r4_value_inventory.frames.txt.
+
+Tools: TSLgenerator, unittest, coverage.py.
 """
 import unittest
 

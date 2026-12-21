@@ -1,4 +1,7 @@
-"""R6 turnover_ratio - black-box: boundary value analysis."""
+"""R6 turnover_ratio - black-box: boundary value analysis.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r6_fixtures import hammer_store

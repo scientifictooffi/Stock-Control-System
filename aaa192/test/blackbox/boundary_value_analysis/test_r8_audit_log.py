@@ -1,4 +1,7 @@
-"""R8 query_audit_log - black-box: boundary value analysis."""
+"""R8 query_audit_log - black-box: boundary value analysis.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r8_fixtures import december_store, make_store, view

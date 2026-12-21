@@ -1,4 +1,7 @@
-"""R4 value_inventory - white-box: path coverage."""
+"""R4 value_inventory - white-box: path coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r4_fixtures import hammer_store, make_store
