@@ -38,6 +38,8 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
 # cap is never hit (6 paths), and a list price at or above cost with no
 # discount at all cannot fall below cost (1 path). 17 paths + 2 early exits.
 # BLT-0001 cost 4.0, NUT-0001 cost 9.8, BOX-0001 cost 8.0, list price 10.0
+# Each test is a different (offer, bulk band, cap, cost) sequence. The offer
+# for NUT-0001 with 50 items is 9.0 (0.9 * 8.0 = 7.2 would also hit the cap).
 class TestCalculatePricePaths(unittest.TestCase):
 
     def test_path_missing_product(self):
@@ -81,7 +83,7 @@ class TestCalculatePricePaths(unittest.TestCase):
         self.assertEqual(9.8, price("NUT-0001", 10, 8.0))
 
     def test_path_offer_ten_percent_cost(self):
-        self.assertEqual(9.8, price("NUT-0001", 50, 8.0))
+        self.assertEqual(9.8, price("NUT-0001", 50, 9.0))
 
     # offer and cap, cost not reached
     def test_path_offer_cap(self):

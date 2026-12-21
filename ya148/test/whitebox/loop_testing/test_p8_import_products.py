@@ -97,3 +97,40 @@ class TestImportProductsHeadingLoop(unittest.TestCase):
         text = "id,sku,name,category,price,quantity\n"
         text += "1,NEW-0001,B,Hardware,2,3\n"
         self.assertEqual(counts(1, 0, 0), load(text))
+
+
+# no fixed upper bound in the code, n = 20 is the chosen loop size
+N = 20
+
+
+class TestImportProductsRowLoopN(unittest.TestCase):
+
+    def import_rows(self, count):
+        text = HEAD
+        for number in range(1, count + 1):
+            text += f"ABC-{number:04d},Item,Hardware,1.5,2\n"
+        store = make_store()
+        self.assertEqual(counts(count, 0, 0), load(text, store))
+        self.assertEqual(count + 1, len(store.products))
+        self.assertIn(f"ABC-{count:04d}", store.products)
+
+    def test_m_rows(self):
+        self.import_rows(10)
+
+    def test_n_minus_one_rows(self):
+        self.import_rows(N - 1)
+
+    def test_n_rows(self):
+        self.import_rows(N)
+
+    def test_n_plus_one_rows(self):
+        self.import_rows(N + 1)
+
+    def test_n_plus_one_rows_last_one_rejected(self):
+        text = HEAD
+        for number in range(1, N + 1):
+            text += f"ABC-{number:04d},Item,Hardware,1.5,2\n"
+        text += "ABC-9999,Item,Hardware,0,2\n"
+        store = make_store()
+        self.assertEqual(counts(N, 0, 1), load(text, store))
+        self.assertEqual(N + 1, len(store.products))

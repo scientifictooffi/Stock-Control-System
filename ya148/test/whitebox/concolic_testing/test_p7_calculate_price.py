@@ -38,26 +38,26 @@ class TestCalculatePriceConcolic(unittest.TestCase):
         # seed: BLT-0001, 5, no offer follows the plain path
         self.assertEqual(10.0, price("BLT-0001", 5))
 
-    def test_iteration_1_negate_cost_check(self):
-        # price < cost: NUT-0001 costs 9.8 and 5 items get no discount, so
-        # the quantity is raised to 10 to get below the cost
-        self.assertEqual(9.8, price("NUT-0001", 10))
-
-    def test_iteration_2_negate_cap_check(self):
-        # price < 0.75 * P: needs an offer, offer 7.0
-        self.assertEqual(7.5, price("BLT-0001", 5, 7.0))
-
-    def test_iteration_3_negate_ten_check(self):
-        # QTY >= 10 true
+    def test_iteration_1_negate_quantity_below_ten(self):
+        # QTY < 10 false: QTY = 10 (D7 alone cannot be negated at QTY 5,
+        # the price is P >= C there)
         self.assertEqual(9.5, price("BLT-0001", 10))
 
-    def test_iteration_4_negate_fifty_check(self):
-        # QTY >= 50 true
+    def test_iteration_2_negate_cost_check(self):
+        # price < C: NUT-0001 costs 9.8, 9.5 < 9.8 with QTY = 10
+        self.assertEqual(9.8, price("NUT-0001", 10))
+
+    def test_iteration_3_negate_quantity_below_fifty(self):
+        # QTY < 50 false: QTY = 50
         self.assertEqual(9.0, price("BLT-0001", 50))
 
-    def test_iteration_5_negate_offer_check(self):
+    def test_iteration_4_negate_offer_check(self):
         # offer given and DAY inside START..END
         self.assertEqual(8.0, price("BLT-0001", 5, 8.0))
+
+    def test_iteration_5_negate_cap_check(self):
+        # price < 0.75 * P: needs an offer, offer 7.0
+        self.assertEqual(7.5, price("BLT-0001", 5, 7.0))
 
     def test_iteration_6_negate_offer_dates(self):
         # offer given but DAY after END

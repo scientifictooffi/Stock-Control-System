@@ -88,3 +88,40 @@ class TestConvertQuantityBoundaries(unittest.TestCase):
     def test_large_quantity(self):
         big = convert("BLT-0001", 10 ** 6, "box", "each")
         self.assertEqual(12000000, big)
+
+    # Lecture 8: random low value for quantity
+    def test_random_low_quantity(self):
+        with self.assertRaises(ValueError):
+            convert("BLT-0001", -57, "box", "each")
+
+    # Lecture 8: random mid-range value for quantity
+    def test_random_mid_quantity(self):
+        self.assertEqual(4200, convert("BLT-0001", 350, "box", "each"))
+
+    # Lecture 8: random high value for quantity
+    def test_random_high_quantity(self):
+        self.assertEqual(91851852,
+                         convert("BLT-0001", 7654321, "box", "each"))
+
+    # Lecture 8: random low value for box_size
+    def test_random_low_box_size(self):
+        store = make_store()
+        store.products["BLT-0001"].box_size = -57
+        with self.assertRaises(ValueError):
+            convert_quantity(store, "BLT-0001", 2, "box", "each")
+
+    # Lecture 8: random mid-range value for box_size
+    def test_random_mid_box_size(self):
+        store = make_store()
+        store.products["BLT-0001"].box_size = 350
+        self.assertEqual(700,
+                         convert_quantity(store, "BLT-0001", 2, "box",
+                                          "each"))
+
+    # Lecture 8: random high value for box_size
+    def test_random_high_box_size(self):
+        store = make_store()
+        store.products["BLT-0001"].box_size = 7654321
+        self.assertEqual(15308642,
+                         convert_quantity(store, "BLT-0001", 2, "box",
+                                          "each"))

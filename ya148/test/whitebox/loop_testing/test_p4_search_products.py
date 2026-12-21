@@ -131,3 +131,36 @@ class TestSearchProductsLoop(unittest.TestCase):
             product.quantity = 0
         with self.assertRaises(LookupError):
             search_products(store, availability="in_stock")
+
+
+# no fixed upper bound in the code, n = 20 is the chosen loop size
+N = 20
+
+
+class TestSearchProductsLoopSizeN(unittest.TestCase):
+
+    def search_all(self, count):
+        found = search_products(small_store(count))
+        self.assertEqual(count, len(found))
+        self.assertEqual("Item 00", found[0].name)
+        self.assertEqual(f"Item {count - 1:02d}", found[-1].name)
+
+    def test_m_products(self):
+        self.search_all(10)
+
+    def test_n_minus_one_products(self):
+        self.search_all(N - 1)
+
+    def test_n_products(self):
+        self.search_all(N)
+
+    def test_n_plus_one_products(self):
+        self.search_all(N + 1)
+
+    def test_n_products_only_last_matches(self):
+        found = search_products(small_store(N), f"Item {N - 1}")
+        self.assertEqual([f"Item {N - 1}"], names(found))
+
+    def test_n_plus_one_products_none_match(self):
+        with self.assertRaises(LookupError):
+            search_products(small_store(N + 1), "zzz")

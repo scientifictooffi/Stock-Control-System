@@ -1,4 +1,4 @@
-# ya148 test run, 2026-12-21 01:50, Python 3.9.6, macOS
+# ya148 test run, 2026-12-21 23:55, Python 3.9.6, macOS
 # command: python3 -m unittest discover -s ya148/test -t . -v
 
 test_name_length_one_is_accepted (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
@@ -9,6 +9,12 @@ test_price_just_below_zero_is_rejected (ya148.test.blackbox.boundary_value_analy
 test_quantity_minus_one_is_rejected (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
 test_quantity_one_is_accepted (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
 test_quantity_zero_is_accepted (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_high_price (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_high_quantity (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_low_price (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_low_quantity (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_mid_price (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
+test_random_mid_quantity (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
 test_sku_length_eight_is_accepted (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
 test_sku_length_nine_is_rejected (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
 test_sku_length_seven_is_rejected (ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues) ... ok
@@ -25,6 +31,12 @@ test_one_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_prod
 test_price_exactly_zero (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
 test_price_just_above_zero (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
 test_price_just_below_zero (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_high_cost_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_high_price_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_low_cost_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_low_price_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_mid_cost_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
+test_random_mid_price_change (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
 test_zero_changes (ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues) ... ok
 test_empty_store_rejected (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_one_movement_archived (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
@@ -34,6 +46,9 @@ test_order_with_zero_lines_allowed (ya148.test.blackbox.boundary_value_analysis.
 test_quantity_minus_one_archived (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_quantity_one_archived (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_quantity_zero_no_history_deleted (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
+test_random_high_quantity (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
+test_random_low_quantity (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
+test_random_mid_quantity (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_zero_movements_deleted (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_zero_open_orders_allowed (ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues) ... ok
 test_max_price_equal_to_product_price_included (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
@@ -50,6 +65,12 @@ test_quantity_equal_to_min_level_is_in_stock (ya148.test.blackbox.boundary_value
 test_quantity_one_below_min_level_is_low (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
 test_quantity_one_with_min_level_one_is_in_stock (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
 test_quantity_zero_is_out (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_high_max_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_high_min_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_low_max_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_low_min_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_mid_max_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
+test_random_mid_min_price (ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues) ... ok
 test_delete_with_one_product (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_delete_with_zero_products (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_move_under_child_of_another_branch (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
@@ -59,6 +80,9 @@ test_name_is_trimmed (ya148.test.blackbox.boundary_value_analysis.test_p5_manage
 test_name_length_one (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_name_length_zero (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_name_only_spaces_counts_as_zero (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
+test_random_high_name_length (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
+test_random_low_name_length (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
+test_random_mid_name_length (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_rename_to_empty_rejected (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_rename_to_one_character (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
 test_rename_to_same_name_different_case (ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues) ... ok
@@ -68,6 +92,15 @@ test_maximum_one_below_minimum (ya148.test.blackbox.boundary_value_analysis.test
 test_minimum_exactly_zero (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
 test_minimum_just_above_zero (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
 test_minimum_just_below_zero (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_high_max_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_high_min_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_high_reorder_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_low_max_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_low_min_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_low_reorder_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_mid_max_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_mid_min_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
+test_random_mid_reorder_level (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
 test_reorder_equal_to_maximum (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
 test_reorder_equal_to_minimum (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
 test_reorder_one_above_maximum (ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries) ... ok
@@ -94,6 +127,12 @@ test_quantity_nine (ya148.test.blackbox.boundary_value_analysis.test_p7_calculat
 test_quantity_one (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
 test_quantity_ten (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
 test_quantity_zero (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_high_offer_price (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_high_quantity (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_low_offer_price (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_low_quantity (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_mid_offer_price (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
+test_random_mid_quantity (ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries) ... ok
 test_first_heading_missing (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_headings_in_other_order (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_last_heading_missing (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
@@ -106,6 +145,12 @@ test_price_zero_rejected (ya148.test.blackbox.boundary_value_analysis.test_p8_im
 test_quantity_minus_one_rejected (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_quantity_one_added (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_quantity_zero_added (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_high_price (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_high_quantity (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_low_price (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_low_quantity (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_mid_price (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
+test_random_mid_quantity (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_sku_five_digits_rejected (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_sku_four_digits_added (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
 test_sku_four_letters_rejected (ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries) ... ok
@@ -129,6 +174,12 @@ test_quantity_just_above_minimum_boxes (ya148.test.blackbox.boundary_value_analy
 test_quantity_just_below_minimum (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
 test_quantity_minimum_boxes (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
 test_quantity_minus_one (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_high_box_size (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_high_quantity (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_low_box_size (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_low_quantity (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_mid_box_size (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
+test_random_mid_quantity (ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries) ... ok
 test_frame_blank_name (ya148.test.blackbox.category_partition.test_p1_add_product.TestAddProductCategoryPartition) ... ok
 test_frame_positive_quantity_no_cost (ya148.test.blackbox.category_partition.test_p1_add_product.TestAddProductCategoryPartition) ... ok
 test_frame_positive_quantity_with_cost (ya148.test.blackbox.category_partition.test_p1_add_product.TestAddProductCategoryPartition) ... ok
@@ -867,6 +918,11 @@ test_many_products_first_and_last_sku_are_duplicates (ya148.test.whitebox.loop_t
 test_many_products_new_sku (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSize) ... ok
 test_one_product (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSize) ... ok
 test_two_products (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSize) ... ok
+test_m_products (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSizeN) ... ok
+test_n_minus_one_products (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSizeN) ... ok
+test_n_plus_one_products (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSizeN) ... ok
+test_n_products (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSizeN) ... ok
+test_n_products_duplicate_sku (ya148.test.whitebox.loop_testing.test_p1_add_product.TestAddProductStoreSizeN) ... ok
 test_all_five_fields (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
 test_exit_on_first_iteration (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
 test_exit_on_last_iteration (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
@@ -876,6 +932,10 @@ test_many_products_in_store (ya148.test.whitebox.loop_testing.test_p2_update_pro
 test_one_change (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
 test_two_changes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
 test_zero_changes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoop) ... ok
+test_m_passes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoopN) ... ok
+test_n_minus_one_passes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoopN) ... ok
+test_n_passes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoopN) ... ok
+test_n_plus_one_passes (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductChangesLoopN) ... ok
 test_many_movements_match_is_the_last_one (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductMovementsLoop) ... ok
 test_many_movements_none_for_the_sku (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductMovementsLoop) ... ok
 test_one_movement_for_other_sku (ya148.test.whitebox.loop_testing.test_p2_update_product.TestUpdateProductMovementsLoop) ... ok
@@ -887,6 +947,18 @@ test_one_line_matching (ya148.test.whitebox.loop_testing.test_p3_remove_product.
 test_two_lines_match_in_second (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLinesLoop) ... ok
 test_two_lines_no_match (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLinesLoop) ... ok
 test_zero_lines (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLinesLoop) ... ok
+test_m_lines (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_m_movements (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_m_orders (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_lines (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_minus_one_lines (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_minus_one_movements (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_minus_one_orders (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_movements (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_orders (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_plus_one_lines (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_plus_one_movements (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
+test_n_plus_one_orders (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductLoopSizeN) ... ok
 test_many_movements_match_is_the_last_one (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductMovementsLoop) ... ok
 test_many_movements_no_match (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductMovementsLoop) ... ok
 test_one_movement_for_other_sku (ya148.test.whitebox.loop_testing.test_p3_remove_product.TestRemoveProductMovementsLoop) ... ok
@@ -916,6 +988,24 @@ test_two_products_sorted (ya148.test.whitebox.loop_testing.test_p4_search_produc
 test_typical_store (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoop) ... ok
 test_typical_store_with_filters (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoop) ... ok
 test_zero_products (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoop) ... ok
+test_m_products (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_n_minus_one_products (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_n_plus_one_products (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_n_plus_one_products_none_match (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_n_products (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_n_products_only_last_matches (ya148.test.whitebox.loop_testing.test_p4_search_products.TestSearchProductsLoopSizeN) ... ok
+test_m_children_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_m_products_counted_on_delete (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_m_products_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_children_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_minus_one_children_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_minus_one_products_counted_on_delete (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_minus_one_products_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_plus_one_children_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_plus_one_products_counted_on_delete (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_plus_one_products_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_products_counted_on_delete (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
+test_n_products_renamed (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopSizeN) ... ok
 test_ancestors_many_iterations (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopTesting) ... ok
 test_ancestors_one_iteration (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopTesting) ... ok
 test_ancestors_zero_iterations (ya148.test.whitebox.loop_testing.test_p5_manage_category.TestManageCategoryLoopTesting) ... ok
@@ -932,10 +1022,20 @@ test_empty_store (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.Test
 test_many_products_missing_sku (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSize) ... ok
 test_many_products_only_target_changes (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSize) ... ok
 test_one_product (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSize) ... ok
+test_m_products (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSizeN) ... ok
+test_n_minus_one_products (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSizeN) ... ok
+test_n_plus_one_products (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSizeN) ... ok
+test_n_products (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSizeN) ... ok
+test_n_products_missing_sku (ya148.test.whitebox.loop_testing.test_p6_set_stock_levels.TestSetStockLevelsStoreSizeN) ... ok
 test_empty_store (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSize) ... ok
 test_many_products_missing_sku (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSize) ... ok
 test_many_products_price_does_not_change_store (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSize) ... ok
 test_one_product (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSize) ... ok
+test_m_products (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSizeN) ... ok
+test_n_minus_one_products (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSizeN) ... ok
+test_n_plus_one_products (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSizeN) ... ok
+test_n_products (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSizeN) ... ok
+test_n_products_missing_sku (ya148.test.whitebox.loop_testing.test_p7_calculate_price.TestCalculatePriceStoreSizeN) ... ok
 test_all_five_headings_found (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsHeadingLoop) ... ok
 test_extra_heading_is_fine (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsHeadingLoop) ... ok
 test_first_heading_missing_stops_at_once (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsHeadingLoop) ... ok
@@ -948,11 +1048,21 @@ test_reject_in_the_middle_does_not_stop_the_loop (ya148.test.whitebox.loop_testi
 test_skip_in_the_middle_does_not_stop_the_loop (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoop) ... ok
 test_two_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoop) ... ok
 test_zero_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoop) ... ok
+test_m_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoopN) ... ok
+test_n_minus_one_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoopN) ... ok
+test_n_plus_one_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoopN) ... ok
+test_n_plus_one_rows_last_one_rejected (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoopN) ... ok
+test_n_rows (ya148.test.whitebox.loop_testing.test_p8_import_products.TestImportProductsRowLoopN) ... ok
 test_empty_store (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSize) ... ok
 test_many_calls_on_one_store (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSize) ... ok
 test_store_with_many_products (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSize) ... ok
 test_store_with_one_product (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSize) ... ok
 test_store_with_one_product_other_sku (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSize) ... ok
+test_m_products (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSizeN) ... ok
+test_n_minus_one_products (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSizeN) ... ok
+test_n_plus_one_products (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSizeN) ... ok
+test_n_products (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSizeN) ... ok
+test_n_products_missing_sku (ya148.test.whitebox.loop_testing.test_p9_convert_quantity.TestConvertQuantityStoreSizeN) ... ok
 test_m10_quantity_is_kept (ya148.test.whitebox.mutation_testing.test_p1_add_product.TestAddProductMutants) ... ok
 test_m11_product_is_stored (ya148.test.whitebox.mutation_testing.test_p1_add_product.TestAddProductMutants) ... ok
 test_m12_three_digit_sku (ya148.test.whitebox.mutation_testing.test_p1_add_product.TestAddProductMutants) ... ok
@@ -1344,25 +1454,25 @@ test_leaf_sku_unknown (ya148.test.whitebox.symbolic_execution.test_p9_convert_qu
 test_leaf_to_unit_unknown (ya148.test.whitebox.symbolic_execution.test_p9_convert_quantity.TestConvertQuantitySymbolic) ... ok
 
 ----------------------------------------------------------------------
-Ran 1341 tests in 0.146s
+Ran 1451 tests in 0.153s
 
 OK
 
 # per technique package:
 blackbox/equivalence_partitioning: Ran 128 tests OK 
-blackbox/boundary_value_analysis: Ran 128 tests OK 
+blackbox/boundary_value_analysis: Ran 179 tests OK 
 blackbox/category_partition: Ran 158 tests OK 
 blackbox/random_testing: Ran 64 tests OK 
 whitebox/statement_coverage: Ran 66 tests OK 
 whitebox/branch_coverage: Ran 113 tests OK 
 whitebox/path_coverage: Ran 111 tests OK 
 whitebox/condition_testing: Ran 168 tests OK 
-whitebox/loop_testing: Ran 94 tests OK 
+whitebox/loop_testing: Ran 153 tests OK 
 whitebox/mutation_testing: Ran 104 tests OK 
 whitebox/symbolic_execution: Ran 108 tests OK 
 whitebox/concolic_testing: Ran 99 tests OK 
 
-# coverage: python3 -m coverage run --branch --source=stock_control/products -m unittest discover -s ya148/test -t . ; coverage report -m
+# coverage:
 Name                                   Stmts   Miss Branch BrPart  Cover   Missing
 ----------------------------------------------------------------------------------
 stock_control/products/__init__.py         0      0      0      0   100%

@@ -110,3 +110,29 @@ class TestCalculatePriceBoundaries(unittest.TestCase):
         # offer 7.53 is above the cap 7.5225, so it is charged as is
         self.assertEqual(7.53, calculate_price(store, "ODD-0003", 1, TODAY,
                                                7.53, START, END))
+
+    # Lecture 8: random low value for quantity
+    def test_random_low_quantity(self):
+        with self.assertRaises(ValueError):
+            price("BLT-0001", -57)
+
+    # Lecture 8: random mid-range value for quantity
+    def test_random_mid_quantity(self):
+        self.assertEqual(9.5, price("BLT-0001", 27))
+
+    # Lecture 8: random high value for quantity
+    def test_random_high_quantity(self):
+        self.assertEqual(9.0, price("BLT-0001", 7654321))
+
+    # Lecture 8: random low value for offer_price
+    def test_random_low_offer_price(self):
+        # below the 25% cap, so the cap 7.5 is charged
+        self.assertEqual(7.5, price("BLT-0001", 1, -57))
+
+    # Lecture 8: random mid-range value for offer_price
+    def test_random_mid_offer_price(self):
+        self.assertEqual(8.35, price("BLT-0001", 1, 8.35))
+
+    # Lecture 8: random high value for offer_price
+    def test_random_high_offer_price(self):
+        self.assertEqual(123.45, price("BLT-0001", 1, 123.45))

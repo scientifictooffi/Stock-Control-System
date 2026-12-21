@@ -63,3 +63,39 @@ class TestCalculatePriceStoreSize(unittest.TestCase):
             store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
         with self.assertRaises(ValueError):
             calculate_price(store, "EXT-0050", 5, TODAY)
+
+
+# no fixed upper bound in the code, n = 20 is the chosen store size
+N = 20
+
+
+class TestCalculatePriceStoreSizeN(unittest.TestCase):
+
+    def price_in_store_of(self, size):
+        store = Store()
+        for number in range(size):
+            sku = f"EXT-{number:04d}"
+            store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
+        self.assertEqual(0.9, calculate_price(store, f"EXT-{size - 1:04d}",
+                                              50, TODAY))
+        self.assertEqual(size, len(store.products))
+
+    def test_m_products(self):
+        self.price_in_store_of(10)
+
+    def test_n_minus_one_products(self):
+        self.price_in_store_of(N - 1)
+
+    def test_n_products(self):
+        self.price_in_store_of(N)
+
+    def test_n_plus_one_products(self):
+        self.price_in_store_of(N + 1)
+
+    def test_n_products_missing_sku(self):
+        store = Store()
+        for number in range(N):
+            sku = f"EXT-{number:04d}"
+            store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
+        with self.assertRaises(ValueError):
+            calculate_price(store, f"EXT-{N:04d}", 5, TODAY)

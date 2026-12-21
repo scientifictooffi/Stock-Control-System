@@ -1,16 +1,16 @@
 # Mutation testing for P9 convert_quantity (Lecture 10 and 11)
 
-Same idea as in README.md: change the code a little (a mutant), rerun the
+Same idea as in README_p7.md: change the code a little (a mutant), rerun the
 tests, a failing test kills the mutant. Mutation score = killed mutants /
 total mutants.
 
-Tool (not installed in the project venv, use a separate one):
+Tools: hand-made mutants (one `sed` change at a time, Lecture 10 operators:
+relational, arithmetic, logical, constant and statement deletion) checked
+with the unittest run below, plus Pynguin from Lab 9/10 with
+`--assertion_generation MUTATION_ANALYSIS` (see the "Pynguin" section at
+the end). Mutation score follows Lecture 10: killed / (total - equivalent).
 
-    python3 -m venv /tmp/mut && /tmp/mut/bin/pip install mutmut
-    # mutmut 2.x, run from the project root
-    /tmp/mut/bin/mutmut run --paths-to-mutate stock_control/products/units.py \
-        --runner "python -m unittest discover -s ya148/test -t . -p test_p9*"
-    /tmp/mut/bin/mutmut results
+    python3 -m unittest discover -s ya148/test -t . -p "test_p9*"
 
 Expected result: the P9 tests kill every mutant. The function has no
 equivalent mutants worth listing, because every comparison has a test on
@@ -31,3 +31,19 @@ units.py was restored): 8 mutants, 8 killed, 0 survived. Afterwards
 | 6 | `quantity % box_size != 0` to `quantity % box_size > 1` | killed (13 items, remainder 1) |
 | 7 | `quantity // box_size` to `quantity / box_size` | killed (float result) |
 | 8 | `from_unit == to_unit` to `from_unit != to_unit` | killed |
+
+## Pynguin (Lab 9/10, `--assertion_generation MUTATION_ANALYSIS`)
+
+    PYNGUIN_DANGER_AWARE=1 PYTHONHASHSEED=0 pynguin --project-path . \
+        --output-path pynguin-out/mut/units \
+        --module-name stock_control.products.units --algorithm RANDOM \
+        --seed 0 --assertion-generation MUTATION_ANALYSIS \
+        --maximum-iterations 30 -v
+
+Pynguin 0.48 made 48 mutants of `units.py` and generated 30 tests; its own
+assertions killed 4 of them (score 8.3%). The score is low for
+the same reason as the Pynguin random tests: without type hints it cannot
+build a `Store`, so most generated calls stop at the first attribute
+access. The hand-made mutants above are the real check, the Pynguin run
+is kept as the tool evidence (raw output in pynguin-out/ is not
+committed).

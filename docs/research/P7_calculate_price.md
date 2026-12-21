@@ -39,7 +39,7 @@ BOX-0001 C=8):
   L10 offer, QTY>=50, 0.9*OFFER>=0.75P             BLT, 50, 9.0    -> 8.1
   L11 offer, QTY<10, OFFER < C                     NUT, 1, 8.0     -> 9.8
   L12 offer, 10<=QTY<50, 0.95*OFFER < C            NUT, 10, 8.0    -> 9.8
-  L13 offer, QTY>=50, 0.9*OFFER < C                NUT, 50, 8.0    -> 9.8
+  L13 offer, QTY>=50, 0.75P <= 0.9*OFFER < C       NUT, 50, 9.0    -> 9.8
   L14 offer, QTY<10, OFFER < 0.75P, 0.75P >= C     BLT, 1, 7.0     -> 7.5
   L15 offer, 10<=QTY<50, 0.95*OFFER < 0.75P        BLT, 10, 7.6    -> 7.5
   L16 offer, QTY>=50, 0.9*OFFER < 0.75P            BLT, 50, 8.0    -> 7.5
@@ -56,14 +56,16 @@ no-offer side of D3, so it follows L3 to L7 with the list price.
 ```
 Iteration 0 (seed): BLT-0001, QTY=5, no offer
     observed PC: !D1 & !D2 & !D3 & QTY<50 & QTY<10 & !D6 & !D7 -> 10.0
-Iteration 1: negate D7 -> need price < C        -> NUT-0001 (C=9.8), QTY=10
-Iteration 2: negate D6 -> need price < 0.75P    -> offer 7.0 (D3 must be true)
-Iteration 3: negate QTY<10 -> QTY=10            -> 9.5
-Iteration 4: negate QTY<50 -> QTY=50            -> 9.0
-Iteration 5: negate D3 (offer branch) -> OFFER=8.0 inside dates -> 8.0
-Iteration 6: negate the date part of D3 -> DAY after END       -> 10.0
-Iteration 7: negate D2 -> QTY=0                 -> ValueError
-Iteration 8: negate D1 -> SKU="NOPE"            -> ValueError
+Iteration 1: negate QTY<10 -> QTY=10                     -> 9.5
+    (negating D7 alone is infeasible here: with no offer and QTY<10 the
+    price is P >= C, so D7 cannot be true)
+Iteration 2: negate D7 (QTY=10 kept) -> NUT-0001 (C=9.8), 9.5 < 9.8 -> 9.8
+Iteration 3: negate QTY<50 -> QTY=50                     -> 9.0
+Iteration 4: negate D3 (offer branch) -> OFFER=8.0 inside dates, QTY=5 -> 8.0
+Iteration 5: negate D6 -> need price < 0.75P -> OFFER=7.0, QTY=5 -> 7.5
+Iteration 6: negate the date part of D3 -> DAY after END -> 10.0
+Iteration 7: negate D2 -> QTY=0                          -> ValueError
+Iteration 8: negate D1 -> SKU="NOPE"                     -> ValueError
 All 7 decisions have been taken both ways.
 ```
 

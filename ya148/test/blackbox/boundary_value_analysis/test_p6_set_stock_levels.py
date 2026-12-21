@@ -69,3 +69,53 @@ class TestSetStockLevelsBoundaries(unittest.TestCase):
 
     def test_stock_one_above_minimum_does_not_warn(self):
         self.assertIsNone(set_stock_levels(make_store(), "NUT-0001", 2, 20, 5))
+
+    # Lecture 8: random low value for min_level
+    def test_random_low_min_level(self):
+        with self.assertRaises(ValueError):
+            set_stock_levels(make_store(), "BLT-0001", -57, 1000, 500)
+
+    # Lecture 8: random mid-range value for min_level
+    def test_random_mid_min_level(self):
+        store = make_store()
+        set_stock_levels(store, "BLT-0001", 350, 1000, 500)
+        self.assertEqual(350, store.products["BLT-0001"].min_level)
+
+    # Lecture 8: random high value for min_level
+    def test_random_high_min_level(self):
+        store = make_store()
+        set_stock_levels(store, "BLT-0001", 7654321, 9000000, 8000000)
+        self.assertEqual(7654321, store.products["BLT-0001"].min_level)
+
+    # Lecture 8: random low value for max_level
+    def test_random_low_max_level(self):
+        with self.assertRaises(ValueError):
+            set_stock_levels(make_store(), "BLT-0001", 5, -57, 5)
+
+    # Lecture 8: random mid-range value for max_level
+    def test_random_mid_max_level(self):
+        store = make_store()
+        set_stock_levels(store, "BLT-0001", 5, 350, 100)
+        self.assertEqual(350, store.products["BLT-0001"].max_level)
+
+    # Lecture 8: random high value for max_level
+    def test_random_high_max_level(self):
+        store = make_store()
+        set_stock_levels(store, "BLT-0001", 5, 7654321, 100)
+        self.assertEqual(7654321, store.products["BLT-0001"].max_level)
+
+    # Lecture 8: random low value for reorder_level
+    def test_random_low_reorder_level(self):
+        with self.assertRaises(ValueError):
+            set_stock_levels(make_store(), "BLT-0001", 5, 400, -57)
+
+    # Lecture 8: random mid-range value for reorder_level
+    def test_random_mid_reorder_level(self):
+        store = make_store()
+        set_stock_levels(store, "BLT-0001", 5, 400, 123)
+        self.assertEqual(123, store.products["BLT-0001"].reorder_level)
+
+    # Lecture 8: random high value for reorder_level
+    def test_random_high_reorder_level(self):
+        with self.assertRaises(ValueError):
+            set_stock_levels(make_store(), "BLT-0001", 5, 400, 7654321)

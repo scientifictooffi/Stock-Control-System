@@ -1,6 +1,6 @@
 """P7 calculate_price - white-box: mutation testing (Lecture 10).
 
-One test per hand-checked mutant in README.md (for P7) / README_pN.md,
+One test per hand-checked mutant in README_pN.md,
 each test fails when its mutant is applied. Tools: unittest, mutmut
 commands in the README.
 """

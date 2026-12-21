@@ -101,6 +101,36 @@ class TestSearchProductsBoundaryValues(unittest.TestCase):
         with self.assertRaises(LookupError):
             search_products(make_store(), "x" * 100)
 
+    # Lecture 8: random low value for min_price
+    def test_random_low_min_price(self):
+        with self.assertRaises(ValueError):
+            search_products(make_store(), min_price=-57)
+
+    # Lecture 8: random mid-range value for min_price
+    def test_random_mid_min_price(self):
+        self.assertEqual(["Cordless drill"],
+                         names(search_products(make_store(), min_price=50)))
+
+    # Lecture 8: random high value for min_price
+    def test_random_high_min_price(self):
+        with self.assertRaises(LookupError):
+            search_products(make_store(), min_price=7654321)
+
+    # Lecture 8: random low value for max_price
+    def test_random_low_max_price(self):
+        with self.assertRaises(ValueError):
+            search_products(make_store(), max_price=-57)
+
+    # Lecture 8: random mid-range value for max_price
+    def test_random_mid_max_price(self):
+        self.assertEqual(["Brass tap", "Copper pipe", "Pipe cutter"],
+                         names(search_products(make_store(), max_price=50)))
+
+    # Lecture 8: random high value for max_price
+    def test_random_high_max_price(self):
+        self.assertEqual(4, len(search_products(make_store(),
+                                                max_price=7654321)))
+
 
 if __name__ == "__main__":
     unittest.main()
