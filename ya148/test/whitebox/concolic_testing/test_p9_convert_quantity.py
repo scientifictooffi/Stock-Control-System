@@ -1,4 +1,7 @@
-"""P9 convert_quantity - white-box: concolic testing (Lecture 11, research)."""
+"""P9 convert_quantity - white-box: concolic testing (Lecture 11, research).
+
+Tools: unittest, coverage.py; iterations in docs/research.
+"""
 import unittest
 
 from stock_control.models import Product

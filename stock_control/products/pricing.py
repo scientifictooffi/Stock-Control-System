@@ -1,3 +1,4 @@
+import math
 from datetime import date
 
 from stock_control.store import Store
@@ -9,6 +10,13 @@ from stock_control.store import Store
 # https://docs.python.org/3/library/functions.html#round
 # why 0.1 + 0.2 style float errors happen:
 # https://docs.python.org/3/tutorial/floatingpoint.html
+# math.ceil for rounding a floor price up to the next penny:
+# https://docs.python.org/3/library/math.html#math.ceil
+
+
+def _round_up_to_penny(value):
+    # round(..., 6) first clears float noise such as 7.000000000000001
+    return math.ceil(round(value * 100, 6)) / 100
 
 
 def calculate_price(
@@ -41,11 +49,15 @@ def calculate_price(
         price = price * 0.90
     elif quantity >= 10:
         price = price * 0.95
-    # offer and bulk discount together: at most 25% off the list price
+    # floats are not exact, so round the money to 2 places (see top)
+    price = round(price, 2)
+    # offer and bulk discount together: at most 25% off the list price.
+    # The floors are rounded up, not to nearest, so that a list price or
+    # cost with more than two decimals (10.03 * 0.75 = 7.5225, cost 9.804)
+    # still gives a charged price that keeps rules 4 and 5.
     lowest = product.price * 0.75
     if price < lowest:
-        price = lowest
+        price = _round_up_to_penny(lowest)
     if price < product.cost:
-        price = product.cost
-    # floats are not exact, so round the money to 2 places (see top)
-    return round(price, 2)
+        price = _round_up_to_penny(product.cost)
+    return price

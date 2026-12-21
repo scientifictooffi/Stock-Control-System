@@ -1,4 +1,7 @@
-"""P1 add_product - black-box: random testing (Lecture 9, Lab 9)."""
+"""P1 add_product - black-box: random testing (Lecture 9, Lab 9).
+
+Tools: random module with a fixed seed, unittest, coverage.py.
+"""
 import random
 import string
 import unittest

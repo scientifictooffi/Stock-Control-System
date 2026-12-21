@@ -1,4 +1,7 @@
-"""P8 import_products - black-box: random testing (Lecture 9, Lab 9)."""
+"""P8 import_products - black-box: random testing (Lecture 9, Lab 9).
+
+Tools: random module with a fixed seed, unittest, coverage.py.
+"""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os

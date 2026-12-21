@@ -1,4 +1,8 @@
-"""P7 calculate_price - black-box: random testing (Lecture 9, Lab 9)."""
+"""P7 calculate_price - black-box: random testing (Lecture 9, Lab 9).
+
+Tools: random module with a fixed seed, unittest, coverage.py.
+"""
+import math
 import random
 import unittest
 
@@ -41,8 +45,10 @@ def oracle(list_price, cost, quantity, offer, active):
         base = base * 0.90
     elif quantity >= 10:
         base = base * 0.95
-    base = max(base, list_price * 0.75)
-    return round(max(base, cost), 2)
+    base = round(base, 2)
+    # the floors are rounded up to the penny (rules 4 and 5 must hold)
+    base = max(base, math.ceil(round(list_price * 0.75 * 100, 6)) / 100)
+    return max(base, math.ceil(round(cost * 100, 6)) / 100)
 
 
 class TestCalculatePriceRandom(unittest.TestCase):

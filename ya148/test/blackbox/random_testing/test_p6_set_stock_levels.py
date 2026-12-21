@@ -1,4 +1,7 @@
-"""P6 set_stock_levels - black-box: random testing (Lecture 9, Lab 9)."""
+"""P6 set_stock_levels - black-box: random testing (Lecture 9, Lab 9).
+
+Tools: random module with a fixed seed, unittest, coverage.py.
+"""
 import random
 import unittest
 

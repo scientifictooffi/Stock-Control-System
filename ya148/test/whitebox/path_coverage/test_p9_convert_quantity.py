@@ -1,4 +1,7 @@
-"""P9 convert_quantity - white-box: path coverage (Lecture 9, basis paths)."""
+"""P9 convert_quantity - white-box: path coverage (Lecture 9, basis paths).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

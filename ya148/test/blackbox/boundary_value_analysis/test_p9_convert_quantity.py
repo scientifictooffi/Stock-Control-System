@@ -1,5 +1,8 @@
 """P9 convert_quantity - black-box: boundary value analysis
-(Lecture 8, Lab 8)."""
+(Lecture 8, Lab 8).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

@@ -1,5 +1,8 @@
 """P8 import_products - black-box: equivalence partitioning
-(Lecture 8, Lab 8)."""
+(Lecture 8, Lab 8).
+
+Tools: unittest, coverage.py.
+"""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os

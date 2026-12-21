@@ -1,4 +1,7 @@
-"""P6 set_stock_levels - white-box: condition testing (Lecture 9)."""
+"""P6 set_stock_levels - white-box: condition testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

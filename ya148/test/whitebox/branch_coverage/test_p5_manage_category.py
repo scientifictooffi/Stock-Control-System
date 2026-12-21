@@ -1,4 +1,7 @@
-"""P5 manage_category - white-box: branch coverage (Lecture 9, coverage.py)."""
+"""P5 manage_category - white-box: branch coverage (Lecture 9, coverage.py).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Product

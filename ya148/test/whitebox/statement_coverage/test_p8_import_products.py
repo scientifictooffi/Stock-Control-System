@@ -1,5 +1,8 @@
 """P8 import_products - white-box: statement coverage
-(Lecture 9, coverage.py)."""
+(Lecture 9, coverage.py).
+
+Tools: unittest, coverage.py.
+"""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os

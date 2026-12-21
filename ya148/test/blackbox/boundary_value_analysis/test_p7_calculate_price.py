@@ -1,5 +1,8 @@
 """P7 calculate_price - black-box: boundary value analysis
-(Lecture 8, Lab 8)."""
+(Lecture 8, Lab 8).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product
@@ -82,3 +85,28 @@ class TestCalculatePriceBoundaries(unittest.TestCase):
 
     def test_price_just_above_cost(self):
         self.assertEqual(8.5, price("BOX-0001", 1, 8.5))
+
+    # regression tests: list price or cost with three decimals, the floor
+    # must still hold after rounding to pennies (rules 4 and 5)
+    def test_cap_with_three_decimal_list_price_rounds_up(self):
+        store = make_store()
+        store.products["ODD-0001"] = Product("ODD-0001", "Odd", "Hardware",
+                                             10.03, 1.0, 100)
+        # 10.03 * 0.75 = 7.5225, 7.52 would be over 25% off
+        self.assertEqual(7.53, calculate_price(store, "ODD-0001", 1, TODAY,
+                                               5.0, START, END))
+
+    def test_cost_with_three_decimals_rounds_up(self):
+        store = make_store()
+        store.products["ODD-0002"] = Product("ODD-0002", "Odd", "Hardware",
+                                             10.0, 9.804, 100)
+        # 50 items give 9.0, below cost 9.804, 9.80 would be below cost
+        self.assertEqual(9.81, calculate_price(store, "ODD-0002", 50, TODAY))
+
+    def test_price_just_above_cap_still_rounds_to_nearest(self):
+        store = make_store()
+        store.products["ODD-0003"] = Product("ODD-0003", "Odd", "Hardware",
+                                             10.03, 1.0, 100)
+        # offer 7.53 is above the cap 7.5225, so it is charged as is
+        self.assertEqual(7.53, calculate_price(store, "ODD-0003", 1, TODAY,
+                                               7.53, START, END))

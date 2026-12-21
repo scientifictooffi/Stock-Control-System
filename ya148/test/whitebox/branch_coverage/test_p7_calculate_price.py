@@ -1,4 +1,7 @@
-"""P7 calculate_price - white-box: branch coverage (Lecture 9, coverage.py)."""
+"""P7 calculate_price - white-box: branch coverage (Lecture 9, coverage.py).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

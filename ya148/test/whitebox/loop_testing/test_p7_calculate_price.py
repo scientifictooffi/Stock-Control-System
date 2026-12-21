@@ -1,4 +1,7 @@
-"""P7 calculate_price - white-box: loop testing (Lecture 9)."""
+"""P7 calculate_price - white-box: loop testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

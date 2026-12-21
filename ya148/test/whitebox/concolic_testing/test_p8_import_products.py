@@ -1,4 +1,7 @@
-"""P8 import_products - white-box: concolic testing (Lecture 11, research)."""
+"""P8 import_products - white-box: concolic testing (Lecture 11, research).
+
+Tools: unittest, coverage.py; iterations in docs/research.
+"""
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os
