@@ -1,4 +1,7 @@
-"""P1 add_product - white-box: concolic testing (Lecture 11, research)."""
+"""P1 add_product - white-box: concolic testing (Lecture 11, research).
+
+Tools: unittest, coverage.py; iterations in docs/research.
+"""
 import unittest
 
 from stock_control.models import Category, Product

@@ -1,5 +1,8 @@
 """P7 calculate_price - black-box: random testing with Pynguin
-(Lab 9, pynguin 0.48, --algorithm RANDOM --seed 0)."""
+(Lab 9, pynguin 0.48, --algorithm RANDOM --seed 0).
+
+Tools: Pynguin 0.48, unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.products import pricing

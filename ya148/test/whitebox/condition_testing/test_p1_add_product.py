@@ -1,4 +1,7 @@
-"""P1 add_product - white-box: condition testing (Lecture 9)."""
+"""P1 add_product - white-box: condition testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Product

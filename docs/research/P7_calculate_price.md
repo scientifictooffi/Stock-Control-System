@@ -11,9 +11,13 @@ D2: QTY <= 0                              T -> L2 raise ValueError
 D3: OFFER given and START <= DAY <= END   T -> price = OFFER, F -> price = P
 D4: QTY >= 50                             T -> price * 0.90
     else D5: QTY >= 10                    T -> price * 0.95
-D6: price < 0.75 * P                      T -> price = 0.75 * P
-D7: price < C                             T -> price = C
-    return round(price, 2)
+    price = round(price, 2)
+D6: price < 0.75 * P                      T -> price = ceil_penny(0.75 * P)
+D7: price < C                             T -> price = ceil_penny(C)
+    return price
+(ceil_penny rounds up to the next penny, so a floor such as 7.5225 or a
+cost such as 9.804 is kept after rounding; with two-decimal inputs it is
+the same value as before.)
 
 Decision tree (D3 x bulk x D6 x D7 after D1 and D2 passed):
   offer? no  -> bulk 0 / 5 / 10 -> cap never hit (max 10% off) -> cost?

@@ -1,5 +1,8 @@
 """P9 convert_quantity - white-box: statement coverage
-(Lecture 9, coverage.py)."""
+(Lecture 9, coverage.py).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

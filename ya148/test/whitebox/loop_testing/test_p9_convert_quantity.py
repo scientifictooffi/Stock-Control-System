@@ -1,4 +1,7 @@
-"""P9 convert_quantity - white-box: loop testing (Lecture 9)."""
+"""P9 convert_quantity - white-box: loop testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

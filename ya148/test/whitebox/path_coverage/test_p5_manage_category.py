@@ -1,4 +1,7 @@
-"""P5 manage_category - white-box: path coverage (Lecture 9, basis paths)."""
+"""P5 manage_category - white-box: path coverage (Lecture 9, basis paths).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Product

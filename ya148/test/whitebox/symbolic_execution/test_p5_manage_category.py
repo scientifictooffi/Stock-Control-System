@@ -1,5 +1,8 @@
 """P5 manage_category - white-box: symbolic execution
-(Lecture 11, research)."""
+(Lecture 11, research).
+
+Tools: unittest, coverage.py; tree and path conditions in docs/research.
+"""
 import unittest
 
 from stock_control.models import Category, Product

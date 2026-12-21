@@ -1,4 +1,7 @@
-"""P4 search_products - white-box: loop testing (Lecture 9)."""
+"""P4 search_products - white-box: loop testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Product

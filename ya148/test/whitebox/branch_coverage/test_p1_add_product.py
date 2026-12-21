@@ -1,4 +1,7 @@
-"""P1 add_product - white-box: branch coverage (Lecture 9, coverage.py)."""
+"""P1 add_product - white-box: branch coverage (Lecture 9, coverage.py).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Product

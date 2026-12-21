@@ -1,4 +1,7 @@
-"""P3 remove_product - black-box: category partition (Lab 8, TSLGenerator)."""
+"""P3 remove_product - black-box: category partition (Lab 8, TSLGenerator).
+
+Tools: TSLGenerator (frames), unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import (Category, Movement, OrderLine, Product,

@@ -1,5 +1,8 @@
 """P6 set_stock_levels - black-box: category partition
-(Lab 8, TSLGenerator)."""
+(Lab 8, TSLGenerator).
+
+Tools: TSLGenerator (frames), unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Product

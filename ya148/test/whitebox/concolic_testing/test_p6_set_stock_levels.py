@@ -1,4 +1,7 @@
-"""P6 set_stock_levels - white-box: concolic testing (Lecture 11, research)."""
+"""P6 set_stock_levels - white-box: concolic testing (Lecture 11, research).
+
+Tools: unittest, coverage.py; iterations in docs/research.
+"""
 import unittest
 
 from stock_control.models import Product

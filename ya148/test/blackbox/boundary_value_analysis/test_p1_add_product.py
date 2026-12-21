@@ -1,4 +1,7 @@
-"""P1 add_product - black-box: boundary value analysis (Lecture 8, Lab 8)."""
+"""P1 add_product - black-box: boundary value analysis (Lecture 8, Lab 8).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category

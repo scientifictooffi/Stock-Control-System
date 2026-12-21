@@ -1,4 +1,7 @@
-"""P2 update_product - white-box: loop testing (Lecture 9)."""
+"""P2 update_product - white-box: loop testing (Lecture 9).
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Movement, Product

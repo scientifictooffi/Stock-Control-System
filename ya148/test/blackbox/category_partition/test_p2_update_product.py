@@ -1,4 +1,7 @@
-"""P2 update_product - black-box: category partition (Lab 8, TSLGenerator)."""
+"""P2 update_product - black-box: category partition (Lab 8, TSLGenerator).
+
+Tools: TSLGenerator (frames), unittest, coverage.py.
+"""
 import unittest
 
 from stock_control.models import Category, Movement, Product
