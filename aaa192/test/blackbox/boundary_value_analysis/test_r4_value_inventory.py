@@ -1,4 +1,7 @@
-"""R4 value_inventory - black-box: boundary value analysis."""
+"""R4 value_inventory - black-box: boundary value analysis.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r4_fixtures import make_store

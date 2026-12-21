@@ -3,6 +3,8 @@
 A = method not in METHODS, B = quantity <= 0, C = method == "fifo",
 D = batch.cost is None, E = received is None, F = total_units == 0,
 G = batch.sku == product.sku
+
+Tools: unittest, coverage.py.
 """
 import unittest
 

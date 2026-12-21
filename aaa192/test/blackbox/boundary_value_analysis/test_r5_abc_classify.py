@@ -1,4 +1,7 @@
-"""R5 abc_classify - black-box: boundary value analysis."""
+"""R5 abc_classify - black-box: boundary value analysis.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r5_fixtures import TOOLS_SALES, classes, tools_store

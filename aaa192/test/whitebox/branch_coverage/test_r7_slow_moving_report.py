@@ -1,4 +1,7 @@
-"""R7 slow_moving_report - white-box: branch coverage."""
+"""R7 slow_moving_report - white-box: branch coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r7_fixtures import (TODAY, one_sale, shop_store,

@@ -1,4 +1,7 @@
-"""R6 turnover_ratio - black-box: equivalence partitioning."""
+"""R6 turnover_ratio - black-box: equivalence partitioning.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r6_fixtures import hammer_store, make_store, november

@@ -1,4 +1,7 @@
-"""R7 slow_moving_report - white-box: path coverage."""
+"""R7 slow_moving_report - white-box: path coverage.
+
+Tools: unittest, coverage.py.
+"""
 import unittest
 
 from aaa192.test.r7_fixtures import (TODAY, make_store, one_sale,
