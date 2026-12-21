@@ -5,7 +5,8 @@ Tools: unittest, coverage.py; iterations in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.catalogue import add_product
+from stock_control.products.catalogue import (_is_valid_sku,
+                                              add_product)
 from stock_control.store import Store
 
 
@@ -46,6 +47,18 @@ class TestAddProductConcolic(unittest.TestCase):
     def test_iteration_6_negate_d1_format(self):
         with self.assertRaises(ValueError):
             add_product(make_store(), "PIP0001", "Tap", "Plumbing", 2.0, 1)
+
+
+class TestIsValidSkuConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_valid_sku(self):
+        self.assertTrue(_is_valid_sku("ABC-0001"))
+
+    def test_iteration_1_negate_pattern_match(self):
+        self.assertFalse(_is_valid_sku("abc-0001"))
+
+    def test_iteration_2_negate_is_string(self):
+        self.assertFalse(_is_valid_sku(12345))
 
 
 if __name__ == "__main__":

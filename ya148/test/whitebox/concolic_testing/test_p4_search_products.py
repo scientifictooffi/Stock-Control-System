@@ -5,7 +5,8 @@ Tools: unittest, coverage.py; iterations in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.search import search_products
+from stock_control.products.search import (_availability,
+                                           search_products)
 from stock_control.store import Store
 
 
@@ -96,6 +97,24 @@ class TestSearchProductsConcolic(unittest.TestCase):
         store.products["OLD-0001"].status = "active"
         self.assertIn("Old pipe valve",
                       names(search_products(store, "valve")))
+
+
+class TestAvailabilityConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_in_stock(self):
+        product = Product("PIP-0001", "Pipe", "Plumbing", 8.5, 4.0, 40,
+                          min_level=5)
+        self.assertEqual("in_stock", _availability(product))
+
+    def test_iteration_1_negate_quantity_at_min_level(self):
+        product = Product("TAP-0001", "Tap", "Plumbing", 12.0, 6.0, 3,
+                          min_level=5)
+        self.assertEqual("low", _availability(product))
+
+    def test_iteration_2_negate_quantity_above_zero(self):
+        product = Product("DRL-0001", "Drill", "Tools", 89.0, 55.0, 0,
+                          min_level=1)
+        self.assertEqual("out", _availability(product))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,8 @@ import unittest
 
 from stock_control.models import (Category, Movement, OrderLine, Product,
                                   PurchaseOrder)
-from stock_control.products.catalogue import remove_product
+from stock_control.products.catalogue import (_is_on_open_order,
+                                              remove_product)
 from stock_control.store import Store
 
 
@@ -61,6 +62,27 @@ class TestRemoveProductSymbolicExecution(unittest.TestCase):
     def test_leaf_6_order_closed_so_skipped(self):
         store = make_store()
         self.assertEqual("deleted", remove_product(store, "DON-0001"))
+
+
+class TestIsOnOpenOrderSymbolic(unittest.TestCase):
+
+    def test_leaf_1_no_orders(self):
+        # PC: ORDERS is empty
+        store = make_store()
+        store.purchase_orders.clear()
+        self.assertFalse(_is_on_open_order(store, "ORD-0001"))
+
+    def test_leaf_2_order_closed_so_skipped(self):
+        # PC: ORDERS[0].status in CLOSED
+        self.assertFalse(_is_on_open_order(make_store(), "DON-0001"))
+
+    def test_leaf_3_open_order_has_sku(self):
+        # PC: ORDERS[0].status not in CLOSED and any(line.sku == SKU)
+        self.assertTrue(_is_on_open_order(make_store(), "ORD-0001"))
+
+    def test_leaf_4_open_order_has_other_sku(self):
+        # PC: ORDERS[0].status not in CLOSED and no line.sku == SKU
+        self.assertFalse(_is_on_open_order(make_store(), "NEW-0001"))
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ the end). Mutation score follows Lecture 10: killed / (total - equivalent).
 
     python3 -m unittest discover -s ya148/test -t . -p "test_p1*"
 
-Expected result: the P1 tests kill every mutant except the equivalent one in the SKU pattern. `re.match` already anchors at the start of the string, so removing `^` from `SKU_PATTERN` changes nothing.
+Expected result: the P1 tests kill every mutant except the equivalent one in the SKU pattern. `re.fullmatch` anchors both ends of the string itself, so removing `^` from `SKU_PATTERN` changes nothing.
 
 Checked by hand (one sed change at a time, then the P1 tests, then the
 file was restored): 13 mutants, 12 killed, 1 survived and it is equivalent. Mutation score 12/13. Afterwards
@@ -32,7 +32,7 @@ file was restored): 13 mutants, 12 killed, 1 survived and it is equivalent. Muta
 | 10 | `quantity=quantity` to `quantity=0` | killed (3 tests fail) |
 | 11 | `store.products[sku] = product` to `pass` | killed (6 tests fail) |
 | 12 | `[0-9]{4}` to `[0-9]{3}` in `SKU_PATTERN` | killed (14 tests fail) |
-| 13 | `^[A-Z]` to `[A-Z]` in `SKU_PATTERN` | survived, equivalent mutant (`match` only looks at the start anyway) |
+| 13 | `^[A-Z]` to `[A-Z]` in `SKU_PATTERN` | survived, equivalent mutant (`fullmatch` anchors the start anyway) |
 
 ## Pynguin (Lab 9/10, `--assertion_generation MUTATION_ANALYSIS`)
 

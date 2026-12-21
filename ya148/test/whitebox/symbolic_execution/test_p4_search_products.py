@@ -6,7 +6,8 @@ Tools: unittest, coverage.py; tree and path conditions in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.search import search_products
+from stock_control.products.search import (_availability,
+                                           search_products)
 from stock_control.store import Store
 
 
@@ -94,6 +95,27 @@ class TestSearchProductsSymbolicExecution(unittest.TestCase):
         self.assertEqual(["Brass tap"],
                          names(search_products(make_store(),
                                                availability="low")))
+
+
+class TestAvailabilitySymbolic(unittest.TestCase):
+
+    def test_leaf_1_quantity_zero_or_less(self):
+        # PC: product.quantity <= 0
+        product = Product("DRL-0001", "Drill", "Tools", 89.0, 55.0, 0,
+                          min_level=1)
+        self.assertEqual("out", _availability(product))
+
+    def test_leaf_2_quantity_below_min_level(self):
+        # PC: product.quantity > 0 and quantity < min_level
+        product = Product("TAP-0001", "Tap", "Plumbing", 12.0, 6.0, 3,
+                          min_level=5)
+        self.assertEqual("low", _availability(product))
+
+    def test_leaf_3_quantity_at_or_above_min_level(self):
+        # PC: product.quantity >= min_level and quantity > 0
+        product = Product("PIP-0001", "Pipe", "Plumbing", 8.5, 4.0, 40,
+                          min_level=5)
+        self.assertEqual("in_stock", _availability(product))
 
 
 if __name__ == "__main__":

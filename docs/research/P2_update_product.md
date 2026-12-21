@@ -82,3 +82,98 @@ Iteration 14: negate D2  -> archived              => SKU="OLD-0001" (L2)
 Iteration 15: negate D1  -> SKU not in PRODUCTS   => "NOP-0000"     (L1)
 After iteration 15 no unexplored branch remains: 16 leaves, 16 inputs.
 ```
+
+## Helper: _has_stock_history
+
+```
+Symbolic inputs: SKU; store state: MOVEMENTS.
+
+_has_stock_history(SKU)  (any() loop over MOVEMENTS, unrolled once)
+  D1: MOVEMENTS is empty
+   |-T-> leaf L1: return False
+   `-F-> D2: MOVEMENTS[0].sku == SKU
+          |-T-> leaf L2: return True
+          `-F-> leaf L3: loop ends, return False
+
+Path conditions (PC) and one solution per leaf:
+  L1: MOVEMENTS empty                          SKU="PIP-0001" -> False
+  L2: MOVEMENTS[0].sku == SKU                  SKU="PIP-0001" -> True
+  L3: MOVEMENTS non-empty & no sku == SKU      SKU="TAP-0001" -> False
+```
+
+Concolic run:
+
+```
+Iteration 0 (seed): SKU="PIP-0001", one movement for PIP-0001 -> True
+  observed PC: !D1 & D2
+Iteration 1: negate D2 (sku equals)    => SKU="TAP-0001"      -> False
+Iteration 2: negate !D1 (non-empty)    => no movements        -> False
+Every decision has been taken both ways (3 leaves, 3 inputs).
+```
+
+## Helper: _check_change
+
+```
+Symbolic inputs: FIELD, VALUE, product (SKU0); store state: PRODUCTS,
+CATEGORIES, MOVEMENTS.
+
+_check_change(product, FIELD, VALUE)
+  D1: FIELD == "sku"
+   |-T-> D2: history(SKU0)           T -> leaf L1: raise
+   |      `-F-> D3: !valid(VALUE)    T -> leaf L2: raise
+   |             `-F-> D4: VALUE in PRODUCTS
+   |                    |-T-> leaf L3: raise
+   |                    `-F-> leaf L4: return VALUE
+   `-F-> D5: FIELD == "name"
+          |-T-> D6: not str or strip(VALUE) == ""
+          |      |-T-> leaf L5: raise
+          |      `-F-> leaf L6: return strip(VALUE)
+          `-F-> D7: FIELD == "category"
+                 |-T-> D8: VALUE not in CATEGORIES
+                 |      |-T-> leaf L7: raise
+                 |      `-F-> leaf L8: return VALUE
+                 `-F-> D9: FIELD == "price"
+                        |-T-> D10: VALUE <= 0
+                        |      |-T-> leaf L9: raise
+                        |      `-F-> leaf L10: return VALUE
+                        `-F-> D11: VALUE < 0   (field is "cost")
+                               |-T-> leaf L11: raise
+                               `-F-> leaf L12: return VALUE
+
+The loop in _has_stock_history and the call to _is_valid_sku are
+separate helpers with their own sections, here they are D2 and D3.
+
+Path conditions (PC) and one solution per leaf (TAP-0001 has no history,
+PIP-0001 has):
+  L1:  FIELD=="sku" & history(SKU0)                  PIP-0001, "NEW-0001"
+  L2:  FIELD=="sku" & !history & !valid(VALUE)       TAP-0001, "tap2"
+  L3:  FIELD=="sku" & !history & valid & in PRODUCTS TAP-0001, "PIP-0001"
+  L4:  FIELD=="sku" & !history & valid & not in      TAP-0001, "NEW-0001"
+  L5:  FIELD=="name" & strip(VALUE)==""              "   "
+  L6:  FIELD=="name" & strip(VALUE)!=""              " Tap " -> "Tap"
+  L7:  FIELD=="category" & VALUE not in CATEGORIES   "Garden"
+  L8:  FIELD=="category" & VALUE in CATEGORIES       "Tools"
+  L9:  FIELD=="price" & VALUE <= 0                   0
+  L10: FIELD=="price" & VALUE > 0                    9.0
+  L11: FIELD=="cost" & VALUE < 0                     -1.0
+  L12: FIELD=="cost" & VALUE >= 0                    0
+```
+
+Concolic run:
+
+```
+Iteration 0 (seed): FIELD="cost", VALUE=1.0 -> 1.0     (L12)
+  observed PC: !D1 & !D5 & !D7 & !D9 & !D11
+Iteration 1: negate D11 -> VALUE=-1.0                  => raise (L11)
+Iteration 2: negate D9  -> FIELD="price", VALUE=9.0    => 9.0   (L10)
+Iteration 3: negate D10 -> VALUE=0                     => raise (L9)
+Iteration 4: negate D7  -> FIELD="category", "Tools"   => "Tools" (L8)
+Iteration 5: negate D8  -> VALUE="Garden"              => raise (L7)
+Iteration 6: negate D5  -> FIELD="name", " Tap "       => "Tap" (L6)
+Iteration 7: negate D6  -> VALUE="  "                  => raise (L5)
+Iteration 8: negate D1  -> FIELD="sku", "NEW-0001"     => value (L4)
+Iteration 9: negate D4  -> VALUE="PIP-0001"            => raise (L3)
+Iteration 10: negate D3 -> VALUE="tap2"                => raise (L2)
+Iteration 11: negate D2 -> product PIP-0001            => raise (L1)
+Every decision D1..D11 has been taken both ways (12 leaves, 12 inputs).
+```

@@ -48,3 +48,30 @@ Iteration 5: negate D2 -> SKU in PRODUCTS     => SKU="PIP-0001"
 Iteration 6: negate D1 -> !valid(SKU)         => SKU="PIP0001"
 After iteration 6 no unexplored branch remains: 7 paths, 7 inputs.
 ```
+
+## Helper: _is_valid_sku
+
+```
+Symbolic input: SKU (any value).
+
+_is_valid_sku(SKU)
+  D1: not isinstance(SKU, str)
+   |-T-> leaf L1: return False
+   `-F-> D2: PATTERN.fullmatch(SKU) is not None (^[A-Z]{3}-[0-9]{4}$, whole string)
+          |-T-> leaf L3: return True
+          `-F-> leaf L2: return False
+
+Path conditions (PC) and one solution per leaf:
+  L1: not isinstance(SKU, str)                  SKU=12345      -> False
+  L2: isinstance(SKU, str) & !match(SKU)        SKU="abc-0001" -> False
+  L3: isinstance(SKU, str) & match(SKU)         SKU="ABC-0001" -> True
+```
+
+Concolic run:
+
+```
+Iteration 0 (seed): SKU="ABC-0001"  observed PC: !D1 & D2 -> True
+Iteration 1: negate D2 (match)      => SKU="abc-0001"      -> False
+Iteration 2: negate D1 (is string)  => SKU=12345           -> False
+Every decision has been taken both ways (3 leaves, 3 inputs).
+```

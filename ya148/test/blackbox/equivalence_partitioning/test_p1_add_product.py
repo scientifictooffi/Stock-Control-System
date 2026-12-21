@@ -31,6 +31,13 @@ class TestAddProductEquivalencePartitioning(unittest.TestCase):
             add_product(make_store(), "tap-0001", "Brass tap", "Plumbing",
                         12.0)
 
+    def test_invalid_sku_trailing_newline(self):
+        # found by symbolic execution of _is_valid_sku: "$" matched before
+        # a final newline, fullmatch does not
+        with self.assertRaises(ValueError):
+            add_product(make_store(), "TAP-0001\n", "Brass tap", "Plumbing",
+                        12.0)
+
     def test_invalid_sku_no_dash(self):
         with self.assertRaises(ValueError):
             add_product(make_store(), "TAP0001", "Brass tap", "Plumbing",

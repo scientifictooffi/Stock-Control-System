@@ -64,3 +64,30 @@ Specification: `ya148/test/blackbox/category_partition/p4_search_products.tsl`.
 Four parameters, 4 error choices and 4 single choices. Frames:
 4 error + 4 single + 2 x 2 x 2 x 3 = 32 frames, one test per frame in
 `test_p4_search_products.py` in the same package.
+
+## Helper: _availability
+
+```
+Symbolic input: product with QTY and MIN (min_level).
+
+_availability(product)
+  D1: QTY <= 0
+   |-T-> leaf L1: return "out"
+   `-F-> D2: QTY < MIN
+          |-T-> leaf L2: return "low"
+          `-F-> leaf L3: return "in_stock"
+
+Path conditions (PC) and one solution per leaf:
+  L1: QTY <= 0                      QTY=0,  MIN=1  -> "out"
+  L2: QTY > 0 & QTY < MIN           QTY=3,  MIN=5  -> "low"
+  L3: QTY > 0 & QTY >= MIN          QTY=40, MIN=5  -> "in_stock"
+```
+
+Concolic run:
+
+```
+Iteration 0 (seed): QTY=40, MIN=5 -> "in_stock"   observed PC: !D1 & !D2
+Iteration 1: negate D2 (QTY < MIN)  => QTY=3, MIN=5  -> "low"
+Iteration 2: negate D1 (QTY <= 0)   => QTY=0, MIN=1  -> "out"
+Every decision has been taken both ways (3 leaves, 3 inputs).
+```
