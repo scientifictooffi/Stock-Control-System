@@ -18,6 +18,19 @@ class TestS8Conditions(unittest.TestCase):
         self.assertEqual(baseline, "A")
         self.assertEqual(result["supplier"].supplier_id, baseline)
 
+    def test_supplier_with_fewer_than_three_deliveries_uses_default_reliability(self):
+        """Test that suppliers with fewer than three deliveries use default reliability."""
+        store = make_store()
+
+        for supplier in store.suppliers.values():
+            supplier.deliveries_total = 2
+            supplier.deliveries_on_time = 1
+            supplier.rejected_goods = 0
+
+        result = select_best_supplier(store, "P1", 1)
+
+        self.assertEqual(result["rating_score"], 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()
