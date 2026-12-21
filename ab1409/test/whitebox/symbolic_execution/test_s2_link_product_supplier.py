@@ -22,23 +22,29 @@ def make_store():
 
 class TestLinkProductSupplierSymbolicExecution(unittest.TestCase):
 
+    """Test class for link product supplier symbolic execution."""
     def test_leaf_l1_pc_sku_unknown(self):
+        """Test that leaf l1 pc sku unknown."""
         with self.assertRaises(KeyError):
             link_product_supplier(make_store(), "TAP-0001", "SUP0001", 5, 7)
 
     def test_leaf_l2_pc_product_not_active(self):
+        """Test that leaf l2 pc product not active."""
         with self.assertRaises(ValueError):
             link_product_supplier(make_store(), "OLD-0001", "SUP0001", 5, 7)
 
     def test_leaf_l3_pc_supplier_unknown(self):
+        """Test that leaf l3 pc supplier unknown."""
         with self.assertRaises(KeyError):
             link_product_supplier(make_store(), "PIP-0001", "SUP0009", 5, 7)
 
     def test_leaf_l4_pc_supplier_not_active(self):
+        """Test that leaf l4 pc supplier not active."""
         with self.assertRaises(ValueError):
             link_product_supplier(make_store(), "PIP-0001", "SUP0003", 5, 7)
 
     def test_leaf_l5_pc_price_invalid(self):
+        """Test that leaf l5 pc price invalid."""
         for price in (0, -1, "5", True, float("inf")):
             with self.subTest(price=price):
                 with self.assertRaises(ValueError):
@@ -46,6 +52,7 @@ class TestLinkProductSupplierSymbolicExecution(unittest.TestCase):
                         make_store(), "PIP-0001", "SUP0002", price, 7)
 
     def test_leaf_l6_pc_lead_time_invalid(self):
+        """Test that leaf l6 pc lead time invalid."""
         for days in (0, 91, 2.5, "7"):
             with self.subTest(days=days):
                 with self.assertRaises(ValueError):
@@ -53,6 +60,7 @@ class TestLinkProductSupplierSymbolicExecution(unittest.TestCase):
                         make_store(), "PIP-0001", "SUP0002", 5, days)
 
     def test_leaf_l7_pc_pack_size_invalid(self):
+        """Test that leaf l7 pc pack size invalid."""
         for size in (0, 2.5, "3"):
             with self.subTest(size=size):
                 with self.assertRaises(ValueError):
@@ -61,16 +69,19 @@ class TestLinkProductSupplierSymbolicExecution(unittest.TestCase):
                         pack_size=size)
 
     def test_leaf_l8_pc_preferred_not_bool(self):
+        """Test that leaf l8 pc preferred not bool."""
         with self.assertRaises(ValueError):
             link_product_supplier(
                 make_store(), "PIP-0001", "SUP0002", 5, 7, preferred=1)
 
     def test_leaf_l9_pc_other_supplier_is_preferred(self):
+        """Test that leaf l9 pc other supplier is preferred."""
         with self.assertRaises(ValueError):
             link_product_supplier(
                 make_store(), "PIP-0001", "SUP0002", 5, 7, preferred=True)
 
     def test_leaf_l10_pc_link_exists(self):
+        """Test that leaf l10 pc link exists."""
         store = make_store()
         link = link_product_supplier(
             store, "PIP-0001", "SUP0001", 6, 8, preferred=True)
@@ -78,6 +89,7 @@ class TestLinkProductSupplierSymbolicExecution(unittest.TestCase):
         self.assertEqual((6, 8), (link.price, link.lead_time_days))
 
     def test_leaf_l11_pc_link_new(self):
+        """Test that leaf l11 pc link new."""
         store = make_store()
         link_product_supplier(store, "PIP-0001", "SUP0002", 6, 8)
         self.assertEqual(2, len(store.product_suppliers))

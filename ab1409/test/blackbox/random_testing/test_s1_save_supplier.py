@@ -73,7 +73,9 @@ def expected_outcome(store, name, email, phone, status, supplier_id):
 
 class TestSaveSupplierRandom(unittest.TestCase):
 
+    """Test class for save supplier random."""
     def test_random_inputs_follow_the_rules(self):
+        """Test that random inputs follow the rules."""
         rng = random.Random(SEED)
         accepted = refused = 0
         for run in range(RUNS):
@@ -105,6 +107,7 @@ class TestSaveSupplierRandom(unittest.TestCase):
         self.assertGreater(refused, 20)
 
     def test_names_stay_unique_after_many_random_saves(self):
+        """Test that names stay unique after many random saves."""
         rng = random.Random(SEED)
         store = make_store()
         for _ in range(RUNS):

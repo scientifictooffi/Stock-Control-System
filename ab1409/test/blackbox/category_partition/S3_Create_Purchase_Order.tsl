@@ -1,2 +1,22 @@
-# S3 categories: supplier existing/missing and active/suspended; lines empty/populated; item valid pair/malformed; product sold/not sold by supplier; quantity positive/zero/negative/float/bool; duplicate SKU; valid/invalid YYYY-MM-DD date; total below/equal/above minimum order; VAT calculation.
-# Expected: draft purchase order / KeyError / ValueError; invalid calls do not mutate.
+# Create a purchase order
+Supplier:
+  Existing active.
+  Unknown.
+  Suspended.
+Lines:
+  Empty.
+  One line.
+  Multiple lines.
+Quantity:
+  Positive integer.
+  Zero.
+  Negative.
+  Invalid type.
+Price:
+  Valid.
+  Zero.
+  Negative.
+  Invalid.
+Date:
+  Valid.
+  Invalid.

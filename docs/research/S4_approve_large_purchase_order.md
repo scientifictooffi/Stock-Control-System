@@ -32,3 +32,50 @@ As David, the owner, I want large orders to be approved first so that we don't o
 
 ## Limitations
 The symbolic and concolic modules are representative tests, not proof that an automated symbolic execution engine has explored every feasible path. The category-partition Python file is checked-in representative output; it has not been produced by running an external TSLGenerator unless separately recorded by the team.
+
+## Symbolic execution tree and path conditions
+
+Inputs: PO_ID, STATUS, DECISION, TOTAL, APPROVER and USERS.
+
+```text
+D1: PO exists?
+ | False -> L1 KeyError
+ | True -> D2: status in {draft, submitted}?
+            | False -> L2 ValueError
+            | True -> D3: decision in {approve, reject}?
+                       | False -> L3 ValueError
+                       | True -> D4: total converts to float?
+                                  | False -> L4 ValueError
+                                  | True -> D5: total < 0?
+                                             | True -> L5 ValueError
+                                             | False -> D6: total < 1000?
+                                                        | True -> automatic
+                                                        | False -> D7: total <= 5000?
+                                                                   | True -> manager
+                                                                   | False -> admin
+```
+
+Path conditions:
+- L1: PO_ID not in purchase_orders.
+- L2: PO exists AND status not draft/submitted.
+- L3: valid status AND decision not approve/reject.
+- L4: valid decision AND total cannot convert to float.
+- L5: numeric total < 0.
+- Automatic: 0 <= total < 1000.
+- Manager: 1000 <= total <= 5000.
+- Admin: total > 5000.
+
+For manager/admin paths, additional conditions require an existing, active, unlocked user with the exact required role. A successful decision sets status to sent or rejected.
+
+## Concolic-style iterations
+
+Seed: existing draft order, total 999.99, decision approve.
+- Iteration 0: automatic approval.
+- Iteration 1: change total to 1000; manager required.
+- Iteration 2: change total to 5000.01; admin required.
+- Iteration 3: change decision to reject; rejection path.
+- Iteration 4: use an invalid decision; validation failure.
+- Iteration 5: use a negative total; amount validation failure.
+- Iteration 6: use an unknown PO ID; missing-order failure.
+
+These are manually designed concrete path representatives, not automated symbolic-engine output.

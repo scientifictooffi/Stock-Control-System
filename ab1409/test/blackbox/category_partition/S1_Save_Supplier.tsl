@@ -1,2 +1,21 @@
-# S1 categories: create/edit; existing/unknown supplier ID; name blank/unique/duplicate (case-insensitive); valid/invalid email; phone with 6/7-15/16 digits or invalid characters; active/suspended/invalid status; suspended supplier unchanged reactivation / attempted edit / failed reactivation.
-# Expected: saved supplier / KeyError / ValueError; invalid calls do not mutate.
+# Supplier creation and editing
+Operation:
+  Create.
+  Edit.
+SupplierId:
+  Existing.
+  Unknown.
+SupplierName:
+  Blank.
+  Unique.
+  Duplicate.
+Email:
+  Valid.
+  Invalid.
+Phone:
+  Missing.
+  Valid.
+  Invalid.
+Status:
+  Active.
+  Suspended.

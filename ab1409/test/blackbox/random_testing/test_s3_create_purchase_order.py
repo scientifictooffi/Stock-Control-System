@@ -63,7 +63,9 @@ def expected_outcome(store, supplier_id, lines, day):
 
 class TestCreatePurchaseOrderRandom(unittest.TestCase):
 
+    """Test class for create purchase order random."""
     def test_random_inputs_follow_the_rules(self):
+        """Test that random inputs follow the rules."""
         rng = random.Random(SEED)
         store = make_store()
         accepted = refused = 0
@@ -92,6 +94,7 @@ class TestCreatePurchaseOrderRandom(unittest.TestCase):
         self.assertGreater(refused, 30)
 
     def test_order_ids_are_unique_and_in_sequence(self):
+        """Test that order ids are unique and in sequence."""
         rng = random.Random(SEED)
         store = make_store()
         for _ in range(RUNS):

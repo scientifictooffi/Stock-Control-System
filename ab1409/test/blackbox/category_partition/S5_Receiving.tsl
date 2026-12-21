@@ -1,6 +1,27 @@
-S5_RECEIVING
-  ORDER_STATUS: sent, partially_received, draft, approved, received
-  RECEIVED_MAP: empty, known_sku, unknown_sku, mixed_known_unknown
-  QUANTITY: zero, negative, fractional, within_order, exactly_105_percent, above_105_percent
-  WAREHOUSE: known, unknown, empty
-  DATE: valid, invalid
+# Receive delivery against purchase order
+Order:
+  Existing.
+  Unknown.
+Status:
+  Sent.
+  Partially received.
+  Draft.
+Warehouse:
+  Existing.
+  Unknown.
+  Blank.
+Date:
+  Valid.
+  Invalid.
+ReceivedLines:
+  Empty.
+  One valid line.
+  Multiple valid lines.
+  Unknown SKU.
+  SKU not on order.
+Quantity:
+  Positive within allowance.
+  Zero.
+  Negative.
+  Above 105 percent allowance.
+  Invalid type.

@@ -1,0 +1,4607 @@
+Test Frame 1
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 2
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 3
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 4
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 5
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 6
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 7
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 8
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 9
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 10
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 11
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 12
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 13
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 14
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 15
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 16
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 17
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 18
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 19
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 20
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 21
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 22
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 23
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 24
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 25
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 26
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 27
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 28
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 29
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 30
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 31
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 32
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 33
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 34
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 35
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 36
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 37
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 38
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 39
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 40
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 41
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 42
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 43
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 44
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 45
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 46
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 47
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 48
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 49
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 50
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 51
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 52
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 53
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 54
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 55
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 56
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 57
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 58
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 59
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 60
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 61
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 62
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 63
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 64
+  Product: Existing
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 65
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 66
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 67
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 68
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 69
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 70
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 71
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 72
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 73
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 74
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 75
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 76
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 77
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 78
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 79
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 80
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 81
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 82
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 83
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 84
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 85
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 86
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 87
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 88
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 89
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 90
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 91
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 92
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 93
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 94
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 95
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 96
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 97
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 98
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 99
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 100
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 101
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 102
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 103
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 104
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 105
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 106
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 107
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 108
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 109
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 110
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 111
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 112
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 113
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 114
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 115
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 116
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 117
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 118
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 119
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 120
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 121
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 122
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 123
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 124
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 125
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 126
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 127
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 128
+  Product: Existing
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 129
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 130
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 131
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 132
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 133
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 134
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 135
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 136
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 137
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 138
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 139
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 140
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 141
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 142
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 143
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 144
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 145
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 146
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 147
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 148
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 149
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 150
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 151
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 152
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 153
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 154
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 155
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 156
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 157
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 158
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 159
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 160
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 161
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 162
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 163
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 164
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 165
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 166
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 167
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 168
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 169
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 170
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 171
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 172
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 173
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 174
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 175
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 176
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 177
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 178
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 179
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 180
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 181
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 182
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 183
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 184
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 185
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 186
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 187
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 188
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 189
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 190
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 191
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 192
+  Product: Existing
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 193
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 194
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 195
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 196
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 197
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 198
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 199
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 200
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 201
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 202
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 203
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 204
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 205
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 206
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 207
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 208
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 209
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 210
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 211
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 212
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 213
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 214
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 215
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 216
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 217
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 218
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 219
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 220
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 221
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 222
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 223
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 224
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 225
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 226
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 227
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 228
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 229
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 230
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 231
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 232
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 233
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 234
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 235
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 236
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 237
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 238
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 239
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 240
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 241
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 242
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 243
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 244
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 245
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 246
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 247
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 248
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 249
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 250
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 251
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 252
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 253
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 254
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 255
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 256
+  Product: Existing
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 257
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 258
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 259
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 260
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 261
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 262
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 263
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 264
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 265
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 266
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 267
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 268
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 269
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 270
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 271
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 272
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 273
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 274
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 275
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 276
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 277
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 278
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 279
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 280
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 281
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 282
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 283
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 284
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 285
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 286
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 287
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 288
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 289
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 290
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 291
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 292
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 293
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 294
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 295
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 296
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 297
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 298
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 299
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 300
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 301
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 302
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 303
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 304
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 305
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 306
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 307
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 308
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 309
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 310
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 311
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 312
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 313
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 314
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 315
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 316
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 317
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 318
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 319
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 320
+  Product: Unknown
+  Quantity: Positive integer
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 321
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 322
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 323
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 324
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 325
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 326
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 327
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 328
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 329
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 330
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 331
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 332
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 333
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 334
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 335
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 336
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 337
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 338
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 339
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 340
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 341
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 342
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 343
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 344
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 345
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 346
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 347
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 348
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 349
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 350
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 351
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 352
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 353
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 354
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 355
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 356
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 357
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 358
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 359
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 360
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 361
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 362
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 363
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 364
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 365
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 366
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 367
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 368
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 369
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 370
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 371
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 372
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 373
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 374
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 375
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 376
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 377
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 378
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 379
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 380
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 381
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 382
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 383
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 384
+  Product: Unknown
+  Quantity: Zero
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 385
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 386
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 387
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 388
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 389
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 390
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 391
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 392
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 393
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 394
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 395
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 396
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 397
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 398
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 399
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 400
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 401
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 402
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 403
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 404
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 405
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 406
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 407
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 408
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 409
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 410
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 411
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 412
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 413
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 414
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 415
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 416
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 417
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 418
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 419
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 420
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 421
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 422
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 423
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 424
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 425
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 426
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 427
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 428
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 429
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 430
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 431
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 432
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 433
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 434
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 435
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 436
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 437
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 438
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 439
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 440
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 441
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 442
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 443
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 444
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 445
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 446
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 447
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 448
+  Product: Unknown
+  Quantity: Negative
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 449
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 450
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 451
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 452
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 453
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 454
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 455
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 456
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 457
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 458
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 459
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 460
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 461
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 462
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 463
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 464
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: No links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 465
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 466
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 467
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 468
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 469
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 470
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 471
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 472
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 473
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 474
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 475
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 476
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 477
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 478
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 479
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 480
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: One matching link
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 481
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 482
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 483
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 484
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 485
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 486
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 487
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 488
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 489
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 490
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 491
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 492
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 493
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 494
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 495
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 496
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Multiple matching links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 497
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 498
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 499
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 500
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 501
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 502
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 503
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 504
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Active
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 505
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 506
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 507
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 508
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: Fewer than three deliveries
+  Price: Different prices
+  Preference: No preferred supplier
+
+Test Frame 509
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: Preferred supplier
+
+Test Frame 510
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Equal prices
+  Preference: No preferred supplier
+
+Test Frame 511
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: Preferred supplier
+
+Test Frame 512
+  Product: Unknown
+  Quantity: Invalid type
+  SupplierLinks: Unrelated product links
+  SupplierStatus: Inactive
+  Reliability: At least three deliveries
+  Price: Different prices
+  Preference: No preferred supplier

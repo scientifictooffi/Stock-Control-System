@@ -5,7 +5,9 @@ from stock_control.purchasing.performance import rate_supplier
 
 
 class TestS9Random(unittest.TestCase):
+    """Test class for s9 random."""
     def test_random_valid_counters(self):
+        """Test that random valid counters."""
         random.seed(9)
         store = make_store()
         supplier = store.suppliers["SUP1"]
