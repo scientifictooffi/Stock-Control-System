@@ -1,7 +1,6 @@
 """P6 set_stock_levels - white-box: mutation testing (Lecture 10).
 
-One test per hand-checked mutant in README_p6.md, each test fails when
-its mutant is applied. Tools: unittest, mutmut commands in the README.
+Tools: unittest and the local mutation runner. Mutant IDs match README_p6.md.
 """
 import unittest
 

@@ -1,0 +1,134 @@
+# ya148 mutation testing log, python -m ya148.test.whitebox.mutation_testing.run, 2026-12-22
+P1 baseline: 129 tests passed
+P1 M01 killed (56 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_one_is_accepted
+P1 M02 killed (58 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_one_is_accepted
+P1 M03 killed (12 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_zero_is_rejected
+P1 M04 killed (15 failures/errors), first: ya148.test.whitebox.branch_coverage.test_p1_add_product.TestAddProductBranchCoverage.test_branch_name_not_string_true
+P1 M05 killed (9 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_price_exactly_zero_is_rejected
+P1 M06 killed (31 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_one_is_accepted
+P1 M07 killed (52 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_one_is_accepted
+P1 M08 killed (3 failures/errors), first: ya148.test.whitebox.condition_testing.test_p1_add_product.TestAddProductConditions.test_name_filled_ff
+P1 M09 killed (4 failures/errors), first: ya148.test.blackbox.category_partition.test_p1_add_product.TestAddProductCategoryPartition.test_frame_positive_quantity_with_cost
+P1 M10 killed (8 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_quantity_one_is_accepted
+P1 M11 killed (18 failures/errors), first: ya148.test.blackbox.category_partition.test_p1_add_product.TestAddProductCategoryPartition.test_frame_zero_quantity_no_cost
+P1 M12 killed (52 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p1_add_product.TestAddProductBoundaryValues.test_name_length_one_is_accepted
+P1 M13 equivalent
+P1: 12 killed, 1 equivalent, 0 survived
+
+P2 baseline: 226 tests passed
+P2 M01 killed (101 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M02 killed (100 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M03 killed (102 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M04 killed (100 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M05 killed (56 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M06 killed (40 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M07 killed (5 failures/errors), first: ya148.test.whitebox.concolic_testing.test_p2_update_product.TestCheckChangeConcolic.test_iteration_6_negate_field_is_not_name
+P2 M08 killed (28 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_all_five_fields
+P2 M09 killed (13 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_price_exactly_zero
+P2 M10 killed (5 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p2_update_product.TestUpdateProductBoundaryValues.test_cost_zero
+P2 M11 killed (17 failures/errors), first: ya148.test.blackbox.random_testing.test_p2_update_product.TestUpdateProductRandom.test_random_inputs_match_oracle
+P2 M12 killed (7 failures/errors), first: ya148.test.blackbox.category_partition.test_p2_update_product.TestUpdateProductCategoryPartition.test_frame_change_sku
+P2 M13 killed (14 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p2_update_product.TestUpdateProductEquivalencePartitioning.test_sku_on_open_order_is_protected
+P2: 13 killed, 0 equivalent, 0 survived
+
+P3 baseline: 132 tests passed
+P3 M01 killed (46 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_one_movement_archived
+P3 M02 killed (52 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_zero_open_orders_allowed
+P3 M03 killed (18 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_zero_open_orders_allowed
+P3 M04 killed (3 failures/errors), first: ya148.test.blackbox.random_testing.test_p3_remove_product.TestRemoveProductRandom.test_random_stores_match_oracle
+P3 M05 killed (22 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_zero_open_orders_allowed
+P3 M06 killed (90 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_one_movement_archived
+P3 M07 killed (31 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_one_open_order_rejected
+P3 M08 killed (29 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_one_movement_archived
+P3 M09 killed (64 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_one_movement_archived
+P3 M10 killed (3 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p3_remove_product.TestRemoveProductBoundaryValues.test_quantity_minus_one_archived
+P3 M11 killed (8 failures/errors), first: ya148.test.blackbox.category_partition.test_p3_remove_product.TestRemoveProductCategoryPartition.test_frame_zero_stock_no_history_closed_order
+P3 M12 killed (14 failures/errors), first: ya148.test.blackbox.category_partition.test_p3_remove_product.TestRemoveProductCategoryPartition.test_frame_stock_history_closed_order
+P3: 12 killed, 0 equivalent, 0 survived
+
+P4 baseline: 216 tests passed
+P4 M01 killed (22 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_quantity_zero_is_out
+P4 M02 killed (5 failures/errors), first: ya148.test.whitebox.mutation_testing.test_p4_search_products.TestSearchProductsMutants.test_m2_quantity_equal_to_minimum
+P4 M03 killed (6 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_price_zero_accepted
+P4 M04 killed (4 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_equal_max_accepted
+P4 M05 killed (56 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_max_price_equal_to_product_price_included
+P4 M06 killed (5 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p4_search_products.TestSearchProductsEquivalencePartitioning.test_name_is_case_insensitive
+P4 M07 killed (132 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_equal_max_accepted
+P4 M08 killed (49 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_price_zero_accepted
+P4 M09 killed (10 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_equal_max_accepted
+P4 M10 killed (11 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_min_equal_max_accepted
+P4 M11 killed (49 failures/errors), first: ya148.test.blackbox.category_partition.test_p4_search_products.TestSearchProductsCategoryPartition.test_frame_19_empty_cat_range_in_stock
+P4 M12 killed (161 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p4_search_products.TestSearchProductsBoundaryValues.test_max_price_equal_to_product_price_included
+P4: 12 killed, 0 equivalent, 0 survived
+
+P5 baseline: 224 tests passed
+P5 M01 killed (20 failures/errors), first: ya148.test.blackbox.category_partition.test_p5_manage_category.TestManageCategoryCategoryPartition.test_frame_name_other_case
+P5 M02 killed (10 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_rename_to_same_name_different_case
+P5 M03 killed (14 failures/errors), first: ya148.test.blackbox.category_partition.test_p5_manage_category.TestManageCategoryCategoryPartition.test_frame_name_not_string
+P5 M04 killed (2 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p5_manage_category.TestManageCategoryEquivalencePartitioning.test_add_inside_itself_gives_rule_2_message
+P5 M05 killed (3 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p5_manage_category.TestManageCategoryEquivalencePartitioning.test_add_inside_itself_gives_rule_2_message
+P5 M06 killed (40 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_name_is_trimmed
+P5 M07 killed (6 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_rename_to_same_name_different_case
+P5 M08 killed (14 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_rename_to_same_name_different_case
+P5 M09 killed (11 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p5_manage_category.TestManageCategoryEquivalencePartitioning.test_rename_moves_products_too
+P5 M10 killed (13 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_move_under_grandchild_of_itself_rejected
+P5 M11 killed (2 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p5_manage_category.TestManageCategoryEquivalencePartitioning.test_move_to_current_parent_is_allowed
+P5 M12 killed (27 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p5_manage_category.TestManageCategoryBoundaryValues.test_delete_with_zero_products
+P5: 12 killed, 0 equivalent, 0 survived
+
+P6 baseline: 117 tests passed
+P6 M01 killed (74 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_maximum_one_above_minimum
+P6 M02 killed (8 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_minimum_exactly_zero
+P6 M03 killed (8 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_maximum_equal_to_minimum
+P6 M04 killed (11 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_maximum_one_above_minimum
+P6 M05 killed (6 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_reorder_equal_to_maximum
+P6 M06 killed (22 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_random_high_reorder_level
+P6 M07 killed (9 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_random_high_min_level
+P6 M08 killed (17 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_maximum_one_above_minimum
+P6 M09 killed (8 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_random_mid_reorder_level
+P6 M10 killed (6 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_stock_equal_to_minimum_does_not_warn
+P6 M11 killed (20 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_reorder_equal_to_maximum
+P6 M12 killed (32 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p6_set_stock_levels.TestSetStockLevelsBoundaries.test_minimum_exactly_zero
+P6: 12 killed, 0 equivalent, 0 survived
+
+P7 baseline: 173 tests passed
+P7 M01 killed (9 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_quantity_zero
+P7 M02 killed (20 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_quantity_fifty
+P7 M03 killed (21 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_quantity_ten
+P7 M04 killed (27 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_quantity_fifty
+P7 M05 killed (25 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_quantity_eleven
+P7 M06 killed (3 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_offer_on_first_day
+P7 M07 killed (3 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_offer_on_last_day
+P7 M08 killed (26 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p7_calculate_price.TestCalculatePriceBoundaries.test_cap_with_three_decimal_list_price_rounds_up
+P7 M09 killed (2 failures/errors), first: ya148.test.blackbox.random_testing.test_p7_calculate_price.TestCalculatePriceRandom.test_random_orders_match_oracle
+P7 M10 equivalent
+P7 M11 equivalent
+P7: 9 killed, 2 equivalent, 0 survived
+
+P8 baseline: 171 tests passed
+P8 M01 killed (147 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries.test_headings_in_other_order
+P8 M02 killed (29 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries.test_two_rows_same_sku
+P8 M03 killed (3 failures/errors), first: ya148.test.whitebox.condition_testing.test_p8_import_products.TestImportProductsConditions.test_type_error_rejected
+P8 M04 killed (2 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p8_import_products.TestImportProductsClasses.test_quantity_not_a_whole_number_rejected
+P8 M05 killed (5 failures/errors), first: ya148.test.whitebox.branch_coverage.test_p8_import_products.TestImportProductsBranches.test_b5_false_cost_column_empty
+P8 M06 killed (54 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries.test_headings_in_other_order
+P8 M07 killed (7 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p8_import_products.TestImportProductsClasses.test_empty_file
+P8 M08 killed (95 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries.test_headings_in_other_order
+P8 M09 killed (10 failures/errors), first: ya148.test.blackbox.equivalence_partitioning.test_p8_import_products.TestImportProductsClasses.test_cost_column_is_used
+P8 M10 killed (30 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p8_import_products.TestImportProductsBoundaries.test_two_rows_same_sku
+P8 M11 killed (1 failures/errors), first: ya148.test.whitebox.mutation_testing.test_p8_import_products.TestImportProductsMutants.test_m11_preserve_embedded_crlf
+P8 M12 killed (1 failures/errors), first: ya148.test.whitebox.mutation_testing.test_p8_import_products.TestImportProductsMutants.test_m12_explicit_utf8
+P8: 12 killed, 0 equivalent, 0 survived
+
+P9 baseline: 140 tests passed
+P9 M01 killed (81 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries.test_box_size_one_boxes_to_items
+P9 M02 killed (12 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries.test_box_size_zero
+P9 M03 killed (8 failures/errors), first: ya148.test.blackbox.category_partition.test_p9_convert_quantity.TestConvertQuantityCategoryPartition.test_frame_from_unit_not_a_unit
+P9 M04 killed (9 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries.test_quantity_just_below_minimum
+P9 M05 killed (35 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries.test_box_size_one_boxes_to_items
+P9 M06 killed (8 failures/errors), first: ya148.test.blackbox.boundary_value_analysis.test_p9_convert_quantity.TestConvertQuantityBoundaries.test_items_one_above_a_box
+P9 M07 killed (1 failures/errors), first: ya148.test.whitebox.mutation_testing.test_p9_convert_quantity.TestConvertQuantityMutants.test_m7_result_is_an_int
+P9 M08 killed (69 failures/errors), first: ya148.test.blackbox.category_partition.test_p9_convert_quantity.TestConvertQuantityCategoryPartition.test_frame_bigger_not_multiple_each_each
+P9: 8 killed, 0 equivalent, 0 survived
+
+Mutation score: 102/102 = 100.00%

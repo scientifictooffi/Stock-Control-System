@@ -28,8 +28,12 @@ def random_name(rng):
 
 
 def expected_to_fail(store, sku, name, category, price, quantity):
-    import re
-    if not isinstance(sku, str) or not re.match(r"^[A-Z]{3}-[0-9]{4}$", sku):
+    # Check the format independently of the catalogue's regular expression.
+    if not isinstance(sku, str) or len(sku) != 8 or sku[3] != "-":
+        return True
+    if any(c not in string.ascii_uppercase for c in sku[:3]):
+        return True
+    if any(c not in string.digits for c in sku[4:]):
         return True
     if sku in store.products or name.strip() == "":
         return True
@@ -39,6 +43,18 @@ def expected_to_fail(store, sku, name, category, price, quantity):
 
 
 class TestAddProductRandom(unittest.TestCase):
+
+    def test_line_endings_after_valid_sku(self):
+        rng = random.Random(SEED)
+        store = Store()
+        store.categories["Plumbing"] = Category("Plumbing")
+        for suffix in ("\n", "\r", "\r\n"):
+            for _ in range(10):
+                sku = f"TAP-{rng.randrange(10000):04d}{suffix}"
+                with self.subTest(sku=sku), self.assertRaisesRegex(
+                        ValueError, "invalid SKU"):
+                    add_product(store, sku, "Tap", "Plumbing", 1.0)
+        self.assertFalse(store.products)
 
     def test_random_inputs_follow_the_rules(self):
         rng = random.Random(SEED)

@@ -40,6 +40,9 @@ def _check_change(store, product, field, value):
         if _has_stock_history(store, product.sku):
             raise ValueError("SKU cannot change once the product has "
                              "stock history")
+        if _is_on_open_order(store, product.sku):
+            raise ValueError(
+                "SKU cannot change while on an open purchase order")
         if not _is_valid_sku(value):
             raise ValueError("invalid SKU format, expected ABC-0001")
         if value in store.products:
@@ -101,7 +104,7 @@ def update_product(store, sku, changes, user=''):
     Rules:
         1. Product must exist
         2. Each field is checked
-        3. SKU cannot change once the product has stock history
+        3. Stock history or an open purchase order prevents SKU changes
         4. Archived products cannot be edited
     """
     if sku not in store.products:

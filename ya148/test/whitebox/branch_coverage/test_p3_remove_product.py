@@ -1,4 +1,4 @@
-"""P3 remove_product - white-box: branch coverage (Lecture 9, coverage.py).
+"""P3 remove_product - white-box: branch coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

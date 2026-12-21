@@ -1,4 +1,4 @@
-"""P7 calculate_price - white-box: branch coverage (Lecture 9, coverage.py).
+"""P7 calculate_price - white-box: branch coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

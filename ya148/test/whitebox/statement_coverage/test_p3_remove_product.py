@@ -1,5 +1,5 @@
 """P3 remove_product - white-box: statement coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

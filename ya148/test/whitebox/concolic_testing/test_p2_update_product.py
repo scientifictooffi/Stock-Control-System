@@ -8,6 +8,7 @@ from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import (
     _check_change, _has_stock_history, update_product)
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -26,6 +27,13 @@ def make_store():
 
 
 class TestUpdateProductConcolic(unittest.TestCase):
+
+    def test_iteration_8b_negate_no_open_order(self):
+        # Keep the SKU, movement history and replacement from iteration 8.
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     def test_iteration_0_seed_input_success(self):
         product = update_product(make_store(), "TAP-0001", {"price": 9.0})
@@ -109,6 +117,13 @@ class TestHasStockHistoryConcolic(unittest.TestCase):
 
 
 class TestCheckChangeConcolic(unittest.TestCase):
+
+    def test_iteration_8b_negate_no_order(self):
+        # The replacement is valid and unused. Only the order blocks it.
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            _check_change(store, store.products["TAP-0001"], "sku", "NEW-0001")
 
     def check(self, sku, field, value):
         store = make_store()

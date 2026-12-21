@@ -1,5 +1,5 @@
 """P5 manage_category - white-box: statement coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
@@ -25,6 +25,27 @@ def make_store():
 
 
 class TestManageCategoryStatementCoverage(unittest.TestCase):
+
+    def test_create_root_without_parent_lookup(self):
+        store = Store()
+        root = manage_category(store, "add", "Tools")
+        self.assertIsNone(root.parent)
+        self.assertIs(root, store.categories["Tools"])
+
+    def test_rename_propagates_to_products(self):
+        store = make_store()
+        manage_category(store, "rename", "Drills", new_name="Drivers")
+        self.assertEqual("Drivers", store.products["DRL-0001"].category)
+        self.assertEqual("Plumbing", store.products["PIP-0001"].category)
+
+    def test_existing_sibling_prevents_move(self):
+        # A legacy store can contain case variants under different parents.
+        store = make_store()
+        store.categories["drills"] = Category("drills", "Plumbing")
+        with self.assertRaisesRegex(
+                ValueError, "already exists under Plumbing"):
+            manage_category(store, "move", "Drills", "Plumbing")
+        self.assertEqual("Tools", store.categories["Drills"].parent)
 
     def test_add_path_statements(self):
         store = make_store()

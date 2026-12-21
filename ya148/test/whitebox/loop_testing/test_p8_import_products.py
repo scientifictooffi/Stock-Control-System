@@ -43,6 +43,17 @@ def counts(added, skipped, rejected):
 # the row loop runs once for every row in the file.
 class TestImportProductsRowLoop(unittest.TestCase):
 
+    def test_cost_resets_each_row_even_after_a_rejection(self):
+        store = make_store()
+        text = (HEAD.strip() + ",cost\n"
+                "NEW-0001,Bolt,Hardware,2.5,10,1.25\n"
+                "NEW-0002,Nut,Hardware,2.5,10,invalid\n"
+                "NEW-0003,Pin,Hardware,2.5,10,\n")
+        self.assertEqual(counts(2, 0, 1), load(text, store))
+        self.assertEqual(1.25, store.products["NEW-0001"].cost)
+        self.assertNotIn("NEW-0002", store.products)
+        self.assertEqual(0.0, store.products["NEW-0003"].cost)
+
     def test_zero_rows(self):
         self.assertEqual(counts(0, 0, 0), load(HEAD))
 

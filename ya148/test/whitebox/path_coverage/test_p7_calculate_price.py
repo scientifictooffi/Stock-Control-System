@@ -34,13 +34,18 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
 
 # Two checks end the function early, after that the function has 4 decisions
 # in a row: offer (2 ways) x bulk (3 ways) x cap (2) x cost (2) = 24 paths.
-# 7 of them cannot run: without an offer the biggest discount is 10%, so the
-# cap is never hit (6 paths), and a list price at or above cost with no
-# discount at all cannot fall below cost (1 path). 17 paths + 2 early exits.
+# With list price 10.00 the cap cannot bind without an offer (6 paths).
+# Cost may exceed list price. That leaves 18 paths plus 2 early exits.
 # BLT-0001 cost 4.0, NUT-0001 cost 9.8, BOX-0001 cost 8.0, list price 10.0
 # Each test is a different (offer, bulk band, cap, cost) sequence. The offer
 # for NUT-0001 with 50 items is 9.0 (0.9 * 8.0 = 7.2 would also hit the cap).
 class TestCalculatePricePaths(unittest.TestCase):
+
+    def test_path_no_offer_no_bulk_cost_above_list(self):
+        # No offer, QTY < 10, cap inactive. Only C changes from 4 to 10.25.
+        store = make_store()
+        store.products["BLT-0001"].cost = 10.25
+        self.assertEqual(10.25, calculate_price(store, "BLT-0001", 5, TODAY))
 
     def test_path_missing_product(self):
         with self.assertRaises(ValueError):

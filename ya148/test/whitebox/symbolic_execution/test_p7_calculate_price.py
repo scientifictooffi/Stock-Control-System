@@ -38,6 +38,12 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
 # (P = 10, BLT-0001 C=4, NUT-0001 C=9.8, BOX-0001 C=8, DAY inside the dates)
 class TestCalculatePriceSymbolic(unittest.TestCase):
 
+    def test_leaf_L20_no_offer_cost_above_list(self):
+        # No offer, QTY < 10, cap inactive. Only C changes from 4 to 10.25.
+        store = make_store()
+        store.products["BLT-0001"].cost = 10.25
+        self.assertEqual(10.25, calculate_price(store, "BLT-0001", 5, TODAY))
+
     def test_leaf_L1_sku_not_in_store(self):
         # PC: SKU not in PRODUCTS -> SKU = "NOPE"
         with self.assertRaises(ValueError):

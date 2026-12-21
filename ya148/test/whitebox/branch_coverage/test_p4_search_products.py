@@ -1,4 +1,4 @@
-"""P4 search_products - white-box: branch coverage (Lecture 9, coverage.py).
+"""P4 search_products - white-box: branch coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

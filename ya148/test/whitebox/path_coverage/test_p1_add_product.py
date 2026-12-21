@@ -18,6 +18,12 @@ def make_store():
 
 class TestAddProductPathCoverage(unittest.TestCase):
 
+    def test_path_1b_non_string_skips_regex(self):
+        store = make_store()
+        with self.assertRaisesRegex(ValueError, "invalid SKU"):
+            add_product(store, None, "Tap", "Plumbing", 1.0, 1)
+        self.assertEqual(["PIP-0001"], list(store.products))
+
     def test_path_1_invalid_sku(self):
         with self.assertRaises(ValueError):
             add_product(make_store(), "xx", "Tap", "Plumbing", 1.0, 1)

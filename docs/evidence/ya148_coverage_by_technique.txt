@@ -1,29 +1,46 @@
-# ya148 coverage by technique, 2026-12-22, coverage.py --branch --source=stock_control/products
+# ya148 coverage by technique, 2026-12-22T00:32+01:00, coverage.py --branch --source=stock_control/products
+# Each package ran separately. Percentages combine statements and branches.
+# Menu wrappers in main.py are outside this source filter.
 
-package                                   tests coverage
-blackbox/equivalence_partitioning           129      98%
-blackbox/boundary_value_analysis            179      86%
-blackbox/category_partition                 158      93%
-blackbox/random_testing                      64      98%
-whitebox/statement_coverage                  75      97%
-whitebox/branch_coverage                    140      99%
-whitebox/path_coverage                      111      99%
-whitebox/condition_testing                  168      91%
-whitebox/loop_testing                       153      78%
-whitebox/mutation_testing                   104      87%
-whitebox/symbolic_execution                 157      99%
-whitebox/concolic_testing                   139      99%
+package                                  tests  coverage
+blackbox/boundary_value_analysis           179    85.97%
+blackbox/category_partition                158    92.89%
+blackbox/equivalence_partitioning          130    98.42%
+blackbox/random_testing                     65    98.02%
+whitebox/branch_coverage                   143   100.00%
+whitebox/concolic_testing                  153   100.00%
+whitebox/condition_testing                 172    91.30%
+whitebox/loop_testing                      159    85.38%
+whitebox/mutation_testing                  105    87.35%
+whitebox/path_coverage                     115   100.00%
+whitebox/statement_coverage                 81   100.00%
+whitebox/symbolic_execution                171   100.00%
 
-# all packages together:
-Name                                   Stmts   Miss Branch BrPart  Cover   Missing
-----------------------------------------------------------------------------------
-stock_control/products/__init__.py         0      0      0      0   100%
-stock_control/products/catalogue.py       89      0     62      0   100%
-stock_control/products/categories.py      84      0     58      0   100%
-stock_control/products/importer.py        27      0     10      0   100%
-stock_control/products/levels.py          17      0     10      0   100%
-stock_control/products/pricing.py         26      0     14      0   100%
-stock_control/products/search.py          40      0     32      0   100%
-stock_control/products/units.py           19      0     14      0   100%
-----------------------------------------------------------------------------------
-TOTAL                                    302      0    200      0   100%
+Unweighted mean across 12 packages: 94.94%
+
+# coverage of stock_control/products by all ya148 tests:
+Name                                   Stmts   Miss Branch BrPart    Cover   Missing
+------------------------------------------------------------------------------------
+stock_control/products/__init__.py         0      0      0      0  100.00%
+stock_control/products/catalogue.py       91      0     64      0  100.00%
+stock_control/products/categories.py      84      0     58      0  100.00%
+stock_control/products/importer.py        27      0     10      0  100.00%
+stock_control/products/levels.py          17      0     10      0  100.00%
+stock_control/products/pricing.py         26      0     14      0  100.00%
+stock_control/products/search.py          40      0     32      0  100.00%
+stock_control/products/units.py           19      0     14      0  100.00%
+------------------------------------------------------------------------------------
+TOTAL                                    304      0    202      0  100.00%
+
+# Separate measurement of P1–P9 in main.py, 54 tests in test_p_menu.py files
+# coverage run --branch --include="*/main.py" -m unittest discover -s ya148/test -t . -p test_p_menu.py
+Function                       Statements      Branches
+p1_add_product                    1/1           0/0
+p2_update_product                 4/4           0/0
+p3_remove_product                 1/1           0/0
+p4_search_products                7/7           0/0
+p5_manage_category                8/8           4/4
+p6_set_stock_levels               1/1           0/0
+p7_calculate_price                6/6           2/2
+p8_import_products                1/1           0/0
+p9_convert_quantity               1/1           0/0

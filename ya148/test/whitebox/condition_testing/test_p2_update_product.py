@@ -7,6 +7,7 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -25,6 +26,14 @@ def make_store():
 
 
 class TestUpdateProductConditions(unittest.TestCase):
+
+    def test_open_order_restricts_only_the_sku_field(self):
+        store = make_store()
+        add_order(store)
+        product = update_product(store, "TAP-0001", {"name": "New tap"})
+        self.assertEqual("New tap", product.name)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     # sku not in store.products: ("NOP-0000") -> T, ("TAP-0001") -> F
     def test_product_missing(self):

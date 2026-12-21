@@ -1,5 +1,5 @@
 """P9 convert_quantity - white-box: branch coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

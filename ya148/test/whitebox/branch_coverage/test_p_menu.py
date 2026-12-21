@@ -1,5 +1,5 @@
 """P1-P9 menu wrappers in main.py - white-box: branch coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, unittest.mock, coverage.py.
 """

@@ -4,7 +4,7 @@
 
 ```
 Symbolic inputs: SKU, CHANGES (map FIELD -> VALUE);
-store state: PRODUCTS, CATS, MOVEMENTS.
+store state: PRODUCTS, CATS, MOVEMENTS, PURCHASE_ORDERS.
 
 update_product
   D1: SKU not in PRODUCTS
@@ -23,8 +23,9 @@ update_product
 _check_change(FIELD, VALUE)
   D5: FIELD == "sku"
    |-T-> D6: history(SKU)            T -> L5 raise
-   |      `-F-> D7: not valid(VALUE) T -> L6 raise
-   |             `-F-> D8: VALUE in PRODUCTS  T -> L7 raise, F -> L8 ok
+   |      `-F-> D6b: open_order(SKU) T -> L5b raise
+   |             `-F-> D7: not valid(VALUE) T -> L6 raise
+   |                    `-F-> D8: VALUE in PRODUCTS  T -> L7 raise, F -> L8 ok
    `-F-> D9: FIELD == "name"
           |-T-> D10: not str or strip(VALUE)==""  T -> L9 raise, F -> L10 ok
           `-F-> D11: FIELD == "category"
@@ -40,7 +41,8 @@ Path conditions (PC) and one solution per leaf (one change per call):
   L3:  exists & active & CHANGES == {}              CHANGES={}
   L4:  ... & FIELD not editable                     FIELD="box_size"
   L5:  ... & FIELD="sku" & history(SKU)             SKU="PIP-0001"
-  L6:  ... & FIELD="sku" & !history & !valid(VALUE) VALUE="TAP-1"
+  L5b: ... & FIELD="sku" & !history & open_order   TAP-0001 on sent PO-1
+  L6:  ... & !history & !open_order & !valid(VALUE) VALUE="TAP-1"
   L7:  ... & valid & VALUE in PRODUCTS              VALUE="PIP-0001"
   L8:  ... & valid & VALUE not in PRODUCTS          VALUE="TAP-0003"
   L9:  ... & FIELD="name" & strip(VALUE)==""        VALUE="\t"
@@ -73,6 +75,7 @@ Iteration 5:  negate D12 -> VALUE not in CATS     => "Zoo"          (L11)
 Iteration 6:  negate D9  -> FIELD == "name"       => "Tap"          (L10)
 Iteration 7:  negate D10 -> strip(VALUE) == ""    => ""             (L9)
 Iteration 8:  negate D5  -> FIELD == "sku"        => "TAP-0002"     (L8)
+Iteration 8b: keep 8, negate !D6b by adding PO-1 for TAP-0001      (L5b)
 Iteration 9:  negate D8  -> VALUE in PRODUCTS     => "PIP-0001"     (L7)
 Iteration 10: negate D7  -> !valid(VALUE)         => "TAP0002"      (L6)
 Iteration 11: negate D6  -> history(SKU)          => SKU="PIP-0001" (L5)
@@ -80,7 +83,9 @@ Iteration 12: negate D4  -> FIELD not editable    => {"owner": "x"} (L4)
 Iteration 13: negate D3  -> CHANGES empty         => {}             (L3)
 Iteration 14: negate D2  -> archived              => SKU="OLD-0001" (L2)
 Iteration 15: negate D1  -> SKU not in PRODUCTS   => "NOP-0000"     (L1)
-After iteration 15 no unexplored branch remains: 16 leaves, 16 inputs.
+These 17 inputs cover the single-field outcomes of the tree. Each
+successful check continues to L17. A separate two-field path test
+verifies that a blocked rename leaves the earlier name edit unapplied.
 ```
 
 ## Helper: _has_stock_history
@@ -115,15 +120,16 @@ Every decision has been taken both ways (3 leaves, 3 inputs).
 
 ```
 Symbolic inputs: FIELD, VALUE, product (SKU0); store state: PRODUCTS,
-CATEGORIES, MOVEMENTS.
+CATEGORIES, MOVEMENTS, PURCHASE_ORDERS.
 
 _check_change(product, FIELD, VALUE)
   D1: FIELD == "sku"
    |-T-> D2: history(SKU0)           T -> leaf L1: raise
-   |      `-F-> D3: !valid(VALUE)    T -> leaf L2: raise
-   |             `-F-> D4: VALUE in PRODUCTS
-   |                    |-T-> leaf L3: raise
-   |                    `-F-> leaf L4: return VALUE
+   |      `-F-> D2b: open_order(SKU0) T -> leaf L1b: raise
+   |             `-F-> D3: !valid(VALUE) T -> leaf L2: raise
+   |                    `-F-> D4: VALUE in PRODUCTS
+   |                           |-T-> leaf L3: raise
+   |                           `-F-> leaf L4: return VALUE
    `-F-> D5: FIELD == "name"
           |-T-> D6: not str or strip(VALUE) == ""
           |      |-T-> leaf L5: raise
@@ -140,12 +146,14 @@ _check_change(product, FIELD, VALUE)
                                |-T-> leaf L11: raise
                                `-F-> leaf L12: return VALUE
 
-The loop in _has_stock_history and the call to _is_valid_sku are
-separate helpers with their own sections, here they are D2 and D3.
+D2, D2b and D3 call _has_stock_history, _is_on_open_order (P3) and
+_is_valid_sku (P1). L2–L4 require no open order. A sent order with a
+matching line makes D2b true even before the first receipt.
 
 Path conditions (PC) and one solution per leaf (TAP-0001 has no history,
 PIP-0001 has):
   L1:  FIELD=="sku" & history(SKU0)                  PIP-0001, "NEW-0001"
+  L1b: FIELD=="sku" & !history & open_order          TAP-0001 on sent PO-1
   L2:  FIELD=="sku" & !history & !valid(VALUE)       TAP-0001, "tap2"
   L3:  FIELD=="sku" & !history & valid & in PRODUCTS TAP-0001, "PIP-0001"
   L4:  FIELD=="sku" & !history & valid & not in      TAP-0001, "NEW-0001"
@@ -172,8 +180,9 @@ Iteration 5: negate D8  -> VALUE="Garden"              => raise (L7)
 Iteration 6: negate D5  -> FIELD="name", " Tap "       => "Tap" (L6)
 Iteration 7: negate D6  -> VALUE="  "                  => raise (L5)
 Iteration 8: negate D1  -> FIELD="sku", "NEW-0001"     => value (L4)
+Iteration 8b: keep 8, negate !D2b by adding PO-1        => raise (L1b)
 Iteration 9: negate D4  -> VALUE="PIP-0001"            => raise (L3)
 Iteration 10: negate D3 -> VALUE="tap2"                => raise (L2)
 Iteration 11: negate D2 -> product PIP-0001            => raise (L1)
-Every decision D1..D11 has been taken both ways (12 leaves, 12 inputs).
+The 13 inputs include both outcomes of D2b with history held false.
 ```

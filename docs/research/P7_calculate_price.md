@@ -19,14 +19,34 @@ D7: price < C                             T -> price = ceil_penny(C)
 cost such as 9.804 is kept after rounding; with two-decimal inputs it is
 the same value as before.)
 
-Decision tree (D3 x bulk x D6 x D7 after D1 and D2 passed):
-  offer? no  -> bulk 0 / 5 / 10 -> cap never hit (max 10% off) -> cost?
-  offer? yes -> bulk 0 / 5 / 10 -> cap? -> cost?
-2 early exits + 17 feasible leaves (24 combinations, 7 impossible).
+Decision tree for valid dates and list price P = 10.00.
+R = round(base * multiplier, 2). Base is the live offer or P.
+D1 unknown SKU?
+  yes -> L1
+  no  -> D2 quantity <= 0?
+          yes -> L2
+          no  -> D3 live offer?
+                  no  -> D4/D5 quantity band -> D6 false -> D7
+                  yes -> D4/D5 quantity band -> D6 either way -> D7
+
+Each column below follows a distinct suffix of the tree.
+D6 compares R with 7.50. D7 compares max(R, 7.50) with cost C.
+
+D3     D4 D5  multiplier   D6=F,D7=F  D6=F,D7=T  D6=T,D7=F  D6=T,D7=T
+false  F  F      1.00         L3         L20          -          -
+false  F  T      0.95         L4         L6           -          -
+false  T  -      0.90         L5         L7           -          -
+true   F  F      1.00         L8         L11          L14        L17
+true   F  T      0.95         L9         L12          L15        L18
+true   T  -      0.90         L10        L13          L16        L19
+
+Without an offer R is at least 9.00 for this P, so D6 cannot fire.
+The two early exits and the 18 reachable suffixes give 20 paths in
+this model. Each row assumes QTY > 0 and a known SKU.
 
 Path conditions and one input per leaf (list price P = 10, DAY inside
 START..END when an offer is used; BLT-0001 C=4, NUT-0001 C=9.8,
-BOX-0001 C=8):
+BOX-0001 C=8, except that L20 raises BLT cost to 10.25):
   L1  SKU not in PRODUCTS                          NOPE
   L2  QTY <= 0                                     BLT, QTY=0
   L3  no offer, QTY<10, price>=C                   BLT, 1          -> 10.0
@@ -46,19 +66,20 @@ BOX-0001 C=8):
   L17 offer, QTY<10, OFFER < 0.75P, 0.75P < C      BOX, 1, 7.0     -> 8.0
   L18 offer, 10<=QTY<50, 0.95*OFFER < 0.75P < C    BOX, 10, 7.6    -> 8.0
   L19 offer, QTY>=50, 0.9*OFFER < 0.75P < C        BOX, 50, 8.0    -> 8.0
+  L20 no offer, QTY<10, P<C                        BLT, 5, C=10.25 -> 10.25
 ```
 
 An offer that is outside its dates (DAY < START or DAY > END) takes the
-no-offer side of D3, so it follows L3 to L7 with the list price.
+no-offer side of D3, so it takes the list-price path for the selected quantity and cost.
 
 ## Concolic testing
 
 ```
 Iteration 0 (seed): BLT-0001, QTY=5, no offer
     observed PC: !D1 & !D2 & !D3 & QTY<50 & QTY<10 & !D6 & !D7 -> 10.0
-Iteration 1: negate QTY<10 -> QTY=10                     -> 9.5
-    (negating D7 alone is infeasible here: with no offer and QTY<10 the
-    price is P >= C, so D7 cannot be true)
+Iteration 0b: keep the seed through !D6, negate !D7 by setting C=10.25.
+    The catalogue permits C>P. At QTY=5 the price becomes 10.25 (L20).
+Iteration 1: return to seed, negate QTY<10 -> QTY=10 -> 9.5
 Iteration 2: negate D7 (QTY=10 kept) -> NUT-0001 (C=9.8), 9.5 < 9.8 -> 9.8
 Iteration 3: negate QTY<50 -> QTY=50                     -> 9.0
 Iteration 4: negate D3 (offer branch) -> OFFER=8.0 inside dates, QTY=5 -> 8.0
@@ -74,8 +95,9 @@ All 7 decisions have been taken both ways.
 The offer condition is `offer_price is not None and start <= today <= end`,
 three simple conditions A (offer given), B (start <= today) and C
 (today <= end). The truth table needs (T,T,T) for the offer, (F,-,-) for no
-offer, (T,F,T) before the start and (T,T,F) after the end. (T,F,F) cannot
-happen while start <= end, so four rows give full condition coverage. The
+offer, (T,F,-) before the start and (T,T,F) after the end. A dash marks a skipped
+comparison. Invalid date strings in the skipped positions verify that
+Python never tries to parse them. The
 quantity, cap and cost comparisons are tested on both sides of their
 boundary (9/10, 49/50, 7.4/7.5, below and equal to cost). The function has
 no loop, so loop testing only varies the size of the store (0, 1 and many
@@ -88,4 +110,4 @@ other choices give 2 products x 3 quantity bands x 3 offers = 18 frames, so
 ## Mutation testing
 
 Lectures 10 and 11 also cover mutation testing, see
-`ya148/test/whitebox/mutation_testing/README.md`.
+`ya148/test/whitebox/mutation_testing/README_p7.md`.

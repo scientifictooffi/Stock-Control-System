@@ -8,6 +8,7 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -26,6 +27,12 @@ def make_store():
 
 
 class TestUpdateProductEquivalencePartitioning(unittest.TestCase):
+
+    def test_sku_on_open_order_is_protected(self):
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     def test_valid_name_change(self):
         store = make_store()

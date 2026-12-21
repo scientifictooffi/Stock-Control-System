@@ -1,4 +1,4 @@
-"""P2 update_product - white-box: branch coverage (Lecture 9, coverage.py).
+"""P2 update_product - white-box: branch coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
@@ -7,6 +7,7 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -25,6 +26,26 @@ def make_store():
 
 
 class TestUpdateProductBranchCoverage(unittest.TestCase):
+
+    def test_only_an_open_order_for_this_sku_blocks_renaming(self):
+        for status in ("sent", "received", "closed", "cancelled"):
+            with self.subTest(status=status):
+                store = make_store()
+                add_order(store, status)
+                if status == "sent":
+                    with self.assertRaisesRegex(
+                            ValueError, "open purchase order"):
+                        update_product(store, "TAP-0001", {"sku": "TAP-0002"})
+                else:
+                    updated = update_product(
+                        store, "TAP-0001", {"sku": "TAP-0002"})
+                    self.assertIs(updated, store.products["TAP-0002"])
+
+    def test_unrelated_open_order_allows_rename(self):
+        store = make_store()
+        add_order(store, sku="PIP-0001")
+        updated = update_product(store, "TAP-0001", {"sku": "TAP-0002"})
+        self.assertEqual("TAP-0002", updated.sku)
 
     def test_product_missing_true(self):
         with self.assertRaises(ValueError):

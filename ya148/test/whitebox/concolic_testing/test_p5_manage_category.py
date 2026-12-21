@@ -26,6 +26,22 @@ def make_store():
 
 class TestManageCategoryConcolic(unittest.TestCase):
 
+    def test_iteration_6b_negate_no_children_on_rename(self):
+        # Iteration 6 with one child instead of none.
+        store = make_store()
+        store.categories["Tips"] = Category("Tips", "Drills")
+        manage_category(store, "rename", "Drills", new_name="Bits")
+        self.assertEqual("Bits", store.categories["Tips"].parent)
+
+    def test_iteration_10b_negate_no_sibling_at_destination(self):
+        # Legacy data with case variants flips D18 while D15–D17 stay false.
+        store = make_store()
+        store.categories["drills"] = Category("drills", "Plumbing")
+        with self.assertRaisesRegex(
+                ValueError, "already exists under Plumbing"):
+            manage_category(store, "move", "Drills", "Plumbing")
+        self.assertEqual("Tools", store.categories["Drills"].parent)
+
     def test_iteration_0_seed_add_saws_under_tools(self):
         self.assertEqual("Tools", manage_category(make_store(), "add",
                                                   "Saws", "Tools").parent)

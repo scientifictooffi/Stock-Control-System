@@ -1,5 +1,5 @@
 """P6 set_stock_levels - white-box: statement coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
