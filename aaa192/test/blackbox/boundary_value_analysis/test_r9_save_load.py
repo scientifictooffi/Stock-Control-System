@@ -1,11 +1,13 @@
 """R9 save_data / load_data - black-box: boundary value analysis (BVA).
 
 Tests at the edges: 0, 1 and 2 items, an empty file, the smallest saved
-file, and 1 and 2 saves.
+file, and 1 and 2 saves. Random values: a mid-range and a high number
+of products. There is no value below 0 items.
 
 Tools: unittest, coverage.py.
 """
 import os
+import random
 import unittest
 
 from aaa192.test.r9_fixtures import FileTestCase, make_store, other_store
@@ -89,6 +91,24 @@ class TestSaveLoadBoundaryValues(FileTestCase):
         save_data(make_store(), self.data_file)
         save_data(other_store(), self.data_file)
         self.assertEqual(make_store(), load_data(self.backup_file))
+
+    # BVA: random mid-range number of products (3 to 20), expected the same
+    # store, the same count
+    def test_random_mid_number_of_products(self):
+        count = random.Random(1).randint(3, 20)
+        store = store_with_products(count)
+        loaded = self.round_trip(store)
+        self.assertEqual(store, loaded)
+        self.assertEqual(count, len(loaded.products))
+
+    # BVA: random high number of products (100 to 300), expected the same
+    # store, the same count
+    def test_random_high_number_of_products(self):
+        count = random.Random(2).randint(100, 300)
+        store = store_with_products(count)
+        loaded = self.round_trip(store)
+        self.assertEqual(store, loaded)
+        self.assertEqual(count, len(loaded.products))
 
 
 if __name__ == "__main__":

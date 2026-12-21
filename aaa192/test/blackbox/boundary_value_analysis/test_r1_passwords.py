@@ -6,9 +6,12 @@ Boundaries from the rules:
                    2 hex digits (one byte, smallest valid)
   typed password:  exactly the stored one | one character different |
                    different only in letter case
+  random values:   a mid-range and a high password length, a mid-range
+                   salt length
 
 Tools: unittest, coverage.py.
 """
+import random
 import unittest
 
 from aaa192.test.r1_passwords_fixtures import (
@@ -48,6 +51,24 @@ class TestHashPasswordBoundaries(unittest.TestCase):
     def test_salt_2_hex_digits_accepted(self):
         self.assertEqual(hash_password(PASSWORD, "ab"),
                          expected_hash(PASSWORD, "ab"))
+
+    # BVA: random mid-range password length (2 to 999), expected a hash
+    def test_random_mid_password_length_accepted(self):
+        password = "p" * random.Random(1).randint(2, 999)
+        self.assertEqual(hash_password(password, SALT),
+                         expected_hash(password))
+
+    # BVA: random high password length (1001 to 5000), expected a hash
+    def test_random_high_password_length_accepted(self):
+        password = "p" * random.Random(2).randint(1001, 5000)
+        self.assertEqual(hash_password(password, SALT),
+                         expected_hash(password))
+
+    # BVA: random mid-range salt length (2 to 32 bytes), expected a hash
+    def test_random_mid_salt_length_accepted(self):
+        salt = "ab" * random.Random(3).randint(2, 32)
+        self.assertEqual(hash_password(PASSWORD, salt),
+                         expected_hash(PASSWORD, salt))
 
 
 class TestTypedPasswordBoundaries(unittest.TestCase):
