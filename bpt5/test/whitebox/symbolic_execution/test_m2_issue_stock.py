@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m2_fixtures import (
+    MAIN_QTY, SKU, TODAY, add_expired_batch, add_hold, make_store as m2_store)
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
@@ -80,6 +82,28 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
                             True))
         self.assertEqual(0, store.products["PIP-0001"].stock_by_warehouse[
             "MAIN"])
+
+
+class TestIssueStockSymbolicHoldsAndExpiry(unittest.TestCase):
+
+    # Leaf L4, DATE not valid
+    def test_leaf_bad_date(self):
+        with self.assertRaises(ValueError):
+            issue_stock(m2_store(), SKU, 1, "MAIN", None)
+
+    def test_leaf_free_less_than_qty_because_of_hold(self):
+        # PC is HELD=4 & QTY=7 > min(STOCK-EXPIRED, TOTAL-HELD)=6 & !PARTIAL
+        store = m2_store()
+        add_hold(store, 4)
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 7, "MAIN", TODAY)
+
+    # PC is EXPIRED=5, STOCK=15, QTY=15 > 10 & PARTIAL, issue 10
+    def test_leaf_partial_capped_by_expired(self):
+        store = m2_store()
+        add_expired_batch(store, 5)
+        self.assertEqual(
+            issue_stock(store, SKU, 15, "MAIN", TODAY, True), MAIN_QTY)
 
 
 if __name__ == "__main__":

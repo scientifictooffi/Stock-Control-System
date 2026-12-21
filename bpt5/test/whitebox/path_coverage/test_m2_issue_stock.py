@@ -1,10 +1,11 @@
-"""M2 issue_stock - white-box: path coverage (10 basis paths, V(G) = 10).
+"""M2 issue_stock - white-box: path coverage (15 basis paths, V(G) = 15).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
-    MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
+    MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, add_expired_batch,
+    add_hold, make_store, snapshot)
 from stock_control.movements.issuing import issue_stock
 
 
@@ -85,6 +86,35 @@ class TestIssueStockPathCoverage(unittest.TestCase):
                               if b.sku != SKU or b.warehouse != "MAIN"]
         self.assert_path_issued(2, "issued from no batch:2",
                                 SKU, 2, "MAIN", TODAY)
+
+    # Path 11, date not valid
+    def test_path_11_bad_date(self):
+        self.assert_path_refused(
+            ValueError, "date", SKU, 1, "MAIN", "2026-11-31")
+
+    def test_path_12_active_hold_blocks(self):
+        add_hold(self.store, MAIN_QTY)
+        self.before = snapshot(self.store)
+        self.assert_path_refused(
+            ValueError, "0 available", SKU, 1, "MAIN", TODAY)
+
+    # Path 13, hold of another status is skipped
+    def test_path_13_cancelled_hold_skipped(self):
+        add_hold(self.store, MAIN_QTY, status="cancelled")
+        self.assert_path_issued(
+            3, "issued from B0002:3", SKU, 3, "MAIN", TODAY)
+
+    def test_path_14_expired_batch_skipped(self):
+        add_expired_batch(self.store, 2)
+        self.assert_path_issued(
+            3, "issued from B0002:3", SKU, 3, "MAIN", TODAY)
+
+    # Path 15, expired stock is not counted as free
+    def test_path_15_expired_batch_blocks(self):
+        add_expired_batch(self.store, 2)
+        self.before = snapshot(self.store)
+        self.assert_path_refused(
+            ValueError, "10 available", SKU, 11, "MAIN", TODAY)
 
 
 if __name__ == "__main__":

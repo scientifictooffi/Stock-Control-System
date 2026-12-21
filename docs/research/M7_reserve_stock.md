@@ -7,22 +7,36 @@ Symbolic inputs: ACTION, SKU, QTY, CUSTOMER, T (today), X (hold days), RID;
 store state: PRODUCTS, RESERVATIONS, stock S of the product; for each
 hold: its SKU, quantity H, status ST and end date E.
 
-D1: ACTION not create or cancel           T -> L1 raise ValueError
-D2: T not a valid date                    T -> L2 raise
-D3: ACTION == cancel
-  D4: RID not in RESERVATIONS             T -> L3 raise KeyError
-  D5: ST != active or E <= T              T -> L4 raise
-                                          F -> L5 status := cancelled
-D6: SKU not in PRODUCTS                   T -> L6 raise KeyError
-D7: QTY not a whole number above 0        T -> L7 raise
-D8: CUSTOMER not text or blank            T -> L8 raise
-D9: X not a whole number above 0          T -> L9 raise
-    (loop over RESERVATIONS)
-D10: other SKU or ST != active            T -> hold skipped
-D11: E <= T                               T -> hold has ended, F -> held += H
-D12: QTY > S - held                       T -> L10 raise ValueError
-                                          F -> L11 ended holds := expired,
-                                               new hold ends T + X
+Symbolic execution tree (one branch per decision, left = True):
+
+  D1: ACTION not create or cancel
+   |-T-> leaf L1: raise ValueError
+   `-F-> D2: T not a valid date
+          |-T-> leaf L2: raise
+          `-F-> D3: ACTION == cancel
+                 |-T-> D4: RID not in RESERVATIONS
+                 |      |-T-> leaf L3: raise KeyError
+                 |      `-F-> D5: ST != active or E <= T
+                 |             |-T-> leaf L4: raise
+                 |             `-F-> leaf L5: status := cancelled
+                 `-F-> D6: SKU not in PRODUCTS
+                        |-T-> leaf L6: raise KeyError
+                        `-F-> D7: QTY not a whole number above 0
+                               |-T-> leaf L7: raise
+                               `-F-> D8: CUSTOMER not text or blank
+                                      |-T-> leaf L8: raise
+                                      `-F-> D9: X not whole above 0
+                                             |-T-> leaf L9: raise
+                                             `-F-> (hold loop)
+                                                   D12: QTY > S - held
+                                                    |-T-> leaf L10
+                                                    `-F-> leaf L11
+
+Hold loop, unrolled per hold (gives held):
+  D10: other SKU or ST != active   T -> hold skipped
+  D11: E <= T                      T -> hold has ended, F -> held += H
+  L10: raise ValueError (not enough free stock)
+  L11: ended holds := expired, new hold ends T + X
 
 Path conditions and one solution per leaf (T = 2026-12-10, chair with
 S = 10):

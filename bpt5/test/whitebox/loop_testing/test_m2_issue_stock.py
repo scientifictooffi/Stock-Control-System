@@ -9,6 +9,8 @@ n+1 the last item has no batch.
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m2_fixtures import (
+    TODAY, add_hold, make_store as m2_store)
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
@@ -68,6 +70,35 @@ class TestIssueStockLoop(unittest.TestCase):
 
     def test_n_plus_one_passes(self):
         self.passes(N + 1)
+
+
+class TestHoldLoop(unittest.TestCase):
+    """Hold loop with 10 in stock, ask for 4, each hold is 1 item.
+
+    n = 6 holds still leaves 4 free, so n + 1 = 7 holds is refused.
+    """
+
+    def issue_with_holds(self, holds):
+        store = m2_store()
+        for _ in range(holds):
+            add_hold(store, 1)
+        return issue_stock(store, SKU, 4, "MAIN", TODAY)
+
+    # 0, 1, 2 and m = 3 passes are accepted
+    def test_zero_one_two_m_passes(self):
+        for holds in (0, 1, 2, 3):
+            with self.subTest(holds=holds):
+                self.assertEqual(self.issue_with_holds(holds), 4)
+
+    def test_n_minus_one_and_n_passes(self):
+        for holds in (5, 6):
+            with self.subTest(holds=holds):
+                self.assertEqual(self.issue_with_holds(holds), 4)
+
+    # Reject n + 1 passes
+    def test_n_plus_one_passes(self):
+        with self.assertRaises(ValueError):
+            self.issue_with_holds(7)
 
 
 if __name__ == "__main__":

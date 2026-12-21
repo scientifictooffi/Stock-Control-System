@@ -1,12 +1,14 @@
 """Shared test data for M2 issue_stock tests (Member 2)."""
 import copy
-from stock_control.models import Batch, Product, Warehouse
+from stock_control.models import Batch, Product, Reservation, Warehouse
 from stock_control.store import Store
 
 TODAY = "2026-11-11"
 SKU = "PIP-0001"
 OTHER_SKU = "TAP-0001"
 UNKNOWN_SKU = "XYZ-9999"
+YESTERDAY = "2026-11-10"
+TOMORROW = "2026-11-12"
 MAIN_QTY = 10
 
 
@@ -39,3 +41,19 @@ def batch(store, batch_id):
 
 def snapshot(store):
     return copy.deepcopy(store)
+
+
+def add_hold(store, quantity, expires=TOMORROW, status="active", sku=SKU):
+    rid = f"RS{len(store.reservations) + 1:04d}"
+    store.reservations[rid] = Reservation(
+        rid, sku, quantity, "Customer", "2026-11-01", expires, status)
+    return store.reservations[rid]
+
+
+def add_expired_batch(store, quantity, use_by=YESTERDAY):
+    store.batches.append(
+        Batch("B0005", SKU, "MAIN", quantity, "2026-10-01", use_by))
+    product = store.products[SKU]
+    product.quantity += quantity
+    product.stock_by_warehouse["MAIN"] += quantity
+    return store.batches[-1]

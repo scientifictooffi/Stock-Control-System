@@ -12,7 +12,7 @@ seed. Command (module name changed each time):
 | story | module | tests kept | branch coverage |
 |-------|--------|------------|-----------------|
 | M1 receive_stock | receiving | 6 | 9% |
-| M2 issue_stock | issuing | 7 | 6% |
+| M2 issue_stock | issuing | 6 | 4% |
 | M3 adjust_stock | adjustments | 2 | 7% |
 | M4 transfer_stock | transfers | 30 | 17% |
 | M5 reconcile_count | stocktake | 10 | 8% |

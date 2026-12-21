@@ -7,19 +7,32 @@ Symbolic inputs: SKU, Q (quantity returned), B (quantity bought), SD (sale
 date), RD (return date), C (condition), W (warehouse); store state:
 PRODUCTS, WAREHOUSES, stock S of the product in W; D = RD - SD in days.
 
-D1:  SKU not in PRODUCTS                  T -> L1 raise KeyError
-D2:  W not in WAREHOUSES                  T -> L2 raise
-D3:  Q not a whole number above 0         T -> L3 raise
-D4:  B not a whole number above 0         T -> L4 raise
-D5:  Q > B                                T -> L5 raise
-D6:  C not text or not good / damaged     T -> L6 raise
-D7:  SD not a valid date                  T -> L7 raise
-D8:  RD not a valid date                  T -> L8 raise
-D9:  D < 0                                T -> L9 raise
-D10: D > 30                               T -> L10 raise
-D11: C == good                            T -> L11 S := S + Q, "IN" movement
-                                          F -> L12 S unchanged,
-                                               "return damaged" movement
+Symbolic execution tree (one branch per decision, left = True). Every
+False branch goes down to the next decision:
+
+  D1: SKU not in PRODUCTS                -T-> leaf L1: raise KeyError
+   |F
+  D2: W not in WAREHOUSES                -T-> leaf L2: raise
+   |F
+  D3: Q not a whole number above 0       -T-> leaf L3: raise
+   |F
+  D4: B not a whole number above 0       -T-> leaf L4: raise
+   |F
+  D5: Q > B                              -T-> leaf L5: raise
+   |F
+  D6: C not text or not good / damaged   -T-> leaf L6: raise
+   |F
+  D7: SD not a valid date                -T-> leaf L7: raise
+   |F
+  D8: RD not a valid date                -T-> leaf L8: raise
+   |F
+  D9: D < 0                              -T-> leaf L9: raise
+   |F
+  D10: D > 30                            -T-> leaf L10: raise
+   |F
+  D11: C == good
+   |-T-> leaf L11: S := S + Q, "IN" movement
+   `-F-> leaf L12: S unchanged, "return damaged" movement
 
 Path conditions and one solution per leaf (RD = 2026-12-13, drill with
 S = 10 in MAIN, Q = 1, B = 2):

@@ -4,7 +4,8 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
-    MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, batch, make_store)
+    MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, add_expired_batch, add_hold, batch,
+    make_store)
 from stock_control.movements.issuing import issue_stock
 
 
@@ -56,6 +57,23 @@ class TestIssueStockBranchCoverage(unittest.TestCase):
         self.assertEqual(issue_stock(self.store, SKU, 2, "MAIN", TODAY), 2)
         self.assertEqual(self.store.movements[0].reason,
                          "issued from no batch:2")
+
+
+class TestIssueStockBranchesHoldsAndExpiry(unittest.TestCase):
+    def setUp(self):
+        self.store = make_store()
+
+    # Hold counted (True) and hold ignored (False)
+    def test_hold_branch_true_and_false(self):
+        add_hold(self.store, 3)
+        add_hold(self.store, 5, status="cancelled")
+        self.assertEqual(
+            issue_stock(self.store, SKU, 20, "MAIN", TODAY, True), 7)
+
+    def test_expired_branch_true(self):
+        expired = add_expired_batch(self.store, 2)
+        self.assertEqual(issue_stock(self.store, SKU, 3, "MAIN", TODAY), 3)
+        self.assertEqual(expired.quantity, 2)
 
 
 if __name__ == "__main__":

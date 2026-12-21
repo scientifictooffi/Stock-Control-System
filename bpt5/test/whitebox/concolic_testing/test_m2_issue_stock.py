@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m2_fixtures import (
+    MAIN_QTY, SKU, TODAY, add_expired_batch, add_hold, make_store as m2_store)
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
@@ -76,6 +78,27 @@ class TestIssueStockConcolic(unittest.TestCase):
         with self.assertRaises(KeyError):
             issue_stock(make_store(), "XYZ-9999", 0, "EAST", "2026-11-11",
                         True)
+
+
+class TestIssueStockConcolicHoldsAndExpiry(unittest.TestCase):
+
+    # Iteration 9, negate D5 so one active hold of 10
+    def test_iteration_9_active_hold(self):
+        store = m2_store()
+        add_hold(store, MAIN_QTY)
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 5, "MAIN", TODAY)
+
+    def test_iteration_10_expired_batch(self):
+        store = m2_store()
+        expired = add_expired_batch(store, 4)
+        self.assertEqual(issue_stock(store, SKU, 5, "MAIN", TODAY), 5)
+        self.assertEqual(expired.quantity, 4)
+
+    # Iteration 11, date not valid
+    def test_iteration_11_bad_date(self):
+        with self.assertRaises(ValueError):
+            issue_stock(m2_store(), SKU, 5, "MAIN", "2026-13-01")
 
 
 if __name__ == "__main__":

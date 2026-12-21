@@ -6,7 +6,7 @@ import random
 import unittest
 from datetime import date, timedelta
 from bpt5.test.m2_fixtures import SKU, TODAY, UNKNOWN_SKU, snapshot
-from stock_control.models import Batch, Product, Warehouse
+from stock_control.models import Batch, Product, Reservation, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
 
@@ -38,6 +38,11 @@ def random_store(rng):
                                   quantity=main,
                                   stock_by_warehouse={"MAIN": main})
     store.batches = batches
+    for number in range(rng.randint(0, 2)):
+        rid = f"RS{number + 1:04d}"
+        store.reservations[rid] = Reservation(
+            rid, SKU, rng.randint(1, 5), "Customer", "2026-11-01",
+            random_day(rng), rng.choice(["active", "active", "cancelled"]))
     return store
 
 
@@ -57,7 +62,17 @@ def expected_outcome(store, sku, quantity, warehouse, day, partial):
         return ValueError, None
     if warehouse not in store.warehouses:
         return ValueError, None
-    available = store.products[sku].stock_by_warehouse.get(warehouse, 0)
+    product = store.products[sku]
+    held = sum(r.quantity for r in store.reservations.values()
+               if r.sku == sku and r.status == "active"
+               and r.expires_date > day)
+    expired = sum(b.quantity for b in store.batches
+                  if b.sku == sku and b.warehouse == warehouse
+                  and b.quantity > 0 and b.use_by_date is not None
+                  and b.use_by_date < day)
+    available = max(0, min(
+        product.stock_by_warehouse.get(warehouse, 0) - expired,
+        product.quantity - held))
     if quantity <= available:
         return None, quantity
     if not partial or available == 0:
@@ -65,9 +80,10 @@ def expected_outcome(store, sku, quantity, warehouse, day, partial):
     return None, available
 
 
-def expected_batches(store, sku, warehouse, amount):
+def expected_batches(store, sku, warehouse, amount, day):
     own = [b for b in store.batches
-           if b.sku == sku and b.warehouse == warehouse and b.quantity > 0]
+           if b.sku == sku and b.warehouse == warehouse and b.quantity > 0
+           and not (b.use_by_date is not None and b.use_by_date < day)]
     own.sort(key=lambda b: (b.use_by_date or "9999-12-31", b.received_date))
     left = {b.batch_id: b.quantity for b in store.batches}
     for b in own:
@@ -95,7 +111,7 @@ class TestIssueStockRandom(unittest.TestCase):
                     self.assertEqual(store, before)
                     refused += 1
                     continue
-                want = expected_batches(store, SKU, args[2], issued)
+                want = expected_batches(store, SKU, args[2], issued, args[3])
                 self.assertEqual(issue_stock(store, *args), issued)
                 product = store.products[SKU]
                 self.assertEqual(

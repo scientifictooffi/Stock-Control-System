@@ -1,4 +1,5 @@
 from stock_control.models import Movement
+from stock_control.movements.receiving import _parse_date
 from stock_control.store import Store
 
 
@@ -18,6 +19,8 @@ def issue_stock(
         2. Refused if not enough stock (unless part orders are allowed)
         3. Oldest use-by date goes first
         4. Stock never below 0
+        5. Stock held for a customer (M7) cannot be issued
+        6. Expired batches (M6) cannot be issued
     """
     product = store.products.get(sku)
     if product is None:
@@ -30,7 +33,29 @@ def issue_stock(
     if warehouse not in store.warehouses:
         raise ValueError(f"warehouse {warehouse} does not exist")
 
-    available = product.stock_by_warehouse.get(warehouse, 0)
+    today = _parse_date(date, "date")
+
+    held = 0
+    for reservation in store.reservations.values():
+        if (reservation.sku == sku and reservation.status == "active"
+                and _parse_date(reservation.expires_date, "expiry date")
+                > today):
+            held += reservation.quantity
+
+    expired = 0
+    batches = []
+    for b in store.batches:
+        if b.sku != sku or b.warehouse != warehouse or b.quantity <= 0:
+            continue
+        if (b.use_by_date is not None
+                and _parse_date(b.use_by_date, "use-by date") < today):
+            expired += b.quantity
+        else:
+            batches.append(b)
+    batches.sort(key=_use_by_order)
+
+    in_stock = product.stock_by_warehouse.get(warehouse, 0)
+    available = max(0, min(in_stock - expired, product.quantity - held))
     to_issue = quantity
     if quantity > available:
         if not allow_partial:
@@ -41,10 +66,6 @@ def issue_stock(
             raise ValueError(f"no stock of {sku} in {warehouse}")
         to_issue = available
 
-    batches = sorted(
-        (b for b in store.batches
-         if b.sku == sku and b.warehouse == warehouse and b.quantity > 0),
-        key=_use_by_order)
     remaining = to_issue
     used = []
     for batch in batches:
@@ -58,7 +79,7 @@ def issue_stock(
         used.append(f"no batch:{remaining}")
 
     product.quantity -= to_issue
-    product.stock_by_warehouse[warehouse] = available - to_issue
+    product.stock_by_warehouse[warehouse] = in_stock - to_issue
     store.movements.append(Movement(
         store.next_id("MV", store.movements), sku, "issue", to_issue,
         warehouse, date, user, "issued from " + ", ".join(used)))
