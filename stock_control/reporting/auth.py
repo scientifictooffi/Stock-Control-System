@@ -5,8 +5,9 @@ MAX_FAILED_LOGINS = 3
 
 
 def login(store, username, password):
-    """R1 (Member 4): As Sam in the office, I want each staff member to log in
-    with their own account so that only our staff can use the system.
+    """R1 (Member 4): As an office administrator, I want each staff member to
+    log in with their own account so that I can make sure only our staff can
+    use the system.
 
     Rules:
         1. Username must exist
@@ -57,8 +58,8 @@ ROLE_PERMISSIONS = {
 
 
 def check_permission(store, username, action):
-    """R2 (Member 4): As David, I want each role to have its own permissions so
-    that counter staff cannot change prices.
+    """R2 (Member 4): As a business owner, I want each role to have its own
+    permissions so that I can stop counter staff from changing prices.
 
     Rules:
         1. Roles: admin, manager, clerk

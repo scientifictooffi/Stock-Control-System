@@ -15,8 +15,8 @@ def _stock_status(product, quantity):
 
 
 def stock_level_report(store, group_by='product', category=None):
-    """R3 (Member 4): As Alex, I want a stock report so that I can see what is
-    low, out or overstocked.
+    """R3 (Member 4): As a warehouse manager, I want a stock level report so
+    that I can see which products are low, out of stock or overstocked.
 
     Rules:
         1. Group by product or warehouse
