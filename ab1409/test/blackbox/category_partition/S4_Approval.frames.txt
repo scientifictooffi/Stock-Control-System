@@ -1,0 +1,4703 @@
+Test Frame 1
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 2
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 3
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 4
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 5
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 6
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 7
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 8
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 9
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 10
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 11
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 12
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 13
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 14
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 15
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 16
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 17
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 18
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 19
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 20
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 21
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 22
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 23
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 24
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 25
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 26
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 27
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 28
+  Order: Existing
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 29
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 30
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 31
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 32
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 33
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 34
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 35
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 36
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 37
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 38
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 39
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 40
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 41
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 42
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 43
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 44
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 45
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 46
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 47
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 48
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 49
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 50
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 51
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 52
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 53
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 54
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 55
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 56
+  Order: Existing
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 57
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 58
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 59
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 60
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 61
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 62
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 63
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 64
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 65
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 66
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 67
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 68
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 69
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 70
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 71
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 72
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 73
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 74
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 75
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 76
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 77
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 78
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 79
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 80
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 81
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 82
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 83
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 84
+  Order: Existing
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 85
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 86
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 87
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 88
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 89
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 90
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 91
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 92
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 93
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 94
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 95
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 96
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 97
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 98
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 99
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 100
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 101
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 102
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 103
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 104
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 105
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 106
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 107
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 108
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 109
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 110
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 111
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 112
+  Order: Existing
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 113
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 114
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 115
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 116
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 117
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 118
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 119
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 120
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 121
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 122
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 123
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 124
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 125
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 126
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 127
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 128
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 129
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 130
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 131
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 132
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 133
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 134
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 135
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 136
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 137
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 138
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 139
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 140
+  Order: Existing
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 141
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 142
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 143
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 144
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 145
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 146
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 147
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 148
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 149
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 150
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 151
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 152
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 153
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 154
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 155
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 156
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 157
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 158
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 159
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 160
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 161
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 162
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 163
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 164
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 165
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 166
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 167
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 168
+  Order: Existing
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 169
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 170
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 171
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 172
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 173
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 174
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 175
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 176
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 177
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 178
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 179
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 180
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 181
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 182
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 183
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 184
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 185
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 186
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 187
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 188
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 189
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 190
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 191
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 192
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 193
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 194
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 195
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 196
+  Order: Existing
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 197
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 198
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 199
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 200
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 201
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 202
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 203
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 204
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 205
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 206
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 207
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 208
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 209
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 210
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 211
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 212
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 213
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 214
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 215
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 216
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 217
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 218
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 219
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 220
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 221
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 222
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 223
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 224
+  Order: Existing
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 225
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 226
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 227
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 228
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 229
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 230
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 231
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 232
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 233
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 234
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 235
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 236
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 237
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 238
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 239
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 240
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 241
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 242
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 243
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 244
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 245
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 246
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 247
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 248
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 249
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 250
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 251
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 252
+  Order: Existing
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 253
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 254
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 255
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 256
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 257
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 258
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 259
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 260
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 261
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 262
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 263
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 264
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 265
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 266
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 267
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 268
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 269
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 270
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 271
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 272
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 273
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 274
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 275
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 276
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 277
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 278
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 279
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 280
+  Order: Existing
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 281
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 282
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 283
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 284
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 285
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 286
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 287
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 288
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 289
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 290
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 291
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 292
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 293
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 294
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 295
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 296
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 297
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 298
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 299
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 300
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 301
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 302
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 303
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 304
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 305
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 306
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 307
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 308
+  Order: Existing
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 309
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 310
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 311
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 312
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 313
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 314
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 315
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 316
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 317
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 318
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 319
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 320
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 321
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 322
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 323
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 324
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 325
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 326
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 327
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 328
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 329
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 330
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 331
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 332
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 333
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 334
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 335
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 336
+  Order: Existing
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 337
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 338
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 339
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 340
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 341
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 342
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 343
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 344
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 345
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 346
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 347
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 348
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 349
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 350
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 351
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 352
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 353
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 354
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 355
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 356
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 357
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 358
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 359
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 360
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 361
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 362
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 363
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 364
+  Order: Unknown
+  Status: Draft
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 365
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 366
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 367
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 368
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 369
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 370
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 371
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 372
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 373
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 374
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 375
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 376
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 377
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 378
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 379
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 380
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 381
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 382
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 383
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 384
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 385
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 386
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 387
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 388
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 389
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 390
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 391
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 392
+  Order: Unknown
+  Status: Draft
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 393
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 394
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 395
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 396
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 397
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 398
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 399
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 400
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 401
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 402
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 403
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 404
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 405
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 406
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 407
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 408
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 409
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 410
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 411
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 412
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 413
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 414
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 415
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 416
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 417
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 418
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 419
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 420
+  Order: Unknown
+  Status: Draft
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 421
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 422
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 423
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 424
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 425
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 426
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 427
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 428
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 429
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 430
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 431
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 432
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 433
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 434
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 435
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 436
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 437
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 438
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 439
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 440
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 441
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 442
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 443
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 444
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 445
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 446
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 447
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 448
+  Order: Unknown
+  Status: Submitted
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 449
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 450
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 451
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 452
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 453
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 454
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 455
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 456
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 457
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 458
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 459
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 460
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 461
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 462
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 463
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 464
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 465
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 466
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 467
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 468
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 469
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 470
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 471
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 472
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 473
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 474
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 475
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 476
+  Order: Unknown
+  Status: Submitted
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 477
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 478
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 479
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 480
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 481
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 482
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 483
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 484
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 485
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 486
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 487
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 488
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 489
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 490
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 491
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 492
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 493
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 494
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 495
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 496
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 497
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 498
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 499
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 500
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 501
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 502
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 503
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 504
+  Order: Unknown
+  Status: Submitted
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 505
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 506
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 507
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 508
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 509
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 510
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 511
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 512
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 513
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 514
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 515
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 516
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 517
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 518
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 519
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 520
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 521
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 522
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 523
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 524
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 525
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 526
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 527
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 528
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 529
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 530
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 531
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 532
+  Order: Unknown
+  Status: Sent
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 533
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 534
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 535
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 536
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 537
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 538
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 539
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 540
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 541
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 542
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 543
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 544
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 545
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 546
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 547
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 548
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 549
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 550
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 551
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 552
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 553
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 554
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 555
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 556
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 557
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 558
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 559
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 560
+  Order: Unknown
+  Status: Sent
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 561
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 562
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 563
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 564
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 565
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 566
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 567
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 568
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 569
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 570
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 571
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 572
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 573
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 574
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 575
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 576
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 577
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 578
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 579
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 580
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 581
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 582
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 583
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 584
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 585
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 586
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 587
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 588
+  Order: Unknown
+  Status: Sent
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 589
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 590
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 591
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 592
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 593
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 594
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 595
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 596
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 597
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 598
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 599
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 600
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 601
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 602
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 603
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 604
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 605
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 606
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 607
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 608
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 609
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 610
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 611
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 612
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 613
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 614
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 615
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 616
+  Order: Unknown
+  Status: Rejected
+  Decision: Approve
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 617
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 618
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 619
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 620
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 621
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 622
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 623
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 624
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 625
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 626
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 627
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 628
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 629
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 630
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 631
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 632
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 633
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 634
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 635
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 636
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 637
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 638
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 639
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 640
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 641
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 642
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 643
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 644
+  Order: Unknown
+  Status: Rejected
+  Decision: Reject
+  Total: Invalid
+  Approver: Unknown user
+
+Test Frame 645
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Required active role
+
+Test Frame 646
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Wrong role
+
+Test Frame 647
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Inactive user
+
+Test Frame 648
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Below 1000
+  Approver: Unknown user
+
+Test Frame 649
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Required active role
+
+Test Frame 650
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Wrong role
+
+Test Frame 651
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Inactive user
+
+Test Frame 652
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 1000
+  Approver: Unknown user
+
+Test Frame 653
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Required active role
+
+Test Frame 654
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Wrong role
+
+Test Frame 655
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Inactive user
+
+Test Frame 656
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Between 1000 and 5000
+  Approver: Unknown user
+
+Test Frame 657
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Required active role
+
+Test Frame 658
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Wrong role
+
+Test Frame 659
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Inactive user
+
+Test Frame 660
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Exactly 5000
+  Approver: Unknown user
+
+Test Frame 661
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Required active role
+
+Test Frame 662
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Wrong role
+
+Test Frame 663
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Inactive user
+
+Test Frame 664
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Above 5000
+  Approver: Unknown user
+
+Test Frame 665
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Required active role
+
+Test Frame 666
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Wrong role
+
+Test Frame 667
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Inactive user
+
+Test Frame 668
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Negative
+  Approver: Unknown user
+
+Test Frame 669
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Required active role
+
+Test Frame 670
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Wrong role
+
+Test Frame 671
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Inactive user
+
+Test Frame 672
+  Order: Unknown
+  Status: Rejected
+  Decision: Invalid
+  Total: Invalid
+  Approver: Unknown user

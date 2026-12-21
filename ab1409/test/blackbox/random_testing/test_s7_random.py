@@ -5,7 +5,9 @@ from stock_control.purchasing.reorder import suggest_reorder
 
 
 class TestS7RandomInvariants(unittest.TestCase):
+    """Test class for s7 random invariants."""
     def test_suggestions_are_pack_multiples_and_respect_maximum(self):
+        """Test that suggestions are pack multiples and respect maximum."""
         rng = random.Random(7)
         for _ in range(100):
             maximum = rng.randint(30, 300)

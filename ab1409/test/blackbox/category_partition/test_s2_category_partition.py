@@ -5,7 +5,9 @@ from stock_control.purchasing.suppliers import link_product_supplier
 
 
 class TestS2Categories(unittest.TestCase):
+    """Test class for s2 categories."""
     def test_valid_boundary_values(self):
+        """Test that valid boundary values."""
         for lead in (1, 90):
             store = make_link_store()
             link = link_product_supplier(store, "SKU1", "SUP1", 0.01, lead, preferred=True, pack_size=1)
@@ -13,22 +15,26 @@ class TestS2Categories(unittest.TestCase):
             self.assertEqual(store.products["SKU1"].preferred_supplier, "SUP1")
 
     def test_missing_and_inactive_entities(self):
+        """Test that missing and inactive entities."""
         for sku, sid, error in [("MISSING", "SUP1", KeyError), ("SKU1", "MISSING", KeyError), ("SKU2", "SUP1", ValueError), ("SKU1", "SUP2", ValueError)]:
             with self.subTest(sku=sku, supplier=sid), self.assertRaises(error):
                 link_product_supplier(make_link_store(), sku, sid, 10.0, 5)
 
     def test_invalid_prices(self):
+        """Test that invalid prices."""
         for price in (0, -1, True, math.inf):
             with self.subTest(price=price), self.assertRaises(ValueError):
                 link_product_supplier(make_link_store(), "SKU1", "SUP1", price, 5)
 
     def test_invalid_lead_pack_and_preferred(self):
+        """Test that invalid lead pack and preferred."""
         cases = [(0, 1, False), (91, 1, False), (2.5, 1, False), (True, 1, False), (5, 0, False), (5, 1.5, False), (5, 1, "yes")]
         for lead, pack, preferred in cases:
             with self.subTest(lead=lead, pack=pack, preferred=preferred), self.assertRaises(ValueError):
                 link_product_supplier(make_link_store(), "SKU1", "SUP1", 10.0, lead, preferred=preferred, pack_size=pack)
 
     def test_preferred_conflict_and_update_existing_link(self):
+        """Test that preferred conflict and update existing link."""
         store = make_link_store()
         link_product_supplier(store, "SKU1", "SUP1", 10.0, 5, preferred=True)
         store.suppliers["SUP3"] = store.suppliers["SUP1"].__class__("SUP3", "Gamma", "gamma@example.com", "07123456789")

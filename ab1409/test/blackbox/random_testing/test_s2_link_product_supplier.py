@@ -55,7 +55,9 @@ def expected_outcome(store, sku, supplier, price, lead, preferred, pack):
 
 class TestLinkProductSupplierRandom(unittest.TestCase):
 
+    """Test class for link product supplier random."""
     def test_random_inputs_follow_the_rules(self):
+        """Test that random inputs follow the rules."""
         rng = random.Random(SEED)
         store = make_store()
         accepted = refused = 0

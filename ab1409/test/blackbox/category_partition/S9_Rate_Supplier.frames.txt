@@ -1,0 +1,1511 @@
+Test Frame 1
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 2
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 3
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 4
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 5
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 6
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 7
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 8
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 9
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 10
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 11
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 12
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 13
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 14
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 15
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 16
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 17
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 18
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 19
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 20
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 21
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 22
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 23
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 24
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 25
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 26
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 27
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 28
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 29
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 30
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 31
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 32
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 33
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 34
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 35
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 36
+  Supplier: Existing
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 37
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 38
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 39
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 40
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 41
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 42
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 43
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 44
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 45
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 46
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 47
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 48
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 49
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 50
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 51
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 52
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 53
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 54
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 55
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 56
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 57
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 58
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 59
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 60
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 61
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 62
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 63
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 64
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 65
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 66
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 67
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 68
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 69
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 70
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 71
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 72
+  Supplier: Existing
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 73
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 74
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 75
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 76
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 77
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 78
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 79
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 80
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 81
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 82
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 83
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 84
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 85
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 86
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 87
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 88
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 89
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 90
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 91
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 92
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 93
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 94
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 95
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 96
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 97
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 98
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 99
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 100
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 101
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 102
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 103
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 104
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 105
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 106
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 107
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 108
+  Supplier: Existing
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 109
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 110
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 111
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 112
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 113
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 114
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 115
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 116
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 117
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 118
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 119
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 120
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 121
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 122
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 123
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 124
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 125
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 126
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 127
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 128
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 129
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 130
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 131
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 132
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 133
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 134
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 135
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 136
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 137
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 138
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 139
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 140
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 141
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 142
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 143
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 144
+  Supplier: Unknown
+  DeliveryCount: Fewer than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 145
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 146
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 147
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 148
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 149
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 150
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 151
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 152
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 153
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 154
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 155
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 156
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 157
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 158
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 159
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 160
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 161
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 162
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 163
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 164
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 165
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 166
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 167
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 168
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 169
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 170
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 171
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 172
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 173
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 174
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 175
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 176
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 177
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 178
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 179
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 180
+  Supplier: Unknown
+  DeliveryCount: Exactly three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 181
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 182
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 183
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 184
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 185
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 186
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 187
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 188
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 189
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Zero
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 190
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 191
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 192
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 193
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 194
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 195
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 196
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 197
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 198
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Some on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 199
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 200
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 201
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 202
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 203
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 204
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 205
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 206
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 207
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: All on time
+  Rejected: Greater than total
+  Counts: Invalid type
+
+Test Frame 208
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Valid non-negative integers
+
+Test Frame 209
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Negative
+
+Test Frame 210
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Zero
+  Counts: Invalid type
+
+Test Frame 211
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Valid non-negative integers
+
+Test Frame 212
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Negative
+
+Test Frame 213
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Some rejected
+  Counts: Invalid type
+
+Test Frame 214
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Valid non-negative integers
+
+Test Frame 215
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Negative
+
+Test Frame 216
+  Supplier: Unknown
+  DeliveryCount: More than three
+  OnTime: Greater than total
+  Rejected: Greater than total
+  Counts: Invalid type

@@ -1,5 +1,16 @@
-# S6 Category Partition specification
-# Product status: active | archived
-# Quantity class: <= 0 | 1..min_level-1 | min_level..reorder_level-1 | >= reorder_level
-# Expected result: urgent | high | medium | no alert | ignored
-# Model mapping: min_level represents safety level because Product has no safety_level field.
+# Generate low stock alerts
+ProductStatus:
+  Active.
+  Archived.
+Quantity:
+  Zero.
+  Below zero.
+  Below minimum.
+  Equal to minimum.
+  Between minimum and reorder.
+  Equal to reorder.
+  Above reorder.
+ProductSet:
+  Empty.
+  One product.
+  Multiple products.

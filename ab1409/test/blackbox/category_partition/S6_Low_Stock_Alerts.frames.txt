@@ -1,0 +1,209 @@
+Test Frame 1
+  ProductStatus: Active
+  Quantity: Zero
+  ProductSet: Empty
+
+Test Frame 2
+  ProductStatus: Active
+  Quantity: Zero
+  ProductSet: One product
+
+Test Frame 3
+  ProductStatus: Active
+  Quantity: Zero
+  ProductSet: Multiple products
+
+Test Frame 4
+  ProductStatus: Active
+  Quantity: Below zero
+  ProductSet: Empty
+
+Test Frame 5
+  ProductStatus: Active
+  Quantity: Below zero
+  ProductSet: One product
+
+Test Frame 6
+  ProductStatus: Active
+  Quantity: Below zero
+  ProductSet: Multiple products
+
+Test Frame 7
+  ProductStatus: Active
+  Quantity: Below minimum
+  ProductSet: Empty
+
+Test Frame 8
+  ProductStatus: Active
+  Quantity: Below minimum
+  ProductSet: One product
+
+Test Frame 9
+  ProductStatus: Active
+  Quantity: Below minimum
+  ProductSet: Multiple products
+
+Test Frame 10
+  ProductStatus: Active
+  Quantity: Equal to minimum
+  ProductSet: Empty
+
+Test Frame 11
+  ProductStatus: Active
+  Quantity: Equal to minimum
+  ProductSet: One product
+
+Test Frame 12
+  ProductStatus: Active
+  Quantity: Equal to minimum
+  ProductSet: Multiple products
+
+Test Frame 13
+  ProductStatus: Active
+  Quantity: Between minimum and reorder
+  ProductSet: Empty
+
+Test Frame 14
+  ProductStatus: Active
+  Quantity: Between minimum and reorder
+  ProductSet: One product
+
+Test Frame 15
+  ProductStatus: Active
+  Quantity: Between minimum and reorder
+  ProductSet: Multiple products
+
+Test Frame 16
+  ProductStatus: Active
+  Quantity: Equal to reorder
+  ProductSet: Empty
+
+Test Frame 17
+  ProductStatus: Active
+  Quantity: Equal to reorder
+  ProductSet: One product
+
+Test Frame 18
+  ProductStatus: Active
+  Quantity: Equal to reorder
+  ProductSet: Multiple products
+
+Test Frame 19
+  ProductStatus: Active
+  Quantity: Above reorder
+  ProductSet: Empty
+
+Test Frame 20
+  ProductStatus: Active
+  Quantity: Above reorder
+  ProductSet: One product
+
+Test Frame 21
+  ProductStatus: Active
+  Quantity: Above reorder
+  ProductSet: Multiple products
+
+Test Frame 22
+  ProductStatus: Archived
+  Quantity: Zero
+  ProductSet: Empty
+
+Test Frame 23
+  ProductStatus: Archived
+  Quantity: Zero
+  ProductSet: One product
+
+Test Frame 24
+  ProductStatus: Archived
+  Quantity: Zero
+  ProductSet: Multiple products
+
+Test Frame 25
+  ProductStatus: Archived
+  Quantity: Below zero
+  ProductSet: Empty
+
+Test Frame 26
+  ProductStatus: Archived
+  Quantity: Below zero
+  ProductSet: One product
+
+Test Frame 27
+  ProductStatus: Archived
+  Quantity: Below zero
+  ProductSet: Multiple products
+
+Test Frame 28
+  ProductStatus: Archived
+  Quantity: Below minimum
+  ProductSet: Empty
+
+Test Frame 29
+  ProductStatus: Archived
+  Quantity: Below minimum
+  ProductSet: One product
+
+Test Frame 30
+  ProductStatus: Archived
+  Quantity: Below minimum
+  ProductSet: Multiple products
+
+Test Frame 31
+  ProductStatus: Archived
+  Quantity: Equal to minimum
+  ProductSet: Empty
+
+Test Frame 32
+  ProductStatus: Archived
+  Quantity: Equal to minimum
+  ProductSet: One product
+
+Test Frame 33
+  ProductStatus: Archived
+  Quantity: Equal to minimum
+  ProductSet: Multiple products
+
+Test Frame 34
+  ProductStatus: Archived
+  Quantity: Between minimum and reorder
+  ProductSet: Empty
+
+Test Frame 35
+  ProductStatus: Archived
+  Quantity: Between minimum and reorder
+  ProductSet: One product
+
+Test Frame 36
+  ProductStatus: Archived
+  Quantity: Between minimum and reorder
+  ProductSet: Multiple products
+
+Test Frame 37
+  ProductStatus: Archived
+  Quantity: Equal to reorder
+  ProductSet: Empty
+
+Test Frame 38
+  ProductStatus: Archived
+  Quantity: Equal to reorder
+  ProductSet: One product
+
+Test Frame 39
+  ProductStatus: Archived
+  Quantity: Equal to reorder
+  ProductSet: Multiple products
+
+Test Frame 40
+  ProductStatus: Archived
+  Quantity: Above reorder
+  ProductSet: Empty
+
+Test Frame 41
+  ProductStatus: Archived
+  Quantity: Above reorder
+  ProductSet: One product
+
+Test Frame 42
+  ProductStatus: Archived
+  Quantity: Above reorder
+  ProductSet: Multiple products

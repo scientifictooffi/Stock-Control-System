@@ -1,3 +1,26 @@
-# S8 categories: product existing/missing; quantity valid/invalid;
-# supplier links none/active/suspended-only/mixed; rating history <3 or >=3.
-# Expected outcomes: result, KeyError, or ValueError.
+# Select best supplier for a product
+Product:
+  Existing.
+  Unknown.
+Quantity:
+  Positive integer.
+  Zero.
+  Negative.
+  Invalid type.
+SupplierLinks:
+  No links.
+  One matching link.
+  Multiple matching links.
+  Unrelated product links.
+SupplierStatus:
+  Active.
+  Inactive.
+Reliability:
+  Fewer than three deliveries.
+  At least three deliveries.
+Price:
+  Equal prices.
+  Different prices.
+Preference:
+  Preferred supplier.
+  No preferred supplier.

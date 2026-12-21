@@ -1,0 +1,2015 @@
+Test Frame 1
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 2
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 3
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 4
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 5
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 6
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 7
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 8
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 9
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 10
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 11
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 12
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 13
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 14
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 15
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 16
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 17
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 18
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 19
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 20
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 21
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 22
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 23
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 24
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 25
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 26
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 27
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 28
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 29
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 30
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 31
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 32
+  Supplier: Existing active
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 33
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 34
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 35
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 36
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 37
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 38
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 39
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 40
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 41
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 42
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 43
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 44
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 45
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 46
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 47
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 48
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 49
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 50
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 51
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 52
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 53
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 54
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 55
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 56
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 57
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 58
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 59
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 60
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 61
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 62
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 63
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 64
+  Supplier: Existing active
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 65
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 66
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 67
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 68
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 69
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 70
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 71
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 72
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 73
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 74
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 75
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 76
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 77
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 78
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 79
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 80
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 81
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 82
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 83
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 84
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 85
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 86
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 87
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 88
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 89
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 90
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 91
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 92
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 93
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 94
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 95
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 96
+  Supplier: Existing active
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 97
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 98
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 99
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 100
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 101
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 102
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 103
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 104
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 105
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 106
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 107
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 108
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 109
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 110
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 111
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 112
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 113
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 114
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 115
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 116
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 117
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 118
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 119
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 120
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 121
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 122
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 123
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 124
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 125
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 126
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 127
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 128
+  Supplier: Unknown
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 129
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 130
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 131
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 132
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 133
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 134
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 135
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 136
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 137
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 138
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 139
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 140
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 141
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 142
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 143
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 144
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 145
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 146
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 147
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 148
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 149
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 150
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 151
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 152
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 153
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 154
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 155
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 156
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 157
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 158
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 159
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 160
+  Supplier: Unknown
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 161
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 162
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 163
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 164
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 165
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 166
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 167
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 168
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 169
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 170
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 171
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 172
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 173
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 174
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 175
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 176
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 177
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 178
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 179
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 180
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 181
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 182
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 183
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 184
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 185
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 186
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 187
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 188
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 189
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 190
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 191
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 192
+  Supplier: Unknown
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 193
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 194
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 195
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 196
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 197
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 198
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 199
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 200
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 201
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 202
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 203
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 204
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 205
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 206
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 207
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 208
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 209
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 210
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 211
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 212
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 213
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 214
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 215
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 216
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 217
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 218
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 219
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 220
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 221
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 222
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 223
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 224
+  Supplier: Suspended
+  Lines: Empty
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 225
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 226
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 227
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 228
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 229
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 230
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 231
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 232
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 233
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 234
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 235
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 236
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 237
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 238
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 239
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 240
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 241
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 242
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 243
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 244
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 245
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 246
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 247
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 248
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 249
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 250
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 251
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 252
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 253
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 254
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 255
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 256
+  Supplier: Suspended
+  Lines: One line
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 257
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Valid
+
+Test Frame 258
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Valid
+  Date: Invalid
+
+Test Frame 259
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Valid
+
+Test Frame 260
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Zero
+  Date: Invalid
+
+Test Frame 261
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Valid
+
+Test Frame 262
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Negative
+  Date: Invalid
+
+Test Frame 263
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Valid
+
+Test Frame 264
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Positive integer
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 265
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Valid
+
+Test Frame 266
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Valid
+  Date: Invalid
+
+Test Frame 267
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Valid
+
+Test Frame 268
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Zero
+  Date: Invalid
+
+Test Frame 269
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Valid
+
+Test Frame 270
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Negative
+  Date: Invalid
+
+Test Frame 271
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Valid
+
+Test Frame 272
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Zero
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 273
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Valid
+
+Test Frame 274
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Valid
+  Date: Invalid
+
+Test Frame 275
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Valid
+
+Test Frame 276
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Zero
+  Date: Invalid
+
+Test Frame 277
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Valid
+
+Test Frame 278
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Negative
+  Date: Invalid
+
+Test Frame 279
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Valid
+
+Test Frame 280
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Negative
+  Price: Invalid
+  Date: Invalid
+
+Test Frame 281
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Valid
+
+Test Frame 282
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Valid
+  Date: Invalid
+
+Test Frame 283
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Valid
+
+Test Frame 284
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Zero
+  Date: Invalid
+
+Test Frame 285
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Valid
+
+Test Frame 286
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Negative
+  Date: Invalid
+
+Test Frame 287
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Valid
+
+Test Frame 288
+  Supplier: Suspended
+  Lines: Multiple lines
+  Quantity: Invalid type
+  Price: Invalid
+  Date: Invalid

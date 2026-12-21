@@ -1,0 +1,223 @@
+Test Frame 1
+  Operation: Create link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 2
+  Operation: Create link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 3
+  Operation: Create link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 4
+  Operation: Create link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 5
+  Operation: Create link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 6
+  Operation: Create link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 7
+  Operation: Create link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 8
+  Operation: Create link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 9
+  Operation: Create link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 10
+  Operation: Create link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 11
+  Operation: Create link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 12
+  Operation: Create link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 13
+  Operation: Create link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 14
+  Operation: Create link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 15
+  Operation: Create link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 16
+  Operation: Create link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 17
+  Operation: Update link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 18
+  Operation: Update link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 19
+  Operation: Update link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 20
+  Operation: Update link
+  Product: Existing
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 21
+  Operation: Update link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 22
+  Operation: Update link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 23
+  Operation: Update link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 24
+  Operation: Update link
+  Product: Existing
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 25
+  Operation: Update link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 26
+  Operation: Update link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 27
+  Operation: Update link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 28
+  Operation: Update link
+  Product: Unknown
+  Supplier: Existing
+  SupplierStatus: Suspended
+  Link: Existing
+
+Test Frame 29
+  Operation: Update link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: New
+
+Test Frame 30
+  Operation: Update link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Active
+  Link: Existing
+
+Test Frame 31
+  Operation: Update link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: New
+
+Test Frame 32
+  Operation: Update link
+  Product: Unknown
+  Supplier: Unknown
+  SupplierStatus: Suspended
+  Link: Existing

@@ -1,3 +1,21 @@
-# S9 categories: supplier existing/missing; deliveries 0/1/2/3+;
-# on-time count zero/some/all/greater than total; rejected count zero/some/high.
-# Expected: not rated yet / A / B / C / D / KeyError / ValueError.
+# Rate supplier performance
+Supplier:
+  Existing.
+  Unknown.
+DeliveryCount:
+  Fewer than three.
+  Exactly three.
+  More than three.
+OnTime:
+  Zero.
+  Some on time.
+  All on time.
+  Greater than total.
+Rejected:
+  Zero.
+  Some rejected.
+  Greater than total.
+Counts:
+  Valid non-negative integers.
+  Negative.
+  Invalid type.

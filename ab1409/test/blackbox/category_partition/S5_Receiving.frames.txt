@@ -1,0 +1,7199 @@
+Test Frame 1
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 2
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 3
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 4
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 5
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 6
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 7
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 8
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 9
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 10
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 11
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 12
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 13
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 14
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 15
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 16
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 17
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 18
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 19
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 20
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 21
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 22
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 23
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 24
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 25
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 26
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 27
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 28
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 29
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 30
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 31
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 32
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 33
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 34
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 35
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 36
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 37
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 38
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 39
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 40
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 41
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 42
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 43
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 44
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 45
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 46
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 47
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 48
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 49
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 50
+  Order: Existing
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 51
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 52
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 53
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 54
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 55
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 56
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 57
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 58
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 59
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 60
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 61
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 62
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 63
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 64
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 65
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 66
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 67
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 68
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 69
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 70
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 71
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 72
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 73
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 74
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 75
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 76
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 77
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 78
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 79
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 80
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 81
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 82
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 83
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 84
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 85
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 86
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 87
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 88
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 89
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 90
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 91
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 92
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 93
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 94
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 95
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 96
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 97
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 98
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 99
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 100
+  Order: Existing
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 101
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 102
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 103
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 104
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 105
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 106
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 107
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 108
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 109
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 110
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 111
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 112
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 113
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 114
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 115
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 116
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 117
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 118
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 119
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 120
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 121
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 122
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 123
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 124
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 125
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 126
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 127
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 128
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 129
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 130
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 131
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 132
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 133
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 134
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 135
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 136
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 137
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 138
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 139
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 140
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 141
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 142
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 143
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 144
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 145
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 146
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 147
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 148
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 149
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 150
+  Order: Existing
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 151
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 152
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 153
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 154
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 155
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 156
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 157
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 158
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 159
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 160
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 161
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 162
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 163
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 164
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 165
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 166
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 167
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 168
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 169
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 170
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 171
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 172
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 173
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 174
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 175
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 176
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 177
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 178
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 179
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 180
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 181
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 182
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 183
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 184
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 185
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 186
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 187
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 188
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 189
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 190
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 191
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 192
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 193
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 194
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 195
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 196
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 197
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 198
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 199
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 200
+  Order: Existing
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 201
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 202
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 203
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 204
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 205
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 206
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 207
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 208
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 209
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 210
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 211
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 212
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 213
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 214
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 215
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 216
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 217
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 218
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 219
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 220
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 221
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 222
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 223
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 224
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 225
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 226
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 227
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 228
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 229
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 230
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 231
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 232
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 233
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 234
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 235
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 236
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 237
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 238
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 239
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 240
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 241
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 242
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 243
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 244
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 245
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 246
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 247
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 248
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 249
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 250
+  Order: Existing
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 251
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 252
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 253
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 254
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 255
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 256
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 257
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 258
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 259
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 260
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 261
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 262
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 263
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 264
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 265
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 266
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 267
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 268
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 269
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 270
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 271
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 272
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 273
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 274
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 275
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 276
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 277
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 278
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 279
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 280
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 281
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 282
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 283
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 284
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 285
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 286
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 287
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 288
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 289
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 290
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 291
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 292
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 293
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 294
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 295
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 296
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 297
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 298
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 299
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 300
+  Order: Existing
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 301
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 302
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 303
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 304
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 305
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 306
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 307
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 308
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 309
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 310
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 311
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 312
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 313
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 314
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 315
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 316
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 317
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 318
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 319
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 320
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 321
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 322
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 323
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 324
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 325
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 326
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 327
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 328
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 329
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 330
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 331
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 332
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 333
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 334
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 335
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 336
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 337
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 338
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 339
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 340
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 341
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 342
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 343
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 344
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 345
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 346
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 347
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 348
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 349
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 350
+  Order: Existing
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 351
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 352
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 353
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 354
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 355
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 356
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 357
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 358
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 359
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 360
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 361
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 362
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 363
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 364
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 365
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 366
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 367
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 368
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 369
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 370
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 371
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 372
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 373
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 374
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 375
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 376
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 377
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 378
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 379
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 380
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 381
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 382
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 383
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 384
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 385
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 386
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 387
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 388
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 389
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 390
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 391
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 392
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 393
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 394
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 395
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 396
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 397
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 398
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 399
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 400
+  Order: Existing
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 401
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 402
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 403
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 404
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 405
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 406
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 407
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 408
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 409
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 410
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 411
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 412
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 413
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 414
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 415
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 416
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 417
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 418
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 419
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 420
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 421
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 422
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 423
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 424
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 425
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 426
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 427
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 428
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 429
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 430
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 431
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 432
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 433
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 434
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 435
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 436
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 437
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 438
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 439
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 440
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 441
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 442
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 443
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 444
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 445
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 446
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 447
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 448
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 449
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 450
+  Order: Existing
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 451
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 452
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 453
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 454
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 455
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 456
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 457
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 458
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 459
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 460
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 461
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 462
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 463
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 464
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 465
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 466
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 467
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 468
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 469
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 470
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 471
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 472
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 473
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 474
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 475
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 476
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 477
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 478
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 479
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 480
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 481
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 482
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 483
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 484
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 485
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 486
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 487
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 488
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 489
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 490
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 491
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 492
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 493
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 494
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 495
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 496
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 497
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 498
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 499
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 500
+  Order: Unknown
+  Status: Sent
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 501
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 502
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 503
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 504
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 505
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 506
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 507
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 508
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 509
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 510
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 511
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 512
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 513
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 514
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 515
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 516
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 517
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 518
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 519
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 520
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 521
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 522
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 523
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 524
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 525
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 526
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 527
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 528
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 529
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 530
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 531
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 532
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 533
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 534
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 535
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 536
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 537
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 538
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 539
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 540
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 541
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 542
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 543
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 544
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 545
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 546
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 547
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 548
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 549
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 550
+  Order: Unknown
+  Status: Sent
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 551
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 552
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 553
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 554
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 555
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 556
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 557
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 558
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 559
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 560
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 561
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 562
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 563
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 564
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 565
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 566
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 567
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 568
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 569
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 570
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 571
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 572
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 573
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 574
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 575
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 576
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 577
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 578
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 579
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 580
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 581
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 582
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 583
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 584
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 585
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 586
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 587
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 588
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 589
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 590
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 591
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 592
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 593
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 594
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 595
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 596
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 597
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 598
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 599
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 600
+  Order: Unknown
+  Status: Sent
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 601
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 602
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 603
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 604
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 605
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 606
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 607
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 608
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 609
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 610
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 611
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 612
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 613
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 614
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 615
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 616
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 617
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 618
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 619
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 620
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 621
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 622
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 623
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 624
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 625
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 626
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 627
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 628
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 629
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 630
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 631
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 632
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 633
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 634
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 635
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 636
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 637
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 638
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 639
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 640
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 641
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 642
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 643
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 644
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 645
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 646
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 647
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 648
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 649
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 650
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 651
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 652
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 653
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 654
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 655
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 656
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 657
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 658
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 659
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 660
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 661
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 662
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 663
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 664
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 665
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 666
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 667
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 668
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 669
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 670
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 671
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 672
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 673
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 674
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 675
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 676
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 677
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 678
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 679
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 680
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 681
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 682
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 683
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 684
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 685
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 686
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 687
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 688
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 689
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 690
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 691
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 692
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 693
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 694
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 695
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 696
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 697
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 698
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 699
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 700
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 701
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 702
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 703
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 704
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 705
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 706
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 707
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 708
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 709
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 710
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 711
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 712
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 713
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 714
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 715
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 716
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 717
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 718
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 719
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 720
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 721
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 722
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 723
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 724
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 725
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 726
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 727
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 728
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 729
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 730
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 731
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 732
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 733
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 734
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 735
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 736
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 737
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 738
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 739
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 740
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 741
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 742
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 743
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 744
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 745
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 746
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 747
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 748
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 749
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 750
+  Order: Unknown
+  Status: Partially received
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 751
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 752
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 753
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 754
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 755
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 756
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 757
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 758
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 759
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 760
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 761
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 762
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 763
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 764
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 765
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 766
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 767
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 768
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 769
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 770
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 771
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 772
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 773
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 774
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 775
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 776
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 777
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 778
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 779
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 780
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 781
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 782
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 783
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 784
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 785
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 786
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 787
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 788
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 789
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 790
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 791
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 792
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 793
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 794
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 795
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 796
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 797
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 798
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 799
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 800
+  Order: Unknown
+  Status: Draft
+  Warehouse: Existing
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 801
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 802
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 803
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 804
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 805
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 806
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 807
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 808
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 809
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 810
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 811
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 812
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 813
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 814
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 815
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 816
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 817
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 818
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 819
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 820
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 821
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 822
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 823
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 824
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 825
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 826
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 827
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 828
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 829
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 830
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 831
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 832
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 833
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 834
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 835
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 836
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 837
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 838
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 839
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 840
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 841
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 842
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 843
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 844
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 845
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 846
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 847
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 848
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 849
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 850
+  Order: Unknown
+  Status: Draft
+  Warehouse: Unknown
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 851
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 852
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 853
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 854
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 855
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 856
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 857
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 858
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 859
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 860
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 861
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 862
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 863
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 864
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 865
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 866
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 867
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 868
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 869
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 870
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 871
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 872
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 873
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 874
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 875
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Valid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type
+
+Test Frame 876
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Positive within allowance
+
+Test Frame 877
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Zero
+
+Test Frame 878
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Negative
+
+Test Frame 879
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Above 105 percent allowance
+
+Test Frame 880
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Empty
+  Quantity: Invalid type
+
+Test Frame 881
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Positive within allowance
+
+Test Frame 882
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Zero
+
+Test Frame 883
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Negative
+
+Test Frame 884
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Above 105 percent allowance
+
+Test Frame 885
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: One valid line
+  Quantity: Invalid type
+
+Test Frame 886
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Positive within allowance
+
+Test Frame 887
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Zero
+
+Test Frame 888
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Negative
+
+Test Frame 889
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Above 105 percent allowance
+
+Test Frame 890
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Multiple valid lines
+  Quantity: Invalid type
+
+Test Frame 891
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Positive within allowance
+
+Test Frame 892
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Zero
+
+Test Frame 893
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Negative
+
+Test Frame 894
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Above 105 percent allowance
+
+Test Frame 895
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: Unknown SKU
+  Quantity: Invalid type
+
+Test Frame 896
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Positive within allowance
+
+Test Frame 897
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Zero
+
+Test Frame 898
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Negative
+
+Test Frame 899
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Above 105 percent allowance
+
+Test Frame 900
+  Order: Unknown
+  Status: Draft
+  Warehouse: Blank
+  Date: Invalid
+  ReceivedLines: SKU not on order
+  Quantity: Invalid type

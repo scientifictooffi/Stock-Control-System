@@ -1,0 +1,1151 @@
+Test Frame 1
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 2
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 3
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 4
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 5
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 6
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 7
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 8
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 9
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 10
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 11
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 12
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 13
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 14
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 15
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 16
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 17
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 18
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 19
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 20
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 21
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 22
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 23
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 24
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 25
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 26
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 27
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 28
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 29
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 30
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 31
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 32
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 33
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 34
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 35
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 36
+  Operation: Create
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 37
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 38
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 39
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 40
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 41
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 42
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 43
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 44
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 45
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 46
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 47
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 48
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 49
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 50
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 51
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 52
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 53
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 54
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 55
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 56
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 57
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 58
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 59
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 60
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 61
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 62
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 63
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 64
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 65
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 66
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 67
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 68
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 69
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 70
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 71
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 72
+  Operation: Create
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 73
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 74
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 75
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 76
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 77
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 78
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 79
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 80
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 81
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 82
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 83
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 84
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 85
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 86
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 87
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 88
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 89
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 90
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 91
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 92
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 93
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 94
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 95
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 96
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 97
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 98
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 99
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 100
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 101
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 102
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 103
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 104
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 105
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 106
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 107
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 108
+  Operation: Edit
+  SupplierId: Existing
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 109
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 110
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 111
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 112
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 113
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 114
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 115
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 116
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 117
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 118
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 119
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 120
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Blank
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 121
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 122
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 123
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 124
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 125
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 126
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 127
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 128
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 129
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 130
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 131
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 132
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Unique
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 133
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Active
+
+Test Frame 134
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 135
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Active
+
+Test Frame 136
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 137
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 138
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Valid
+  Phone: Invalid
+  Status: Suspended
+
+Test Frame 139
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Active
+
+Test Frame 140
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Missing
+  Status: Suspended
+
+Test Frame 141
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Active
+
+Test Frame 142
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Valid
+  Status: Suspended
+
+Test Frame 143
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Active
+
+Test Frame 144
+  Operation: Edit
+  SupplierId: Unknown
+  SupplierName: Duplicate
+  Email: Invalid
+  Phone: Invalid
+  Status: Suspended

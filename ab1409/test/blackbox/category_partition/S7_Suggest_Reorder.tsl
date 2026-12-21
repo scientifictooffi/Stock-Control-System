@@ -1,6 +1,34 @@
-# S7 Category Partition model
-# daily_sales: no_history | zero | positive | negative | invalid_type
-# stock: above_reorder_point | at_reorder_point | below_reorder_point
-# supplier: preferred_link | missing_preferred_link
-# capacity: no_complete_pack | one_or_more_complete_packs
-# Valid output must be a whole-pack quantity and keep resulting stock <= max_level.
+# Suggest a product reorder
+Product:
+  Existing.
+  Unknown.
+DailySales:
+  Missing.
+  Zero.
+  Positive.
+  Negative.
+  Invalid.
+SafetyStock:
+  Zero.
+  Positive integer.
+  Negative.
+  Invalid type.
+Supplier:
+  Active preferred supplier.
+  No preferred supplier.
+  Inactive supplier.
+  Missing supplier link.
+LeadTime:
+  Positive.
+  Zero.
+  Negative.
+  Invalid type.
+PackSize:
+  Positive.
+  Zero.
+  Negative.
+  Invalid type.
+Stock:
+  Above reorder point.
+  At reorder point.
+  Below reorder point.
