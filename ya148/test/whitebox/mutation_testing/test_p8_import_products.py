@@ -1,13 +1,13 @@
 """P8 import_products - white-box: mutation testing (Lecture 10).
 
-One test per hand-checked mutant in README_p8.md, each test fails when
-its mutant is applied. Tools: unittest, mutmut commands in the README.
+Tools: unittest and the local mutation runner. Mutant IDs match README_p8.md.
 """
 # the csv files are written with tempfile, see
 # https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from stock_control.models import Category, Product
 from stock_control.products.importer import import_products
@@ -96,14 +96,18 @@ class TestImportProductsMutants(unittest.TestCase):
         self.assertEqual(1, result["skipped"])
         self.assertEqual(1, result["added"])
 
-    # Mutant 11: remove `newline=""`
-    # Equivalent mutant: our rows have no line breaks inside a field, so the
-    # result is the same. The test only documents that.
-    def test_m11_equivalent_newline_argument(self):
-        self.assertEqual(counts(1, 0, 0), load(HEAD + GOOD + "\n"))
+    # M11. Universal newline translation would change a quoted field.
+    def test_m11_preserve_embedded_crlf(self):
+        store = make_store()
+        row = 'NEW-0001,"Bolt\r\nM8",Hardware,2.5,10\r\n'
+        self.assertEqual(counts(1, 0, 0), load(HEAD + row, store))
+        self.assertEqual("Bolt\r\nM8", store.products["NEW-0001"].name)
 
-    # Mutant 12: remove `encoding="utf-8"`
-    # Equivalent mutant: the default encoding reads our plain ASCII file the
-    # same way. The test only documents that.
-    def test_m12_equivalent_encoding_argument(self):
-        self.assertEqual(counts(1, 0, 0), load(HEAD + GOOD))
+    # M12. Explicit UTF-8 keeps the import independent of the OS locale.
+    def test_m12_explicit_utf8(self):
+        store = make_store()
+        with patch("stock_control.products.importer.open",
+                   wraps=open) as reader:
+            load(HEAD + GOOD.replace("Bolt", "Écrou"), store)
+        self.assertEqual("Écrou", store.products["NEW-0001"].name)
+        self.assertEqual("utf-8", reader.call_args.kwargs.get("encoding"))

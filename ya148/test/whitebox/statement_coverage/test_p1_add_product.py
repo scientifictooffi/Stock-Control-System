@@ -1,4 +1,4 @@
-"""P1 add_product - white-box: statement coverage (Lecture 9, coverage.py).
+"""P1 add_product - white-box: statement coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """

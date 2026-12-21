@@ -28,7 +28,7 @@ class TestAddProductConditions(unittest.TestCase):
                          add_product(make_store(), "TAP-0001", "Tap",
                                      "Plumbing", 1.0).sku)
 
-    # SKU_PATTERN.match(sku) is not None: ("TAP-") -> F, ("TAP-0001") -> T
+    # SKU_PATTERN.fullmatch(sku) is not None: ("TAP-") -> F, ("TAP-0001") -> T
     def test_sku_pattern_does_not_match(self):
         with self.assertRaises(ValueError):
             add_product(make_store(), "TAP-", "Tap", "Plumbing", 1.0)

@@ -34,13 +34,25 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
 
 class TestCalculatePriceConditions(unittest.TestCase):
 
+    def test_missing_product(self):
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            price("MISSING", 1)
+
+    def test_no_offer_short_circuits_both_date_parsers(self):
+        result = calculate_price(make_store(), "BLT-0001", 1, TODAY,
+                                 None, "invalid", "invalid")
+        self.assertEqual(10.0, result)
+
+    def test_future_start_short_circuits_end_parser(self):
+        self.assertEqual(
+            10.0, price("BLT-0001", 1, 8.0, TODAY, END, "invalid"))
+
     # offer_price is not None and start <= today <= end
     # (A = offer given, B = start <= today, C = today <= end)
     # (T, T, T) -> offer used
     # (F, -, -) -> list price, dates are not even looked at
-    # (T, F, T) -> list price, today is before the start
+    # (T, F, -) -> list price, end date is not evaluated
     # (T, T, F) -> list price, today is after the end
-    # (T, F, F) cannot happen when start <= end
     def test_offer_all_true_ttt(self):
         self.assertEqual(8.0, price("BLT-0001", 1, 8.0))
 
@@ -82,7 +94,7 @@ class TestCalculatePriceConditions(unittest.TestCase):
     def test_price_equal_to_cap(self):
         self.assertEqual(7.5, price("BLT-0001", 1, 7.5))
 
-    # price < cost: (8.0 < 8.5) -> T, (8.5 < 8.5) -> F, BOX-0001 costs 8.0
+    # price < cost: (7.9 < 8.0) -> T, (8.0 < 8.0) -> F
     def test_price_below_cost(self):
         self.assertEqual(8.0, price("BOX-0001", 1, 7.9))
 

@@ -1,13 +1,13 @@
 """P2 update_product - white-box: mutation testing (Lecture 10).
 
-One test per hand-checked mutant in README_p2.md, each test fails when
-its mutant is applied. Tools: unittest, mutmut commands in the README.
+Tools: unittest and the local mutation runner. Mutant IDs match README_p2.md.
 """
 import unittest
 
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -26,6 +26,12 @@ def make_store():
 
 
 class TestUpdateProductMutants(unittest.TestCase):
+
+    def test_m13_missing_open_order_guard(self):
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     # Mutant 1: `sku not in store.products` to `sku in store.products`
     def test_m1_missing_product(self):

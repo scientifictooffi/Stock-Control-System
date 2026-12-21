@@ -1,4 +1,4 @@
-"""P5 manage_category - white-box: branch coverage (Lecture 9, coverage.py).
+"""P5 manage_category - white-box: branch coverage (Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
@@ -24,6 +24,11 @@ def make_store():
 
 
 class TestManageCategoryBranchCoverage(unittest.TestCase):
+
+    def test_existing_parent_resolves_to_canonical_name(self):
+        store = make_store()
+        child = manage_category(store, "add", "Saws", parent="tools")
+        self.assertEqual("Tools", child.parent)
 
     def test_action_invalid_true(self):
         with self.assertRaises(ValueError):

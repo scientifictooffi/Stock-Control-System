@@ -27,6 +27,19 @@ def make_store():
 
 class TestManageCategorySymbolicExecution(unittest.TestCase):
 
+    def test_leaf_6_add_new_root(self):
+        # !D1 & !D2 & D3 & !D4 & !D5 & !D6
+        store = make_store()
+        self.assertIsNone(manage_category(store, "add", "Saws").parent)
+        self.assertIn("Saws", store.categories)
+
+    def test_leaf_12_rename_parent(self):
+        # L12 with at least one child whose parent equals the old key.
+        store = make_store()
+        manage_category(store, "rename", "Tools", new_name="Hardware")
+        self.assertEqual("Hardware", store.categories["Drills"].parent)
+        self.assertEqual("Hardware", store.categories["Hand tools"].parent)
+
     def test_leaf_1_action_not_in_set(self):
         with self.assertRaises(ValueError):
             manage_category(make_store(), "drop", "Tools")

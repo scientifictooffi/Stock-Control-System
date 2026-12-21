@@ -24,6 +24,40 @@ def make_store():
 
 
 class TestManageCategoryLoopTesting(unittest.TestCase):
+
+    def test_parent_search_first_last_and_missing(self):
+        for size in (1, 2, 19, 20, 21):
+            with self.subTest(categories=size):
+                store = Store()
+                for i in range(size):
+                    manage_category(store, "add", f"Root{i}")
+                for i, index in enumerate((0, size - 1)):
+                    result = manage_category(
+                        store, "add", f"Child{i}", f"root{index}")
+                    self.assertEqual(f"Root{index}", result.parent)
+                with self.assertRaisesRegex(ValueError, "parent category"):
+                    manage_category(store, "add", "Orphan", "Missing")
+                self.assertNotIn("Orphan", store.categories)
+
+    def test_name_conflict_at_end_of_sibling_scan(self):
+        store = make_store()
+        with self.assertRaisesRegex(ValueError, "already exists under"):
+            manage_category(store, "rename", "Drills", new_name="hand tools")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            manage_category(store, "rename", "Drills", new_name="Plumbing")
+        self.assertEqual("Drills", store.products["DRL-0001"].category)
+
+    def test_last_child_blocks_deletion_until_moved_to_root(self):
+        store = Store()
+        manage_category(store, "add", "Root")
+        for i in range(20):
+            manage_category(store, "add", f"Other{i}")
+        manage_category(store, "add", "Last", "Root")
+        with self.assertRaisesRegex(ValueError, "subcategories"):
+            manage_category(store, "delete", "Root")
+        manage_category(store, "move", "Last")
+        manage_category(store, "delete", "Root")
+        self.assertNotIn("Root", store.categories)
     # Loop testing (Lecture 9): each loop is run zero times, once and
     # several times, the same way cleanup() was tested in Lab 9.
 

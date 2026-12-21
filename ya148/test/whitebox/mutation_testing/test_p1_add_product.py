@@ -1,7 +1,6 @@
 """P1 add_product - white-box: mutation testing (Lecture 10).
 
-One test per hand-checked mutant in README_p1.md, each test fails when
-its mutant is applied. Tools: unittest, mutmut commands in the README.
+Tools: unittest and the local mutation runner. Mutant IDs match README_p1.md.
 """
 import unittest
 
@@ -87,7 +86,7 @@ class TestAddProductMutants(unittest.TestCase):
             add_product(make_store(), "TAP-001", "Tap", "Plumbing", 1.0)
 
     # Mutant 13: `^[A-Z]` to `[A-Z]` in `SKU_PATTERN`
-    # Equivalent mutant: re.match only looks at the start of the string, so
+    # Equivalent mutant: fullmatch already requires the entire SKU, so
     # this test passes with and without the `^`. It only documents that.
     def test_m13_equivalent_leading_text(self):
         with self.assertRaisesRegex(ValueError, "invalid SKU"):

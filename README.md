@@ -57,7 +57,7 @@ Techniques (one package each, 12 in total):
 | white-box | `path_coverage` | Lecture 9 | basis paths from the cyclomatic complexity |
 | white-box | `condition_testing` | Lecture 9 | each atomic condition true and false |
 | white-box | `loop_testing` | Lecture 9 | 0, 1, 2, typical and many iterations |
-| white-box | `mutation_testing` | Lecture 10 | hand-checked mutants per story in `README*.md`, `mutmut` commands included |
+| white-box | `mutation_testing` | Lecture 10 | one test per mutant, mutants listed in `README_p*.md`; rerun all with `python -m ya148.test.whitebox.mutation_testing.run` (log in `docs/evidence/ya148_mutation_results.txt`) |
 | white-box | `symbolic_execution` | Lecture 11 (research) | tree and path conditions in `docs/research/<ID>_<function>.md` |
 | white-box | `concolic_testing` | Lecture 11 (research) | concrete seed run, then negate one branch at a time |
 

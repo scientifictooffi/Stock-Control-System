@@ -56,11 +56,11 @@ class TestIsValidSkuSymbolic(unittest.TestCase):
         self.assertFalse(_is_valid_sku(12345))
 
     def test_leaf_2_pattern_does_not_match(self):
-        # PC: isinstance(SKU, str) and not pattern.match(SKU)
+        # PC: isinstance(SKU, str) and not pattern.fullmatch(SKU)
         self.assertFalse(_is_valid_sku("abc-0001"))
 
     def test_leaf_3_pattern_matches(self):
-        # PC: isinstance(SKU, str) and pattern.match(SKU)
+        # PC: isinstance(SKU, str) and pattern.fullmatch(SKU)
         self.assertTrue(_is_valid_sku("ABC-0001"))
 
 

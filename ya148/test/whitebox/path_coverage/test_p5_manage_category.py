@@ -25,6 +25,14 @@ def make_store():
 
 class TestManageCategoryPathCoverage(unittest.TestCase):
 
+    def test_path_12b_rename_updates_descendants_one_level_only(self):
+        store = make_store()
+        store.categories["Bits"] = Category("Bits", "Drills")
+        manage_category(store, "rename", "Tools", new_name="Hardware")
+        self.assertEqual("Hardware", store.categories["Drills"].parent)
+        self.assertEqual("Drills", store.categories["Bits"].parent)
+        self.assertNotIn("Tools", store.categories)
+
     def test_path_1_bad_action(self):
         with self.assertRaises(ValueError):
             manage_category(make_store(), "", "Tools")

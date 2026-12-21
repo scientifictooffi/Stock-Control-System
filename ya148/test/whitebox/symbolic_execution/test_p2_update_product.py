@@ -8,6 +8,7 @@ from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import (
     _check_change, _has_stock_history, update_product)
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -26,6 +27,13 @@ def make_store():
 
 
 class TestUpdateProductSymbolicExecution(unittest.TestCase):
+
+    def test_leaf_5b_open_order_without_history(self):
+        # SKU exists, active, editable, no movement, open order contains SKU.
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "NEW-0001"})
 
     def test_leaf_1_sku_not_in_products(self):
         with self.assertRaises(ValueError):
@@ -112,6 +120,13 @@ class TestHasStockHistorySymbolic(unittest.TestCase):
 
 
 class TestCheckChangeSymbolic(unittest.TestCase):
+
+    def test_leaf_1b_no_history_open_order(self):
+        # The replacement is valid and unused. Only the order blocks it.
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            _check_change(store, store.products["TAP-0001"], "sku", "NEW-0001")
 
     def check(self, sku, field, value):
         store = make_store()

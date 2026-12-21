@@ -1,42 +1,37 @@
-# Mutation testing for P7 calculate_price (Lecture 10 and 11)
+# Mutation testing for P7 calculate_price (Lectures 10 and 11)
 
-Coverage only says a line ran, not that the result was checked. Mutation
-testing changes the code a little (a mutant, for example `>=` to `>`) and
-reruns the tests. A test that fails kills the mutant. Mutation score =
-killed mutants / total mutants.
+## Reproduce the selected mutations
 
-Tools: hand-made mutants (one `sed` change at a time, Lecture 10 operators:
-relational, arithmetic, logical, constant and statement deletion) checked
-with the unittest run below, plus Pynguin from Lab 9/10 with
-`--assertion_generation MUTATION_ANALYSIS` (see the "Pynguin" section at
-the end). Mutation score follows Lecture 10: killed / (total - equivalent).
+From the repository root run `python -m ya148.test.whitebox.mutation_testing.run 7`.
+The runner first runs the story's tests unchanged. Then, one mutant at a
+time, it writes the edited source from `mutants.py` into the module file,
+runs the tests in a separate Python process and puts the original file
+back. A test failure or error kills the mutant.
 
-    python3 -m unittest discover -s ya148/test -t . -p "test_p7*"
+Measured results for P7 - 9 killed, 2 equivalent, 0 survived.
+The score is killed / (total − equivalent). See
+[the run log](../../../../docs/evidence/ya148_mutation_results.txt)
+for the first detecting test for each kill.
 
-Expected result: the P7 tests kill every mutant except the equivalent ones,
-for example `price < lowest` to `price <= lowest`, which gives the same
-price because the value is equal on the boundary.
-
-Checked by hand (one sed change at a time, then the P7 tests, then
-pricing.py was restored): 11 mutants, 9 killed, 2 equivalent.
-Mutation score = 9 / (11 - 2) = 100%. One test per mutant is in
-test_p7_calculate_price.py in this folder.
+For finite prices in the tested money range, equality at either floor leaves the already penny-rounded price unchanged. M10 and M11 therefore survive as expected.
 
 | # | Mutant | Result |
 |---|--------|--------|
-| 1 | `quantity <= 0` to `quantity < 0` | killed (quantity 0 is accepted) |
-| 2 | `quantity >= 50` to `quantity > 50` | killed (50 items get 5% not 10%) |
-| 3 | `quantity >= 10` to `quantity > 10` | killed (10 items get no discount) |
+| 1 | `quantity <= 0` to `quantity < 0` | killed |
+| 2 | `quantity >= 50` to `quantity > 50` | killed |
+| 3 | `quantity >= 10` to `quantity > 10` | killed |
 | 4 | `price * 0.90` to `price * 0.95` | killed |
 | 5 | `price * 0.95` to `price * 0.90` | killed |
-| 6 | `offer_start <= day` to `offer_start < day` | killed (offer on its first day) |
-| 7 | `day <= offer_end` to `day < offer_end` | killed (offer on its last day) |
-| 8 | `product.price * 0.75` to `* 0.80` | killed (cap moves from 7.5 to 8.0) |
-| 9 | `round(price, 2)` to `price` | killed (9.5285 instead of 9.53) |
-| 10 | `price < lowest` to `price <= lowest` | equivalent (same value on the boundary) |
-| 11 | `price < product.cost` to `price <= product.cost` | equivalent (same value on the boundary) |
+| 6 | `offer_start <= day` to `offer_start < day` | killed |
+| 7 | `day <= offer_end` to `day < offer_end` | killed |
+| 8 | `product.price * 0.75` to `* 0.80` | killed |
+| 9 | `round(price, 2)` to `price` | killed |
+| 10 | `price < lowest` to `price <= lowest` | equivalent |
+| 11 | `price < product.cost` to `price <= product.cost` | equivalent |
 
-## Pynguin (Lab 9/10, `--assertion_generation MUTATION_ANALYSIS`)
+## Earlier Pynguin experiment
+
+These historical generator results are separate from the selected mutations above.
 
     PYNGUIN_DANGER_AWARE=1 PYTHONHASHSEED=0 pynguin --project-path . \
         --output-path pynguin-out/mut/pricing \
@@ -45,9 +40,4 @@ test_p7_calculate_price.py in this folder.
         --maximum-iterations 30 -v
 
 Pynguin 0.48 made 80 mutants of `pricing.py` and generated 30 tests; its own
-assertions killed 0 of them (score 0.0%). The score is low for
-the same reason as the Pynguin random tests: without type hints it cannot
-build a `Store`, so most generated calls stop at the first attribute
-access. The hand-made mutants above are the real check, the Pynguin run
-is kept as the tool evidence (raw output in pynguin-out/ is not
-committed).
+assertions killed 0 of them (score 0.0%). Most generated calls stopped before constructing a valid store.

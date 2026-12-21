@@ -7,6 +7,8 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from stock_control.models import OrderLine
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -30,6 +32,29 @@ def make_store():
 # Loop B: "for field, value in cleaned.items()" copies the checked values
 # onto the product, it runs once for every entry in cleaned.
 class TestUpdateProductChangesLoop(unittest.TestCase):
+
+    def test_invalid_last_field_rolls_back_prior_valid_fields(self):
+        for field, value in (("sku", "bad"), ("sku", "PIP-0001"),
+                             ("category", "Missing"), ("price", 0)):
+            with self.subTest(field=field, value=value):
+                store = make_store()
+                item = store.products["TAP-0001"]
+                before = vars(item).copy()
+                with self.assertRaises(ValueError):
+                    update_product(
+                        store, item.sku, {"name": "New", field: value})
+                self.assertEqual(before, vars(item))
+
+    def test_matching_order_after_unrelated_lines(self):
+        for size in (0, 1, 2, 20):
+            with self.subTest(unrelated_lines=size):
+                store = make_store()
+                add_order(store)
+                order = store.purchase_orders["PO-1"]
+                order.lines[:0] = [OrderLine("PIP-0001", 1, 4.5)
+                                   for _ in range(size)]
+                with self.assertRaisesRegex(ValueError, "open purchase order"):
+                    update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     # Case 1: zero iterations, the empty dictionary is rejected before
     # the loop is reached

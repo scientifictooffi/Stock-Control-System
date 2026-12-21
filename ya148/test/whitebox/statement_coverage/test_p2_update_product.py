@@ -1,5 +1,5 @@
 """P2 update_product - white-box: statement coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
@@ -8,6 +8,7 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -42,6 +43,12 @@ class TestUpdateProductStatementCoverage(unittest.TestCase):
     def test_raise_unknown_field(self):
         with self.assertRaises(ValueError):
             update_product(make_store(), "TAP-0001", {"weight": 1})
+
+    def test_raise_sku_open_order(self):
+        store = make_store()
+        add_order(store)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(store, "TAP-0001", {"sku": "TAP-0002"})
 
     def test_raise_sku_history(self):
         with self.assertRaises(ValueError):

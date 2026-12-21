@@ -34,13 +34,18 @@ def price(sku, quantity, offer=None, today=TODAY, start=START, end=END):
 
 class TestCalculatePriceConcolic(unittest.TestCase):
 
+    def test_iteration_0b_negate_cost_at_seed(self):
+        # No offer, QTY < 10, cap inactive. Only C changes from 4 to 10.25.
+        store = make_store()
+        store.products["BLT-0001"].cost = 10.25
+        self.assertEqual(10.25, calculate_price(store, "BLT-0001", 5, TODAY))
+
     def test_iteration_0_seed(self):
         # seed: BLT-0001, 5, no offer follows the plain path
         self.assertEqual(10.0, price("BLT-0001", 5))
 
     def test_iteration_1_negate_quantity_below_ten(self):
-        # QTY < 10 false: QTY = 10 (D7 alone cannot be negated at QTY 5,
-        # the price is P >= C there)
+        # Return to the original seed and cross the first bulk threshold.
         self.assertEqual(9.5, price("BLT-0001", 10))
 
     def test_iteration_2_negate_cost_check(self):

@@ -11,7 +11,7 @@ D2: NAME not str or blank                            T -> L2 raise
 D3: ACTION == add
   D4: PARENT given and PARENT == NAME (no case)      T -> L5 raise
   D5: EXISTING is not None                           T -> L3 raise
-  D6: PARENT given
+  D6: PARENT given                                   F -> L6 add at root
     D7: _find(PARENT) is None                        T -> L4 raise
                                                      F -> L7 add, return
   (no separate sibling check on add: names are dict keys, so rule 1
@@ -33,9 +33,10 @@ delete:
   D20: any category has EXISTING as parent           T -> L19 raise
                                                      F -> L20 delete, return
 
-Nineteen reachable leaves (L6 does not exist on the add path); the
-symbolic_execution package keeps one test per leaf plus a sibling-name
-test that exercises the same decision on rename.
+L6 creates a root. L7 attaches the child to an existing parent.
+L16 requires a store with case variants under different parents. The
+normal add path prevents this state, so the test supplies it directly.
+L12 covers renaming both a leaf and a parent with children.
 Solutions come from the fixture in make_store (Plumbing, Tools,
 Tools/Drills, Tools/Hand tools, products in Plumbing and Drills), e.g.
   L5:  ACTION=add, NAME="Saws", PARENT="Saws"
@@ -48,13 +49,16 @@ Tools/Drills, Tools/Hand tools, products in Plumbing and Drills), e.g.
 ```
 Iteration 0 (seed): add "Saws" under "Tools"
   observed PC: !D1 & !D2 & D3 & !D4 & !D5 & D6 & !D7 -> L7
-Iterations 1-5 negate D7, D6, D5, D4 in turn (last decision first):
+Iterations 1–5 change the seed to exercise D5, D4, D7, D6 and D5:
   1: sibling "SAWS" exists      -> L3 (duplicate name)
   2: PARENT="saws"              -> L5     3: PARENT="Garden"    -> L4
-  4: PARENT=None                -> L7     5: NAME="Tools"       -> L3
+  4: PARENT=None                -> L6     5: NAME="Tools"       -> L3
 Iteration 6 negates D3 (ACTION=rename) and the rename sub-tree is explored
 the same way (7: NEW="plumbing" -> L11, 8: NEW="Hand tools" -> L10,
-9: NEW missing -> L9). Iterations 10-13 do the move sub-tree
+9: NEW missing -> L9). In 6b the renamed Drills has a child, Tips,
+so the child-update branch changes its parent to Bits.
+Iterations 10–13 cover moves. In 10b the destination already contains
+"drills", so D18 is true (L16). The other move paths are
 (10: ok -> L17, 11: PARENT="Hand tools" -> L15, 12: "Garden" -> L14,
 13: PARENT=None -> L13), 14-16 the delete sub-tree (14: ok -> L20,
 15: "Tools" has children -> L19, 16: "Drills" has a product -> L18),

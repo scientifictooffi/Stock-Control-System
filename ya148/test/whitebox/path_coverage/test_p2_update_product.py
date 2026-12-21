@@ -7,6 +7,7 @@ import unittest
 from stock_control.models import Category, Movement, Product
 from stock_control.products.catalogue import update_product
 from stock_control.store import Store
+from ya148.test.p2_orders import add_order
 
 
 def make_store():
@@ -25,6 +26,18 @@ def make_store():
 
 
 class TestUpdateProductPathCoverage(unittest.TestCase):
+
+    def test_valid_name_then_blocked_rename_is_atomic(self):
+        store = make_store()
+        add_order(store)
+        product = store.products["TAP-0001"]
+        original = (product.name, product.sku)
+        with self.assertRaisesRegex(ValueError, "open purchase order"):
+            update_product(
+                store, "TAP-0001", {"name": "New", "sku": "TAP-0002"})
+        self.assertEqual(original, (product.name, product.sku))
+        self.assertIs(store.products["TAP-0001"], product)
+        self.assertNotIn("TAP-0002", store.products)
 
     def test_path_1_not_found(self):
         with self.assertRaises(ValueError):

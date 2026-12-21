@@ -1,5 +1,5 @@
 """P4 search_products - white-box: statement coverage
-(Lecture 9, coverage.py).
+(Lecture 10, coverage.py).
 
 Tools: unittest, coverage.py.
 """
@@ -37,6 +37,14 @@ def names(products):
 
 
 class TestSearchProductsStatementCoverage(unittest.TestCase):
+
+    def test_each_price_filter_skips_an_item(self):
+        rows = search_products(make_store(), min_price=12, max_price=15)
+        self.assertEqual(["Brass tap", "Pipe cutter"], names(rows))
+
+    def test_availability_skips_both_empty_and_low_stock(self):
+        rows = search_products(make_store(), availability="in_stock")
+        self.assertEqual(["Copper pipe", "Pipe cutter"], names(rows))
 
     def test_raise_name_type(self):
         with self.assertRaises(ValueError):
