@@ -30,7 +30,8 @@ quantity 10, NUT-0001 has quantity 3):
 ```
 Iteration 0 (seed): BLT-0001, 1, 10, 5
     observed PC: !D1 & !D2 & !D3 & !D4 & !D5 -> returns None
-Iteration 1: negate D5 -> MIN=11 (Q=10)         -> warning string
+Iteration 1: negate D5 -> MIN=11, MAX=20, REORDER=15 (Q=10) -> warning
+    (MAX and REORDER are raised too, otherwise D3 would fire first)
 Iteration 2: negate D4 (second part) -> REORDER=11 -> ValueError
 Iteration 3: negate D4 (first part)  -> REORDER=0  -> ValueError
 Iteration 4: negate D3 -> MIN=1, MAX=1            -> ValueError

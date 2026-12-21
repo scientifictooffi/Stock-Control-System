@@ -148,3 +148,45 @@ class TestUpdateProductMovementsLoop(unittest.TestCase):
                                         "Main", "2026-11-05"))
         with self.assertRaises(ValueError):
             update_product(store, "TAP-0001", {"sku": "NEW-0001"})
+
+
+# Loop A has a natural maximum, n = 5 (the five editable fields).
+class TestUpdateProductChangesLoopN(unittest.TestCase):
+
+    def test_m_passes(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"name": "Mixer tap", "category": "Tools",
+                                  "price": 9.0})
+        self.assertEqual(("Mixer tap", "Tools", 9.0),
+                         (product.name, product.category, product.price))
+
+    def test_n_minus_one_passes(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"sku": "NEW-0001", "name": "Mixer tap",
+                                  "category": "Tools", "price": 9.0})
+        self.assertEqual(("NEW-0001", "Mixer tap", "Tools", 9.0),
+                         (product.sku, product.name, product.category,
+                          product.price))
+
+    def test_n_passes(self):
+        store = make_store()
+        update_product(store, "TAP-0001",
+                       {"sku": "NEW-0001", "name": "Mixer tap",
+                        "category": "Tools", "price": 9.0, "cost": 4.0})
+        product = store.products["NEW-0001"]
+        self.assertEqual(("Mixer tap", "Tools", 9.0, 4.0),
+                         (product.name, product.category, product.price,
+                          product.cost))
+        self.assertNotIn("TAP-0001", store.products)
+
+    def test_n_plus_one_passes(self):
+        store = make_store()
+        with self.assertRaises(ValueError):
+            update_product(store, "TAP-0001",
+                           {"sku": "NEW-0001", "name": "Mixer tap",
+                            "category": "Tools", "price": 9.0, "cost": 4.0,
+                            "colour": "red"})
+        product = store.products["TAP-0001"]
+        self.assertEqual(("Brass tap", "Plumbing", 12.0),
+                         (product.name, product.category, product.price))
+        self.assertNotIn("NEW-0001", store.products)

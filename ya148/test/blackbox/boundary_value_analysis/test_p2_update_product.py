@@ -87,6 +87,42 @@ class TestUpdateProductBoundaryValues(unittest.TestCase):
                                   "cost": 0.5})
         self.assertEqual("TAP-0002", product.sku)
 
+    # Lecture 8: random low value for price_change
+    def test_random_low_price_change(self):
+        with self.assertRaises(ValueError):
+            update_product(make_store(), "TAP-0001",
+                           {"price": -57})
+
+    # Lecture 8: random mid-range value for price_change
+    def test_random_mid_price_change(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"price": 350})
+        self.assertEqual(350, product.price)
+
+    # Lecture 8: random high value for price_change
+    def test_random_high_price_change(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"price": 7654321})
+        self.assertEqual(7654321, product.price)
+
+    # Lecture 8: random low value for cost_change
+    def test_random_low_cost_change(self):
+        with self.assertRaises(ValueError):
+            update_product(make_store(), "TAP-0001",
+                           {"cost": -57})
+
+    # Lecture 8: random mid-range value for cost_change
+    def test_random_mid_cost_change(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"cost": 350})
+        self.assertEqual(350, product.cost)
+
+    # Lecture 8: random high value for cost_change
+    def test_random_high_cost_change(self):
+        product = update_product(make_store(), "TAP-0001",
+                                 {"cost": 7654321})
+        self.assertEqual(7654321, product.cost)
+
 
 if __name__ == "__main__":
     unittest.main()

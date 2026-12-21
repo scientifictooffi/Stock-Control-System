@@ -1,0 +1,29 @@
+# ya148 coverage by technique, 2026-12-22, coverage.py --branch --source=stock_control/products
+
+package                                   tests coverage
+blackbox/equivalence_partitioning           129      98%
+blackbox/boundary_value_analysis            179      86%
+blackbox/category_partition                 158      93%
+blackbox/random_testing                      64      98%
+whitebox/statement_coverage                  75      97%
+whitebox/branch_coverage                    140      99%
+whitebox/path_coverage                      111      99%
+whitebox/condition_testing                  168      91%
+whitebox/loop_testing                       153      78%
+whitebox/mutation_testing                   104      87%
+whitebox/symbolic_execution                 157      99%
+whitebox/concolic_testing                   139      99%
+
+# all packages together:
+Name                                   Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------
+stock_control/products/__init__.py         0      0      0      0   100%
+stock_control/products/catalogue.py       89      0     62      0   100%
+stock_control/products/categories.py      84      0     58      0   100%
+stock_control/products/importer.py        27      0     10      0   100%
+stock_control/products/levels.py          17      0     10      0   100%
+stock_control/products/pricing.py         26      0     14      0   100%
+stock_control/products/search.py          40      0     32      0   100%
+stock_control/products/units.py           19      0     14      0   100%
+----------------------------------------------------------------------------------
+TOTAL                                    302      0    200      0   100%

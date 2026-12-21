@@ -89,6 +89,24 @@ class TestManageCategoryBoundaryValues(unittest.TestCase):
                               new_name="TOOLS")
         self.assertEqual("TOOLS", cat.name)
 
+    # Lecture 8: random low (1 character) name length
+    def test_random_low_name_length(self):
+        name = "Q"
+        cat = manage_category(make_store(), "add", name)
+        self.assertEqual(name, cat.name)
+
+    # Lecture 8: random mid-range (12 characters) name length
+    def test_random_mid_name_length(self):
+        name = "Garden hoses"
+        cat = manage_category(make_store(), "add", name)
+        self.assertEqual(name, cat.name)
+
+    # Lecture 8: random high (250 characters) name length
+    def test_random_high_name_length(self):
+        name = "A" * 250
+        cat = manage_category(make_store(), "add", name)
+        self.assertEqual(name, cat.name)
+
 
 if __name__ == "__main__":
     unittest.main()

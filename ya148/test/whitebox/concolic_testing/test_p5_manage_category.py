@@ -5,7 +5,8 @@ Tools: unittest, coverage.py; iterations in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.categories import manage_category
+from stock_control.products.categories import (
+    _ancestors, _find, _sibling_exists, manage_category)
 from stock_control.store import Store
 
 
@@ -111,6 +112,54 @@ class TestManageCategoryConcolic(unittest.TestCase):
     def test_iteration_19_negate_action_valid(self):
         with self.assertRaises(ValueError):
             manage_category(make_store(), "purge", "Tools")
+
+
+class TestFindConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_name_found(self):
+        self.assertEqual("Tools", _find(make_store(), "tools"))
+
+    def test_iteration_1_negate_key_equals_name(self):
+        self.assertIsNone(_find(make_store(), "Saws"))
+
+    def test_iteration_2_negate_categories_not_empty(self):
+        self.assertIsNone(_find(Store(), "tools"))
+
+
+class TestAncestorsConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_one_parent(self):
+        self.assertEqual(["Tools"], _ancestors(make_store(), "Drills"))
+
+    def test_iteration_1_negate_parent_is_not_none(self):
+        self.assertEqual([], _ancestors(make_store(), "Tools"))
+
+    def test_iteration_2_negate_current_is_not_none(self):
+        self.assertEqual([], _ancestors(make_store(), "Saws"))
+
+    def test_iteration_3_negate_current_is_not_none_after_one_pass(self):
+        store = make_store()
+        store.categories["Lost"] = Category("Lost", "Gone")
+        self.assertEqual(["Gone"], _ancestors(store, "Lost"))
+
+
+class TestSiblingExistsConcolic(unittest.TestCase):
+
+    def test_iteration_0_seed_sibling_found(self):
+        self.assertTrue(_sibling_exists(make_store(), "drills", "Tools"))
+
+    def test_iteration_1_negate_parent_equals(self):
+        self.assertFalse(_sibling_exists(make_store(), "drills", None))
+
+    def test_iteration_2_negate_name_equals(self):
+        self.assertFalse(_sibling_exists(make_store(), "Saws", "Tools"))
+
+    def test_iteration_3_negate_key_is_not_ignored(self):
+        self.assertFalse(_sibling_exists(make_store(), "drills", "Tools",
+                                         ignore="Drills"))
+
+    def test_iteration_4_negate_categories_not_empty(self):
+        self.assertFalse(_sibling_exists(Store(), "drills", "Tools"))
 
 
 if __name__ == "__main__":

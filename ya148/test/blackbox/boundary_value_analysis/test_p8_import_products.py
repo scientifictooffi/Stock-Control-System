@@ -108,3 +108,33 @@ class TestImportProductsBoundaries(unittest.TestCase):
         self.assertEqual(counts(0, 0, 1), load(text + "1,2,Hardware,B,N-1\n"))
         row = "1,2,Hardware,B,NEW-0001\n"
         self.assertEqual(counts(1, 0, 0), load(text + row))
+
+    # Lecture 8: random low value for price
+    def test_random_low_price(self):
+        self.assertEqual(counts(0, 0, 1),
+                         one_row(price="-57"))
+
+    # Lecture 8: random mid-range value for price
+    def test_random_mid_price(self):
+        self.assertEqual(counts(1, 0, 0),
+                         one_row(price="350"))
+
+    # Lecture 8: random high value for price
+    def test_random_high_price(self):
+        self.assertEqual(counts(1, 0, 0),
+                         one_row(price="7654321"))
+
+    # Lecture 8: random low value for quantity
+    def test_random_low_quantity(self):
+        self.assertEqual(counts(0, 0, 1),
+                         one_row(quantity="-57"))
+
+    # Lecture 8: random mid-range value for quantity
+    def test_random_mid_quantity(self):
+        self.assertEqual(counts(1, 0, 0),
+                         one_row(quantity="350"))
+
+    # Lecture 8: random high value for quantity
+    def test_random_high_quantity(self):
+        self.assertEqual(counts(1, 0, 0),
+                         one_row(quantity="7654321"))

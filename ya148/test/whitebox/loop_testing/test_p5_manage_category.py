@@ -113,5 +113,81 @@ class TestManageCategoryLoopTesting(unittest.TestCase):
             manage_category(store, "delete", "Plumbing")
 
 
+# no fixed upper bound in the code, n = 20 is the chosen loop size
+N = 20
+
+
+class TestManageCategoryLoopSizeN(unittest.TestCase):
+
+    def rename_products(self, count):
+        store = make_store()
+        for number in range(count - 1):
+            sku = f"DRL-{number + 2:04d}"
+            store.products[sku] = Product(sku, "Drill", "Drills", 1.0)
+        manage_category(store, "rename", "Drills", new_name="Bits")
+        drills = [p for p in store.products.values()
+                  if p.sku.startswith("DRL")]
+        self.assertEqual(count, len(drills))
+        self.assertTrue(all(p.category == "Bits" for p in drills))
+        self.assertEqual("Plumbing", store.products["PIP-0001"].category)
+
+    def rename_children(self, count):
+        store = make_store()
+        for number in range(count - 2):
+            store.categories[f"Sub {number}"] = Category(f"Sub {number}",
+                                                         "Tools")
+        manage_category(store, "rename", "Tools", new_name="Hardware")
+        self.assertEqual(count, sum(c.parent == "Hardware"
+                                    for c in store.categories.values()))
+        self.assertEqual(0, sum(c.parent == "Tools"
+                                for c in store.categories.values()))
+
+    def delete_with_products(self, count):
+        store = make_store()
+        for number in range(count - 2):
+            sku = f"PIP-{number + 2:04d}"
+            store.products[sku] = Product(sku, "Pipe", "Plumbing", 1.0)
+        self.assertEqual(count, len(store.products))
+        manage_category(store, "delete", "Hand tools")
+        self.assertNotIn("Hand tools", store.categories)
+        self.assertEqual(count, len(store.products))
+
+    def test_m_products_renamed(self):
+        self.rename_products(10)
+
+    def test_n_minus_one_products_renamed(self):
+        self.rename_products(N - 1)
+
+    def test_n_products_renamed(self):
+        self.rename_products(N)
+
+    def test_n_plus_one_products_renamed(self):
+        self.rename_products(N + 1)
+
+    def test_m_children_renamed(self):
+        self.rename_children(10)
+
+    def test_n_minus_one_children_renamed(self):
+        self.rename_children(N - 1)
+
+    def test_n_children_renamed(self):
+        self.rename_children(N)
+
+    def test_n_plus_one_children_renamed(self):
+        self.rename_children(N + 1)
+
+    def test_m_products_counted_on_delete(self):
+        self.delete_with_products(10)
+
+    def test_n_minus_one_products_counted_on_delete(self):
+        self.delete_with_products(N - 1)
+
+    def test_n_products_counted_on_delete(self):
+        self.delete_with_products(N)
+
+    def test_n_plus_one_products_counted_on_delete(self):
+        self.delete_with_products(N + 1)
+
+
 if __name__ == "__main__":
     unittest.main()

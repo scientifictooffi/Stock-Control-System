@@ -65,6 +65,41 @@ class TestAddProductBoundaryValues(unittest.TestCase):
         with self.assertRaises(ValueError):
             add_product(make_store(), "TAP-0001", "", "Plumbing", 5.0)
 
+    # Lecture 8: random low value for price
+    def test_random_low_price(self):
+        with self.assertRaises(ValueError):
+            add_product(make_store(), "TAP-0001", "Tap", "Plumbing", -57)
+
+    # Lecture 8: random mid-range value for price
+    def test_random_mid_price(self):
+        product = add_product(make_store(), "TAP-0001", "Tap",
+                              "Plumbing", 350)
+        self.assertEqual(350, product.price)
+
+    # Lecture 8: random high value for price
+    def test_random_high_price(self):
+        product = add_product(make_store(), "TAP-0001", "Tap",
+                              "Plumbing", 7654321)
+        self.assertEqual(7654321, product.price)
+
+    # Lecture 8: random low value for quantity
+    def test_random_low_quantity(self):
+        with self.assertRaises(ValueError):
+            add_product(make_store(), "TAP-0001", "Tap", "Plumbing",
+                        5.0, -57)
+
+    # Lecture 8: random mid-range value for quantity
+    def test_random_mid_quantity(self):
+        product = add_product(make_store(), "TAP-0001", "Tap",
+                              "Plumbing", 5.0, 350)
+        self.assertEqual(350, product.quantity)
+
+    # Lecture 8: random high value for quantity
+    def test_random_high_quantity(self):
+        product = add_product(make_store(), "TAP-0001", "Tap",
+                              "Plumbing", 5.0, 7654321)
+        self.assertEqual(7654321, product.quantity)
+
 
 if __name__ == "__main__":
     unittest.main()

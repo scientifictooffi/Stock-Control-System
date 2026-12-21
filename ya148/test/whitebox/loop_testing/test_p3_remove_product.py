@@ -177,3 +177,80 @@ class TestRemoveProductMovementsLoop(unittest.TestCase):
         store.movements.append(Movement("MX-LAST", "NEW-0001", "receive", 1,
                                         "Main", "2026-11-06"))
         self.assertEqual("archived", remove_product(store, "NEW-0001"))
+
+
+# no fixed upper bound in the code, n = 20 is the chosen loop size
+N = 20
+
+
+class TestRemoveProductLoopSizeN(unittest.TestCase):
+
+    def orders(self, count):
+        # count open orders, only the last one holds the product
+        store = make_store()
+        del store.purchase_orders["PO-1"]
+        other_orders(store, count - 1)
+        store.purchase_orders["PX-LAST"] = PurchaseOrder(
+            "PX-LAST", "SUP-1", [OrderLine("ORD-0001", 1, 1.0)], "sent")
+        self.assertEqual(count + 1, len(store.purchase_orders))
+        with self.assertRaises(ValueError):
+            remove_product(store, "ORD-0001")
+        self.assertIn("ORD-0001", store.products)
+
+    def lines(self, count):
+        store = make_store()
+        store.purchase_orders["PO-1"].lines = (
+            [OrderLine("OTH-0001", 1, 1.0) for _ in range(count - 1)]
+            + [OrderLine("ORD-0001", 1, 1.0)])
+        self.assertEqual(count, len(store.purchase_orders["PO-1"].lines))
+        with self.assertRaises(ValueError):
+            remove_product(store, "ORD-0001")
+        self.assertIn("ORD-0001", store.products)
+
+    def movements(self, count):
+        store = make_store()
+        for number in range(count - 1):
+            store.movements.append(Movement(f"MX-{number}", "PIP-0001",
+                                            "receive", 1, "Main",
+                                            "2026-11-05"))
+        store.movements.append(Movement("MX-LAST", "NEW-0001", "receive", 1,
+                                        "Main", "2026-11-06"))
+        self.assertEqual(count + 3, len(store.movements))
+        self.assertEqual("archived", remove_product(store, "NEW-0001"))
+        self.assertEqual("archived", store.products["NEW-0001"].status)
+
+    def test_m_orders(self):
+        self.orders(10)
+
+    def test_n_minus_one_orders(self):
+        self.orders(N - 1)
+
+    def test_n_orders(self):
+        self.orders(N)
+
+    def test_n_plus_one_orders(self):
+        self.orders(N + 1)
+
+    def test_m_lines(self):
+        self.lines(10)
+
+    def test_n_minus_one_lines(self):
+        self.lines(N - 1)
+
+    def test_n_lines(self):
+        self.lines(N)
+
+    def test_n_plus_one_lines(self):
+        self.lines(N + 1)
+
+    def test_m_movements(self):
+        self.movements(10)
+
+    def test_n_minus_one_movements(self):
+        self.movements(N - 1)
+
+    def test_n_movements(self):
+        self.movements(N)
+
+    def test_n_plus_one_movements(self):
+        self.movements(N + 1)

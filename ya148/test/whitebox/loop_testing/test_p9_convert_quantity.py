@@ -68,3 +68,44 @@ class TestConvertQuantityStoreSize(unittest.TestCase):
             self.assertEqual(boxes * 12, items)
             self.assertEqual(boxes, convert_quantity(
                 store, "BLT-0001", items, "each", "box"))
+
+
+# no fixed upper bound in the code, n = 20 is the chosen store size
+N = 20
+
+
+class TestConvertQuantityStoreSizeN(unittest.TestCase):
+
+    def convert_in_store_of(self, size):
+        store = Store()
+        for number in range(1, size + 1):
+            sku = f"ITM-{number:04d}"
+            store.products[sku] = Product(sku, "Item", "Hardware", 1.0,
+                                          0.5, 10, box_size=number)
+        last = f"ITM-{size:04d}"
+        self.assertEqual(size * 7, convert_quantity(store, last, 7,
+                                                    "box", "each"))
+        self.assertEqual(7, convert_quantity(store, last, size * 7,
+                                             "each", "box"))
+        self.assertEqual(size, len(store.products))
+
+    def test_m_products(self):
+        self.convert_in_store_of(10)
+
+    def test_n_minus_one_products(self):
+        self.convert_in_store_of(N - 1)
+
+    def test_n_products(self):
+        self.convert_in_store_of(N)
+
+    def test_n_plus_one_products(self):
+        self.convert_in_store_of(N + 1)
+
+    def test_n_products_missing_sku(self):
+        store = Store()
+        for number in range(1, N + 1):
+            sku = f"ITM-{number:04d}"
+            store.products[sku] = Product(sku, "Item", "Hardware", 1.0,
+                                          0.5, 10, box_size=number)
+        with self.assertRaises(ValueError):
+            convert_quantity(store, f"ITM-{N + 1:04d}", 1, "box", "each")

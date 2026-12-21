@@ -10,18 +10,18 @@ Parameters:
 
   Number of rows:
     none.
-    one.                         [property has rows]
-    many.                        [property has rows, many]
+    one.                         [property HasRows]
+    many.                        [property HasRows, Many]
 
   Row:
-    valid.                       [if has rows]
-    rejected by the P1 checks.   [if has rows]
+    valid.                       [if HasRows]
+    rejected by the P1 checks.   [if HasRows]
 
   Duplicate:
-    no duplicate.                [if has rows]
-    sku already in the store.    [if has rows]
-    sku twice in the file.       [if many]
+    no duplicate.                [if HasRows]
+    sku already in the store.    [if HasRows]
+    sku twice in the file.       [if Many]
 
   Cost column:
-    not in the file.             [if has rows]
-    in the file.                 [if has rows]
+    not in the file.             [if HasRows]
+    in the file.                 [if HasRows]

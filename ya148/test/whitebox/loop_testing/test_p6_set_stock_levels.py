@@ -50,3 +50,40 @@ class TestSetStockLevelsStoreSize(unittest.TestCase):
             store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
         with self.assertRaises(ValueError):
             set_stock_levels(store, "EXT-0050", 1, 30, 10)
+
+
+# no fixed upper bound in the code, n = 20 is the chosen store size
+N = 20
+
+
+class TestSetStockLevelsStoreSizeN(unittest.TestCase):
+
+    def set_in_store_of(self, size):
+        store = Store()
+        for number in range(size):
+            sku = f"EXT-{number:04d}"
+            store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
+        set_stock_levels(store, f"EXT-{size - 1:04d}", 1, 30, 10)
+        changed = [p.sku for p in store.products.values() if p.max_level]
+        self.assertEqual([f"EXT-{size - 1:04d}"], changed)
+        self.assertEqual(size, len(store.products))
+
+    def test_m_products(self):
+        self.set_in_store_of(10)
+
+    def test_n_minus_one_products(self):
+        self.set_in_store_of(N - 1)
+
+    def test_n_products(self):
+        self.set_in_store_of(N)
+
+    def test_n_plus_one_products(self):
+        self.set_in_store_of(N + 1)
+
+    def test_n_products_missing_sku(self):
+        store = Store()
+        for number in range(N):
+            sku = f"EXT-{number:04d}"
+            store.products[sku] = Product(sku, "Extra", "Misc", 1.0, 0.5, 9)
+        with self.assertRaises(ValueError):
+            set_stock_levels(store, f"EXT-{N:04d}", 1, 30, 10)

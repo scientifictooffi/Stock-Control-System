@@ -6,7 +6,8 @@ Tools: unittest, coverage.py; tree and path conditions in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.categories import manage_category
+from stock_control.products.categories import (
+    _ancestors, _find, _sibling_exists, manage_category)
 from stock_control.store import Store
 
 
@@ -114,6 +115,69 @@ class TestManageCategorySymbolicExecution(unittest.TestCase):
         store = make_store()
         manage_category(store, "delete", "Hand tools")
         self.assertNotIn("Hand tools", store.categories)
+
+
+class TestFindSymbolic(unittest.TestCase):
+
+    def test_leaf_1_no_categories(self):
+        # PC: CATEGORIES is empty
+        self.assertIsNone(_find(Store(), "Tools"))
+
+    def test_leaf_2_key_matches_ignoring_case(self):
+        # PC: CATEGORIES[0].lower() == NAME.lower()
+        self.assertEqual("Tools", _find(make_store(), "tOOLS"))
+
+    def test_leaf_3_key_does_not_match(self):
+        # PC: CATEGORIES non-empty and no key.lower() == NAME.lower()
+        self.assertIsNone(_find(make_store(), "Saws"))
+
+
+class TestAncestorsSymbolic(unittest.TestCase):
+
+    def test_leaf_1_name_not_a_category(self):
+        # PC: CATEGORIES.get(NAME) is None
+        self.assertEqual([], _ancestors(make_store(), "Saws"))
+
+    def test_leaf_2_top_level_category(self):
+        # PC: CATEGORIES.get(NAME) exists and its parent is None
+        self.assertEqual([], _ancestors(make_store(), "Tools"))
+
+    def test_leaf_3_one_parent_then_top_level(self):
+        # PC: parent(NAME) = P and P exists with parent None
+        # (one pass of the loop, stops when current.parent is None)
+        self.assertEqual(["Tools"], _ancestors(make_store(), "Drills"))
+
+    def test_leaf_4_parent_missing_from_categories(self):
+        # PC: parent(NAME) = P and P not in CATEGORIES
+        # (one pass of the loop, stops when current is None)
+        store = make_store()
+        store.categories["Lost"] = Category("Lost", "Gone")
+        self.assertEqual(["Gone"], _ancestors(store, "Lost"))
+
+
+class TestSiblingExistsSymbolic(unittest.TestCase):
+
+    def test_leaf_1_no_categories(self):
+        # PC: CATEGORIES is empty
+        self.assertFalse(_sibling_exists(Store(), "Saws", "Tools"))
+
+    def test_leaf_2_key_is_ignored(self):
+        # PC: CATEGORIES[0] == IGNORE
+        self.assertFalse(_sibling_exists(make_store(), "Drills", "Tools",
+                                         ignore="Drills"))
+
+    def test_leaf_3_name_differs(self):
+        # PC: key != IGNORE and key.lower() != NAME.lower()
+        self.assertFalse(_sibling_exists(make_store(), "Saws", "Tools"))
+
+    def test_leaf_4_name_same_parent_differs(self):
+        # PC: key.lower() == NAME.lower() and parent != PARENT
+        self.assertFalse(_sibling_exists(make_store(), "drills", None))
+
+    def test_leaf_5_name_and_parent_match(self):
+        # PC: key != IGNORE and key.lower() == NAME.lower() and
+        #     parent == PARENT
+        self.assertTrue(_sibling_exists(make_store(), "drills", "Tools"))
 
 
 if __name__ == "__main__":

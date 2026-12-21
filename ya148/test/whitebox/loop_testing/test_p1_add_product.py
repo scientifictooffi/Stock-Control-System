@@ -78,3 +78,36 @@ class TestAddProductStoreSize(unittest.TestCase):
         with self.assertRaises(ValueError):
             add_product(store, "TAP-0001", "Tap", "Zoo", 1.0)
         self.assertEqual(51, len(store.products))
+
+
+# no fixed upper bound in the code, n = 20 is the chosen store size
+N = 20
+
+
+class TestAddProductStoreSizeN(unittest.TestCase):
+
+    def add_to_store_of(self, size):
+        store = make_store()
+        fill(store, size - 1)
+        add_product(store, "TAP-0001", "Tap", "Plumbing", 1.0)
+        self.assertEqual(size + 1, len(store.products))
+        self.assertEqual("Tap", store.products["TAP-0001"].name)
+
+    def test_m_products(self):
+        self.add_to_store_of(10)
+
+    def test_n_minus_one_products(self):
+        self.add_to_store_of(N - 1)
+
+    def test_n_products(self):
+        self.add_to_store_of(N)
+
+    def test_n_plus_one_products(self):
+        self.add_to_store_of(N + 1)
+
+    def test_n_products_duplicate_sku(self):
+        store = make_store()
+        fill(store, N - 1)
+        with self.assertRaises(ValueError):
+            add_product(store, f"EXT-{N - 2:04d}", "Tap", "Plumbing", 1.0)
+        self.assertEqual(N, len(store.products))

@@ -40,3 +40,37 @@ Iteration 4: negate D4 (status open)    => SKU="DON-0001"  -> "deleted"
 Iteration 5: negate D1 (SKU in PRODUCTS)=> SKU="NOP-0000"  -> raise
 After iteration 5 every branch of D1..D5 has been taken both ways.
 ```
+
+## Helper: _is_on_open_order
+
+```
+Symbolic inputs: SKU; store state: ORDERS (status, lines).
+
+_is_on_open_order(SKU)  (loop over ORDERS, unrolled once)
+  D1: ORDERS is empty
+   |-T-> leaf L1: return False
+   `-F-> D2: ORDERS[0].status in CLOSED
+          |-T-> leaf L2: skip, loop ends, return False
+          `-F-> D3: any(line.sku == SKU for the lines)
+                 |-T-> leaf L3: return True
+                 `-F-> leaf L4: loop ends, return False
+
+CLOSED = ("received", "cancelled", "closed").
+
+Path conditions (PC) and one solution per leaf:
+  L1: ORDERS empty                                   SKU="ORD-0001" -> False
+  L2: ORDERS[0].status in CLOSED                     SKU="DON-0001" -> False
+  L3: status not in CLOSED & a line has SKU          SKU="ORD-0001" -> True
+  L4: status not in CLOSED & no line has SKU         SKU="NEW-0001" -> False
+```
+
+Concolic run:
+
+```
+Iteration 0 (seed): SKU="ORD-0001", PO-1 "sent" with that line -> True
+  observed PC: !D1 & !D2 & D3
+Iteration 1: negate D3 (line.sku == SKU) => SKU="NEW-0001"  -> False
+Iteration 2: negate D2 (status open)     => SKU="DON-0001"  -> False
+Iteration 3: negate !D1 (orders exist)   => no orders       -> False
+Every decision has been taken both ways (4 leaves, 4 inputs).
+```

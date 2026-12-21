@@ -3,8 +3,10 @@ import re
 from stock_control.models import Product
 from stock_control.store import Store
 
-# re.compile once at import, then pattern.match() checks the SKU format:
-# https://docs.python.org/3/library/re.html#re.compile
+# re.compile once at import, then pattern.fullmatch() checks the SKU
+# format; "$" alone would still accept "ABC-0001\n" (found by symbolic
+# execution of _is_valid_sku):
+# https://docs.python.org/3/library/re.html#re.Pattern.fullmatch
 # str.strip() removes the spaces around a typed name:
 # https://docs.python.org/3/library/stdtypes.html#str.strip
 # setattr() updates a dataclass field by its name:
@@ -17,7 +19,7 @@ CLOSED_ORDER_STATUSES = ("received", "cancelled", "closed")
 def _is_valid_sku(sku):
     if not isinstance(sku, str):
         return False
-    return SKU_PATTERN.match(sku) is not None
+    return SKU_PATTERN.fullmatch(sku) is not None
 
 
 def _has_stock_history(store, sku):

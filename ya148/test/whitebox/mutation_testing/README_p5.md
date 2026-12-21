@@ -1,16 +1,16 @@
 # Mutation testing for P5 manage_category (Lecture 10 and 11)
 
-Same idea as in README.md: change the code a little (a mutant), rerun the
+Same idea as in README_p7.md: change the code a little (a mutant), rerun the
 tests, a failing test kills the mutant. Mutation score = killed mutants /
 total mutants.
 
-Tool (not installed in the project venv, use a separate one):
+Tools: hand-made mutants (one `sed` change at a time, Lecture 10 operators:
+relational, arithmetic, logical, constant and statement deletion) checked
+with the unittest run below, plus Pynguin from Lab 9/10 with
+`--assertion_generation MUTATION_ANALYSIS` (see the "Pynguin" section at
+the end). Mutation score follows Lecture 10: killed / (total - equivalent).
 
-    python3 -m venv /tmp/mut && /tmp/mut/bin/pip install mutmut
-    # mutmut 2.x, run from the project root
-    /tmp/mut/bin/mutmut run --paths-to-mutate stock_control/products/categories.py \
-        --runner "python -m unittest discover -s ya148/test -t . -p test_p5*"
-    /tmp/mut/bin/mutmut results
+    python3 -m unittest discover -s ya148/test -t . -p "test_p5*"
 
 Expected result: all 12 mutants are killed. On the first run 3 survived
 (see below), two tests were added and the three were run again.
@@ -58,3 +58,19 @@ Also tried, not in the table: changing `current = store.categories.get(
 current.parent)` to `get(current.name)` in `_ancestors` makes the loop
 never end, so the test run hit my 20 second timeout. A hang is treated as
 killed, but it is not a clean failure.
+
+## Pynguin (Lab 9/10, `--assertion_generation MUTATION_ANALYSIS`)
+
+    PYNGUIN_DANGER_AWARE=1 PYTHONHASHSEED=0 pynguin --project-path . \
+        --output-path pynguin-out/mut/categories \
+        --module-name stock_control.products.categories --algorithm RANDOM \
+        --seed 0 --assertion-generation MUTATION_ANALYSIS \
+        --maximum-iterations 30 -v
+
+Pynguin 0.48 made 116 mutants of `categories.py` and generated 30 tests; its own
+assertions killed 11 of them (score 9.5%). The score is low for
+the same reason as the Pynguin random tests: without type hints it cannot
+build a `Store`, so most generated calls stop at the first attribute
+access. The hand-made mutants above are the real check, the Pynguin run
+is kept as the tool evidence (raw output in pynguin-out/ is not
+committed).

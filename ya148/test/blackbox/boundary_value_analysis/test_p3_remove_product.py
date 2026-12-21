@@ -88,6 +88,24 @@ class TestRemoveProductBoundaryValues(unittest.TestCase):
         with self.assertRaises(ValueError):
             remove_product(Store(), "NEW-0001")
 
+    # Lecture 8: random low value for quantity
+    def test_random_low_quantity(self):
+        store = make_store()
+        store.products["NEW-0001"].quantity = -57
+        self.assertEqual("archived", remove_product(store, "NEW-0001"))
+
+    # Lecture 8: random mid-range value for quantity
+    def test_random_mid_quantity(self):
+        store = make_store()
+        store.products["NEW-0001"].quantity = 350
+        self.assertEqual("archived", remove_product(store, "NEW-0001"))
+
+    # Lecture 8: random high value for quantity
+    def test_random_high_quantity(self):
+        store = make_store()
+        store.products["NEW-0001"].quantity = 7654321
+        self.assertEqual("archived", remove_product(store, "NEW-0001"))
+
 
 if __name__ == "__main__":
     unittest.main()

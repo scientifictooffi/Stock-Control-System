@@ -6,6 +6,181 @@
       and Oregon State University, 2001
 ----------------------------------------
 
-The property 'has rows' is not defined.
-Quitting
+Test Case 1  		<error>
+   File :  file does not exist
+
+
+Test Case 2  		<error>
+   File :  wrong headings
+
+
+Test Case 3  		(Key = 1.1.0.0.0.)
+   File           :  right headings
+   Number of rows :  none
+   Row            :  <n/a>
+   Duplicate      :  <n/a>
+   Cost column    :  <n/a>
+
+
+Test Case 4  		(Key = 1.2.1.1.1.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  valid
+   Duplicate      :  no duplicate
+   Cost column    :  not in the file
+
+
+Test Case 5  		(Key = 1.2.1.1.2.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  valid
+   Duplicate      :  no duplicate
+   Cost column    :  in the file
+
+
+Test Case 6  		(Key = 1.2.1.2.1.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  valid
+   Duplicate      :  sku already in the store
+   Cost column    :  not in the file
+
+
+Test Case 7  		(Key = 1.2.1.2.2.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  valid
+   Duplicate      :  sku already in the store
+   Cost column    :  in the file
+
+
+Test Case 8  		(Key = 1.2.2.1.1.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  rejected by the P1 checks
+   Duplicate      :  no duplicate
+   Cost column    :  not in the file
+
+
+Test Case 9  		(Key = 1.2.2.1.2.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  rejected by the P1 checks
+   Duplicate      :  no duplicate
+   Cost column    :  in the file
+
+
+Test Case 10 		(Key = 1.2.2.2.1.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku already in the store
+   Cost column    :  not in the file
+
+
+Test Case 11 		(Key = 1.2.2.2.2.)
+   File           :  right headings
+   Number of rows :  one
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku already in the store
+   Cost column    :  in the file
+
+
+Test Case 12 		(Key = 1.3.1.1.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  no duplicate
+   Cost column    :  not in the file
+
+
+Test Case 13 		(Key = 1.3.1.1.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  no duplicate
+   Cost column    :  in the file
+
+
+Test Case 14 		(Key = 1.3.1.2.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  sku already in the store
+   Cost column    :  not in the file
+
+
+Test Case 15 		(Key = 1.3.1.2.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  sku already in the store
+   Cost column    :  in the file
+
+
+Test Case 16 		(Key = 1.3.1.3.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  sku twice in the file
+   Cost column    :  not in the file
+
+
+Test Case 17 		(Key = 1.3.1.3.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  valid
+   Duplicate      :  sku twice in the file
+   Cost column    :  in the file
+
+
+Test Case 18 		(Key = 1.3.2.1.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  no duplicate
+   Cost column    :  not in the file
+
+
+Test Case 19 		(Key = 1.3.2.1.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  no duplicate
+   Cost column    :  in the file
+
+
+Test Case 20 		(Key = 1.3.2.2.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku already in the store
+   Cost column    :  not in the file
+
+
+Test Case 21 		(Key = 1.3.2.2.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku already in the store
+   Cost column    :  in the file
+
+
+Test Case 22 		(Key = 1.3.2.3.1.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku twice in the file
+   Cost column    :  not in the file
+
+
+Test Case 23 		(Key = 1.3.2.3.2.)
+   File           :  right headings
+   Number of rows :  many
+   Row            :  rejected by the P1 checks
+   Duplicate      :  sku twice in the file
+   Cost column    :  in the file
+
+
+	23 test frames generated and written to the standard output
 

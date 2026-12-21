@@ -5,7 +5,8 @@ Tools: unittest, coverage.py; tree and path conditions in docs/research.
 import unittest
 
 from stock_control.models import Category, Product
-from stock_control.products.catalogue import add_product
+from stock_control.products.catalogue import (_is_valid_sku,
+                                              add_product)
 from stock_control.store import Store
 
 
@@ -46,6 +47,21 @@ class TestAddProductSymbolicExecution(unittest.TestCase):
         store = make_store()
         product = add_product(store, "TAP-0001", "Tap", "Plumbing", 2.0, 1)
         self.assertIs(product, store.products["TAP-0001"])
+
+
+class TestIsValidSkuSymbolic(unittest.TestCase):
+
+    def test_leaf_1_not_a_string(self):
+        # PC: not isinstance(SKU, str)
+        self.assertFalse(_is_valid_sku(12345))
+
+    def test_leaf_2_pattern_does_not_match(self):
+        # PC: isinstance(SKU, str) and not pattern.match(SKU)
+        self.assertFalse(_is_valid_sku("abc-0001"))
+
+    def test_leaf_3_pattern_matches(self):
+        # PC: isinstance(SKU, str) and pattern.match(SKU)
+        self.assertTrue(_is_valid_sku("ABC-0001"))
 
 
 if __name__ == "__main__":
