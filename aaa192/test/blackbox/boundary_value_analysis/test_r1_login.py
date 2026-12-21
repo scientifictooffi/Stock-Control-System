@@ -1,10 +1,12 @@
 """R1 login - black-box: boundary value analysis (BVA).
 
 The boundary is the number of wrong tries before the lock (limit = 3).
-Values tested: 0, 1, 2 (just below), 3 (on the limit), 4 (just above).
+Values tested: 0, 1, 2 (just below), 3 (on the limit), 4 (just above),
+and a random high value above the limit. There is no value below 0 tries.
 
 Tools: unittest, coverage.py.
 """
+import random
 import unittest
 
 from aaa192.test.r1_fixtures import make_store
@@ -62,6 +64,14 @@ class TestLoginBoundaryValues(unittest.TestCase):
         wrong_tries(store, 2)
         login(store, "sam", "pass123")
         self.assertEqual(0, store.users["sam"].failed_logins)
+
+    # BVA: random high value (5 to 30 wrong tries), expected locked True, 3
+    def test_random_high_wrong_tries_stays_locked(self):
+        count = random.Random(1).randint(5, 30)
+        store = make_store()
+        wrong_tries(store, count)
+        self.assertTrue(store.users["sam"].locked)
+        self.assertEqual(3, store.users["sam"].failed_logins)
 
 
 if __name__ == "__main__":

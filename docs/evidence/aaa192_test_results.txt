@@ -1,4 +1,4 @@
-# aaa192 test run, 2026-12-21 21:55, Python 3.14.6, Windows
+# aaa192 test run, 2026-12-21 23:20, Python 3.14.6, Windows
 # command: .venv\Scripts\python.exe -m unittest discover -s aaa192/test -t . -v
 
 test_0_wrong_tries_can_log_in (aaa192.test.blackbox.boundary_value_analysis.test_r1_login.TestLoginBoundaryValues.test_0_wrong_tries_can_log_in) ... ok
@@ -7,9 +7,13 @@ test_2_wrong_tries_still_can_log_in (aaa192.test.blackbox.boundary_value_analysi
 test_3_wrong_tries_locks_account (aaa192.test.blackbox.boundary_value_analysis.test_r1_login.TestLoginBoundaryValues.test_3_wrong_tries_locks_account) ... ok
 test_4_wrong_tries_stays_locked_and_count_stops (aaa192.test.blackbox.boundary_value_analysis.test_r1_login.TestLoginBoundaryValues.test_4_wrong_tries_stays_locked_and_count_stops) ... ok
 test_correct_password_resets_count_to_0 (aaa192.test.blackbox.boundary_value_analysis.test_r1_login.TestLoginBoundaryValues.test_correct_password_resets_count_to_0) ... ok
+test_random_high_wrong_tries_stays_locked (aaa192.test.blackbox.boundary_value_analysis.test_r1_login.TestLoginBoundaryValues.test_random_high_wrong_tries_stays_locked) ... ok
 test_long_password_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_long_password_accepted) ... ok
 test_password_length_0_refused (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_password_length_0_refused) ... ok
 test_password_length_1_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_password_length_1_accepted) ... ok
+test_random_high_password_length_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_random_high_password_length_accepted) ... ok
+test_random_mid_password_length_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_random_mid_password_length_accepted) ... ok
+test_random_mid_salt_length_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_random_mid_salt_length_accepted) ... ok
 test_salt_0_hex_digits_refused (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_salt_0_hex_digits_refused) ... ok
 test_salt_1_hex_digit_refused (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_salt_1_hex_digit_refused) ... ok
 test_salt_2_hex_digits_accepted (aaa192.test.blackbox.boundary_value_analysis.test_r1_passwords.TestHashPasswordBoundaries.test_salt_2_hex_digits_accepted) ... ok
@@ -24,6 +28,9 @@ test_empty_action_refused (aaa192.test.blackbox.boundary_value_analysis.test_r2_
 test_empty_username_refused (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_empty_username_refused) ... ok
 test_manager_first_action_outside_set (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_manager_first_action_outside_set) ... ok
 test_manager_last_allowed_action (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_manager_last_allowed_action) ... ok
+test_random_action_inside_clerk_set (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_random_action_inside_clerk_set) ... ok
+test_random_action_inside_manager_set (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_random_action_inside_manager_set) ... ok
+test_random_action_outside_clerk_set (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_random_action_outside_clerk_set) ... ok
 test_wrong_case_action_refused (aaa192.test.blackbox.boundary_value_analysis.test_r2_check_permission.TestCheckPermissionBoundaryValues.test_wrong_case_action_refused) ... ok
 test_at_maximum_is_in_stock (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_at_maximum_is_in_stock) ... ok
 test_at_minimum_is_in_stock (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_at_minimum_is_in_stock) ... ok
@@ -33,29 +40,49 @@ test_minimum_zero_quantity_one_in_stock (aaa192.test.blackbox.boundary_value_ana
 test_no_maximum_never_overstocked (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_no_maximum_never_overstocked) ... ok
 test_quantity_one_is_low (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_quantity_one_is_low) ... ok
 test_quantity_zero_is_out (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_quantity_zero_is_out) ... ok
+test_random_high_quantity_is_overstocked (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_random_high_quantity_is_overstocked) ... ok
+test_random_low_quantity_is_low (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_random_low_quantity_is_low) ... ok
+test_random_mid_quantity_is_in_stock (aaa192.test.blackbox.boundary_value_analysis.test_r3_stock_level_report.TestStockLevelReportBoundaryValues.test_random_mid_quantity_is_in_stock) ... ok
 test_no_products (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_no_products) ... ok
 test_one_and_two_products (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_one_and_two_products) ... ok
+test_random_high_stock (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_random_high_stock) ... ok
+test_random_low_stock (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_random_low_stock) ... ok
+test_random_mid_stock (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_random_mid_stock) ... ok
 test_stock_1 (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_stock_1) ... ok
 test_stock_minus_1_and_0 (aaa192.test.blackbox.boundary_value_analysis.test_r4_value_inventory.TestValueInventoryBoundaryValues.test_stock_minus_1_and_0) ... ok
 test_a_limit_on_the_line (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_a_limit_on_the_line) ... ok
 test_limits_add_up_to_100 (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_limits_add_up_to_100) ... ok
+test_random_high_limit (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_random_high_limit) ... ok
+test_random_low_limit (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_random_low_limit) ... ok
+test_random_mid_limit (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_random_mid_limit) ... ok
 test_sales_zero_and_one (aaa192.test.blackbox.boundary_value_analysis.test_r5_abc_classify.TestAbcClassifyBoundaryValues.test_sales_zero_and_one) ... ok
 test_one_day_period (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_one_day_period) ... ok
+test_random_high_period_after_the_sale (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_random_high_period_after_the_sale) ... ok
+test_random_low_period_before_the_sale (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_random_low_period_before_the_sale) ... ok
+test_random_mid_period_around_the_sale (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_random_mid_period_around_the_sale) ... ok
 test_sale_on_end_date (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_sale_on_end_date) ... ok
 test_sale_on_start_date (aaa192.test.blackbox.boundary_value_analysis.test_r6_turnover_ratio.TestTurnoverRatioBoundaryValues.test_sale_on_start_date) ... ok
 test_limits_one_and_zero (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_limits_one_and_zero) ... ok
+test_random_high_sale_older_than_90_days (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_random_high_sale_older_than_90_days) ... ok
+test_random_low_sale_after_today (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_random_low_sale_after_today) ... ok
+test_random_mid_sale_inside_90_days (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_random_mid_sale_inside_90_days) ... ok
 test_sale_89_and_90_days_ago (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_sale_89_and_90_days_ago) ... ok
 test_sales_on_the_threshold (aaa192.test.blackbox.boundary_value_analysis.test_r7_slow_moving_report.TestSlowMovingBoundaryValues.test_sales_on_the_threshold) ... ok
 test_empty_and_one_entry (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_empty_and_one_entry) ... ok
 test_entry_on_end_date (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_entry_on_end_date) ... ok
 test_entry_on_start_date (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_entry_on_start_date) ... ok
 test_one_day_period (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_one_day_period) ... ok
+test_random_high_period_after_last_entry (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_random_high_period_after_last_entry) ... ok
+test_random_low_period_before_first_entry (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_random_low_period_before_first_entry) ... ok
+test_random_mid_period_around_one_entry (aaa192.test.blackbox.boundary_value_analysis.test_r8_audit_log.TestAuditLogBoundaryValues.test_random_mid_period_around_one_entry) ... ok
 test_empty_file_0_bytes_loads_backup (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_empty_file_0_bytes_loads_backup) ... ok
 test_json_list_instead_of_object_fails (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_json_list_instead_of_object_fails) ... ok
 test_one_character_short_loads_backup (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_one_character_short_loads_backup) ... ok
 test_one_save_no_backup_yet (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_one_save_no_backup_yet) ... ok
 test_order_lines_0_1_2 (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_order_lines_0_1_2) ... ok
 test_products_0_1_2 (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_products_0_1_2) ... ok
+test_random_high_number_of_products (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_random_high_number_of_products) ... ok
+test_random_mid_number_of_products (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_random_mid_number_of_products) ... ok
 test_smallest_saved_data_2_bytes (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_smallest_saved_data_2_bytes) ... ok
 test_two_saves_first_is_backup (aaa192.test.blackbox.boundary_value_analysis.test_r9_save_load.TestSaveLoadBoundaryValues.test_two_saves_first_is_backup) ... ok
 test_frame_1 (aaa192.test.blackbox.category_partition.test_r1_login.TestLoginCategoryPartition.test_frame_1) ... ok
@@ -609,23 +636,33 @@ test_products_loop (aaa192.test.whitebox.loop_testing.test_r3_stock_level_report
 test_products_loop_sorted (aaa192.test.whitebox.loop_testing.test_r3_stock_level_report.TestStockLevelReportLoopTesting.test_products_loop_sorted) ... ok
 test_warehouse_loop (aaa192.test.whitebox.loop_testing.test_r3_stock_level_report.TestStockLevelReportLoopTesting.test_warehouse_loop) ... ok
 test_average_loop (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_average_loop) ... ok
+test_average_loop_two_passes (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_average_loop_two_passes) ... ok
 test_fifo_loop (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_fifo_loop) ... ok
+test_fifo_loop_two_passes (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_fifo_loop_two_passes) ... ok
 test_products_loop (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_products_loop) ... ok
+test_products_loop_two_passes (aaa192.test.whitebox.loop_testing.test_r4_value_inventory.TestValueInventoryLoopTesting.test_products_loop_two_passes) ... ok
 test_many_products (aaa192.test.whitebox.loop_testing.test_r5_abc_classify.TestAbcClassifyLoopTesting.test_many_products) ... ok
 test_no_products (aaa192.test.whitebox.loop_testing.test_r5_abc_classify.TestAbcClassifyLoopTesting.test_no_products) ... ok
 test_one_product (aaa192.test.whitebox.loop_testing.test_r5_abc_classify.TestAbcClassifyLoopTesting.test_one_product) ... ok
+test_two_products (aaa192.test.whitebox.loop_testing.test_r5_abc_classify.TestAbcClassifyLoopTesting.test_two_products) ... ok
+test_five_movements (aaa192.test.whitebox.loop_testing.test_r6_turnover_ratio.TestTurnoverRatioLoopTesting.test_five_movements) ... ok
 test_many_movements (aaa192.test.whitebox.loop_testing.test_r6_turnover_ratio.TestTurnoverRatioLoopTesting.test_many_movements) ... ok
 test_no_movements (aaa192.test.whitebox.loop_testing.test_r6_turnover_ratio.TestTurnoverRatioLoopTesting.test_no_movements) ... ok
 test_one_movement (aaa192.test.whitebox.loop_testing.test_r6_turnover_ratio.TestTurnoverRatioLoopTesting.test_one_movement) ... ok
+test_two_movements (aaa192.test.whitebox.loop_testing.test_r6_turnover_ratio.TestTurnoverRatioLoopTesting.test_two_movements) ... ok
 test_many_products_and_sales (aaa192.test.whitebox.loop_testing.test_r7_slow_moving_report.TestSlowMovingLoopTesting.test_many_products_and_sales) ... ok
 test_no_products_or_sales (aaa192.test.whitebox.loop_testing.test_r7_slow_moving_report.TestSlowMovingLoopTesting.test_no_products_or_sales) ... ok
 test_one_sale (aaa192.test.whitebox.loop_testing.test_r7_slow_moving_report.TestSlowMovingLoopTesting.test_one_sale) ... ok
+test_two_products_and_two_sales (aaa192.test.whitebox.loop_testing.test_r7_slow_moving_report.TestSlowMovingLoopTesting.test_two_products_and_two_sales) ... ok
 test_many_entries (aaa192.test.whitebox.loop_testing.test_r8_audit_log.TestAuditLogLoopTesting.test_many_entries) ... ok
 test_no_entries (aaa192.test.whitebox.loop_testing.test_r8_audit_log.TestAuditLogLoopTesting.test_no_entries) ... ok
 test_one_entry (aaa192.test.whitebox.loop_testing.test_r8_audit_log.TestAuditLogLoopTesting.test_one_entry) ... ok
+test_two_entries (aaa192.test.whitebox.loop_testing.test_r8_audit_log.TestAuditLogLoopTesting.test_two_entries) ... ok
 test_items_many_iterations (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_items_many_iterations) ... ok
 test_items_one_iteration (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_items_one_iteration) ... ok
+test_items_two_iterations (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_items_two_iterations) ... ok
 test_items_zero_iterations (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_items_zero_iterations) ... ok
+test_order_lines_two_passes (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_order_lines_two_passes) ... ok
 test_order_lines_zero_one_many (aaa192.test.whitebox.loop_testing.test_r9_save_load.TestSaveLoadLoopTesting.test_order_lines_zero_one_many) ... ok
 test_count_reset (aaa192.test.whitebox.mutation_testing.test_r1_login.TestLoginMutationTesting.test_count_reset) ... ok
 test_inactive_user (aaa192.test.whitebox.mutation_testing.test_r1_login.TestLoginMutationTesting.test_inactive_user) ... ok
@@ -980,20 +1017,20 @@ test_leaf_s2 (aaa192.test.whitebox.symbolic_execution.test_r9_save_load.TestSave
 test_leaf_s3 (aaa192.test.whitebox.symbolic_execution.test_r9_save_load.TestSaveLoadSymbolicExecution.test_leaf_s3) ... ok
 
 ----------------------------------------------------------------------
-Ran 977 tests in 5.867s
+Ran 1014 tests in 6.433s
 
 OK
 
 # per technique package:
 blackbox/equivalence_partitioning: Ran 72 tests OK
-blackbox/boundary_value_analysis: Ran 57 tests OK
+blackbox/boundary_value_analysis: Ran 84 tests OK
 blackbox/category_partition: Ran 111 tests OK
 blackbox/random_testing: Ran 122 tests OK
 whitebox/statement_coverage: Ran 44 tests OK
 whitebox/branch_coverage: Ran 65 tests OK
 whitebox/path_coverage: Ran 72 tests OK
 whitebox/condition_testing: Ran 79 tests OK
-whitebox/loop_testing: Ran 23 tests OK
+whitebox/loop_testing: Ran 33 tests OK
 whitebox/mutation_testing: Ran 128 tests OK
 whitebox/symbolic_execution: Ran 107 tests OK
 whitebox/concolic_testing: Ran 97 tests OK

@@ -3,9 +3,12 @@
 The boundaries are the edges of each status: quantity 0 and 1, just
 below / at the minimum, at / just above the maximum, and a maximum of 0
 (no maximum set). Levels used: min_level 5, max_level 50.
+Random values: one below the minimum, one mid-range, one above the
+maximum.
 
 Tools: unittest, coverage.py.
 """
+import random
 import unittest
 
 from aaa192.test.r3_fixtures import make_product
@@ -55,6 +58,21 @@ class TestStockLevelReportBoundaryValues(unittest.TestCase):
     # BVA: minimum zero quantity one in stock, expected "in stock"
     def test_minimum_zero_quantity_one_in_stock(self):
         self.assertEqual("in stock", status_for(1, min_level=0))
+
+    # BVA: random low value below the minimum (2 to 3), expected "low"
+    def test_random_low_quantity_is_low(self):
+        self.assertEqual("low", status_for(random.Random(1).randint(2, 3)))
+
+    # BVA: random mid-range value (6 to 49), expected "in stock"
+    def test_random_mid_quantity_is_in_stock(self):
+        self.assertEqual("in stock",
+                         status_for(random.Random(2).randint(6, 49)))
+
+    # BVA: random high value above the maximum (52 to 1000), expected
+    # "overstocked"
+    def test_random_high_quantity_is_overstocked(self):
+        self.assertEqual("overstocked",
+                         status_for(random.Random(3).randint(52, 1000)))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 The loops in storage.py go over the items of each collection (saving
 and loading) and over the lines of a purchase order (_build). Each loop
-is run zero times, once and many times. The loop over COLLECTIONS
+is run zero times, once, twice and many times. The loop over COLLECTIONS
 always runs 12 times, once for each collection.
 """
 import unittest
@@ -55,6 +55,23 @@ class TestSaveLoadLoopTesting(FileTestCase):
                     "PO0001", "SUP001", lines)
                 loaded = self.round_trip(store)
                 self.assertEqual(lines, loaded.purchase_orders["PO0001"].lines)
+
+    # Two iterations: two products and two movements
+    def test_items_two_iterations(self):
+        store = store_with_many_items()
+        del store.products["TLS-0003"]
+        store.movements.pop()
+        self.assertEqual(2, len(store.products))
+        self.assertEqual(store, self.round_trip(store))
+
+    # Order lines: two passes through the loop in _build
+    def test_order_lines_two_passes(self):
+        store = Store()
+        lines = [OrderLine("TLS-0001", 1, 2.0), OrderLine("TLS-0001", 2, 2.0)]
+        store.purchase_orders["PO0001"] = PurchaseOrder("PO0001", "SUP001",
+                                                        lines)
+        loaded = self.round_trip(store)
+        self.assertEqual(lines, loaded.purchase_orders["PO0001"].lines)
 
 
 if __name__ == "__main__":
