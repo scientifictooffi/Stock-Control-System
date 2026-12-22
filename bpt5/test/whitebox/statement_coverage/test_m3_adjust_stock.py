@@ -52,11 +52,11 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
 
 class TestAdjustStatementsBatches(unittest.TestCase):
 
-    # Runs the write-off batch lines
+    # Runs the write-off batch lines, and the stop when nothing is left
     def test_write_off_batch_lines(self):
         store = batch_store()
-        adjust_stock(store, SKU, -25, "damaged", "MAIN", TODAY, "kim")
-        self.assertEqual(batch_left(store), {"B1": 0, "B2": 25})
+        adjust_stock(store, SKU, -5, "damaged", "MAIN", TODAY)
+        self.assertEqual(batch_left(store), {"B1": 15, "B2": 30})
 
 
 if __name__ == "__main__":
