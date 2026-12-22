@@ -2,7 +2,7 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Branch coverage 26%: random inputs
+changed from pytest to unittest. Branch coverage 24%: random inputs
 are not a real Store, so each test expects an error or checks a value.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -27,7 +27,6 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
                 days=(),
             )
 
-    # Random input from Pynguin raises ValueError
     def test_1(self):
         with self.assertRaises(ValueError):
             batches_.check_expiry(
@@ -50,7 +49,6 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store=None, today=var_0, days=var_0)
 
-    # Random input from Pynguin raises ValueError
     def test_4(self):
         def var_0(*args, **kwargs):
             return [772.51, "-\x0clToJe8"]
@@ -85,6 +83,7 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
                 days=None,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_8(self):
         var_0 = tuple
         var_1 = -1798
@@ -108,7 +107,6 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store=var_5, today=var_0, days=var_2)
 
-    # Random input from Pynguin raises ValueError
     def test_9(self):
         def var_0(*args, **kwargs):
             return 2
@@ -144,6 +142,7 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store="2!=73u51s@F", today=var_0, days=var_0)
 
+    # Random input from Pynguin raises ValueError
     def test_12(self):
         var_0 = "G'_iM \t*DuMINY$D"
         var_1 = "L-`w\\!\x0ctk*)9\x0c$"
@@ -198,7 +197,6 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store=var_9, today=var_6, days=var_5)
 
-    # Random input from Pynguin raises ValueError
     def test_14(self):
         with self.assertRaises(ValueError):
             batches_.check_expiry(
@@ -288,6 +286,7 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store=[1123.75], today=None, days=None)
 
+    # Random input from Pynguin raises ValueError
     def test_22(self):
         def var_0(*args, **kwargs):
             return 1
@@ -295,6 +294,7 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
         with self.assertRaises(ValueError):
             batches_.check_expiry(store={}, today=1913.65, days=var_0)
 
+    # Random input from Pynguin raises ValueError
     def test_23(self):
         var_2 = -792
         with self.assertRaises(ValueError):
@@ -342,6 +342,7 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
                 days=b"}_\xd4K\x0e\xfeC\xb2\x1b",
             )
 
+    # Random input from Pynguin raises ValueError
     def test_27(self):
         with self.assertRaises(ValueError):
             batches_.check_expiry(
@@ -359,7 +360,6 @@ class TestCheckExpiryPynguinRandom(unittest.TestCase):
                 days=(-128, "e':", "T\x0cj//nH"),
             )
 
-    # Random input from Pynguin raises ValueError
     def test_29(self):
         with self.assertRaises(ValueError):
             batches_.check_expiry(

@@ -72,7 +72,7 @@ def expected_outcome(store, sku, quantity, warehouse, day, partial):
                   and b.use_by_date < day)
     available = max(0, min(
         product.stock_by_warehouse.get(warehouse, 0) - expired,
-        product.quantity - held))
+        product.quantity - held - expired))
     if quantity <= available:
         return None, quantity
     if not partial or available == 0:

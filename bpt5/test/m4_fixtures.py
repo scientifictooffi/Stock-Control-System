@@ -1,6 +1,6 @@
 """Shared test data for M4 transfer_stock tests (Member 2)."""
 import copy
-from stock_control.models import Product, Transfer, Warehouse
+from stock_control.models import Batch, Product, Transfer, Warehouse
 from stock_control.store import Store
 
 TODAY = "2026-11-23"
@@ -38,3 +38,19 @@ def stock(store, warehouse):
 
 def snapshot(store):
     return copy.deepcopy(store)
+
+
+def batch_store():
+    """MAIN has 50 pipes in B1 (20, use-by 30 Nov) and B2 (30, use-by
+    31 Dec); NORTH has 5 in B3."""
+    store = make_store()
+    store.batches = [
+        Batch("B1", SKU, "MAIN", 20, "2026-11-01", "2026-11-30"),
+        Batch("B2", SKU, "MAIN", 30, "2026-11-05", "2026-12-31"),
+        Batch("B3", SKU, "NORTH", 5, "2026-11-10", "2027-01-31"),
+    ]
+    return store
+
+
+def batch_total(store, warehouse):
+    return sum(b.quantity for b in store.batches if b.warehouse == warehouse)

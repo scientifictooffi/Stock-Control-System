@@ -12,6 +12,7 @@ def check_expiry(store: Store, today, days):
         2. Marks expired batches
         3. Expired items cannot be sold
         4. N must be a whole number above 0
+        5. Batches in transit (M4) are checked when they arrive
     """
     if not isinstance(days, int) or isinstance(days, bool) or days <= 0:
         raise ValueError("days must be a whole number above 0")
@@ -21,7 +22,8 @@ def check_expiry(store: Store, today, days):
     expired = []
     for batch in sorted(store.batches,
                         key=lambda b: (b.use_by_date or "", b.batch_id)):
-        if batch.quantity <= 0 or batch.use_by_date is None:
+        if (batch.quantity <= 0 or batch.use_by_date is None
+                or batch.warehouse not in store.warehouses):
             continue
         days_left = (_parse_date(batch.use_by_date, "use-by date")
                      - today_date).days

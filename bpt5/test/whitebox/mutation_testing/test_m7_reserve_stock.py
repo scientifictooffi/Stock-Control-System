@@ -2,11 +2,12 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 88 mutants and its tests
-killed 1 (score 1.1%), so only the 9 tests that killed it are kept.
-TestReserveStockMutants runs 25 hand-made mutants (Lecture 10 operators)
-against the other M7 tests: 24 killed, 1 equivalent,
-score = 24 / (25 - 1) = 100%.
+changed from pytest to unittest. Pynguin made 107 mutants (106 checked)
+and its tests killed 1 (score 1 / 106 = 0.9%), so only the 9 tests that
+killed it are kept. TestReserveStockMutants runs 31 hand-made mutants
+(Lecture 10 operators) against the other M7 tests: 29 killed, 2 equivalent
+(an empty batch adds 0, and the quantity is already above 0),
+score = 29 / (31 - 2) = 100%.
 
 Tools: Pynguin, unittest, coverage.py.
 """
@@ -75,8 +76,38 @@ MUTANTS = [
      "customer, today, expires)"),
     ("SVR", "store.reservations[reservation.reservation_id] = reservation",
      "store.reservations[reservation.reservation_id] = None"),
+    (
+        "ROR",
+        "                < today_date):",
+        "                <= today_date):",
+    ),
+    (
+        "AOR",
+        "expired += batch.quantity",
+        "expired -= batch.quantity",
+    ),
+    (
+        "AOR",
+        "- held - expired",
+        "- held + expired",
+    ),
+    (
+        "COR",
+        "if (batch.sku == sku and batch.quantity > 0",
+        "if (batch.sku == sku or batch.quantity > 0",
+    ),
+    (
+        "ROR",
+        "and batch.use_by_date is not None",
+        "and batch.use_by_date is None",
+    ),
 ]
 EQUIVALENT = [
+    (
+        "ROR",
+        "batch.quantity > 0\n",
+        "batch.quantity >= 0\n",
+    ),
     ("ABS", "if quantity > free:", "if abs(quantity) > free:"),
 ]
 

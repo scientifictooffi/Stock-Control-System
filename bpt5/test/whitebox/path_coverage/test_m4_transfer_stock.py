@@ -1,4 +1,4 @@
-"""M4 transfer_stock - white-box: path coverage (12 paths).
+"""M4 transfer_stock - white-box: path coverage (16 paths).
 
 Tools: unittest, coverage.py.
 """
@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     snapshot, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -101,6 +102,36 @@ class TestTransferStockPathCoverage(unittest.TestCase):
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
         self.assertEqual(self.store.movements[-1].movement_type,
                          "transfer cancel")
+
+
+class TestTransferBatchPaths(unittest.TestCase):
+    def setUp(self):
+        self.store = batch_store()
+
+    # Path 13, create with no batches at the sending site
+    def test_path_13_create_no_batches(self):
+        self.store.batches = []
+        transfer_stock(self.store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(self.store.batches, [])
+
+    def test_path_14_create_stops_after_first_batch(self):
+        transfer_stock(self.store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(batch_total(self.store, "TR0001"), 5)
+
+    # Path 15, create uses every batch and some unbatched stock
+    def test_path_15_create_uses_all_batches(self):
+        self.store.batches = self.store.batches[:1]
+        transfer_stock(self.store, SKU, 30, "MAIN", "NORTH")
+        self.assertEqual(batch_total(self.store, "TR0001"), 20)
+
+    def test_path_16_receive_moves_only_its_batches(self):
+        transfer_stock(self.store, SKU, 5, "MAIN", "NORTH")
+        transfer_stock(self.store, None, None, None, None, "dispatch",
+                       "TR0001")
+        transfer_stock(self.store, None, None, None, None, "receive",
+                       "TR0001")
+        self.assertEqual(batch_total(self.store, "MAIN"), 45)
+        self.assertEqual(batch_total(self.store, "NORTH"), 10)
 
 
 if __name__ == "__main__":

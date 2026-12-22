@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from datetime import date
+from stock_control.movements.receiving import _parse_date
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
 from stock_control.store import Store
@@ -65,6 +67,27 @@ class TestReceiveStockConcolic(unittest.TestCase):
     def test_iteration_8_negate_d1_product(self):
         with self.assertRaises(KeyError):
             receive_stock(make_store(), "TAP-0001", 5, "MAIN", "2026-11-07")
+
+
+class TestParseDateConcolic(unittest.TestCase):
+
+    # Iteration 0, seed input
+    def test_iteration_0_seed(self):
+        self.assertEqual(_parse_date("2026-11-07", "date"),
+                         date(2026, 11, 7))
+
+    def test_iteration_1_negate_d2_not_yyyy_mm_dd(self):
+        with self.assertRaises(ValueError):
+            _parse_date("20261107", "date")
+
+    # Iteration 2, negate D1 so fromisoformat raises
+    def test_iteration_2_negate_d1_not_a_date(self):
+        with self.assertRaises(ValueError):
+            _parse_date("2026-02-30", "date")
+
+    def test_iteration_3_negate_d1_not_text(self):
+        with self.assertRaises(ValueError):
+            _parse_date(None, "date")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Branch coverage 7%: random inputs
+changed from pytest to unittest. Branch coverage 5%: random inputs
 are not a real Store, so each test expects an error or checks a value.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -36,17 +36,6 @@ class TestAdjustStockPynguinRandom(unittest.TestCase):
                 date=var_11,
                 approved_by=False,
                 user=var_0,
-            )
-
-    def test_1(self):
-        with self.assertRaises(AttributeError):
-            adjustments_.adjust_stock(
-                store=b"\xca\x99\xbc8\x01\xe4$\xd25",
-                sku=[],
-                quantity_change=False,
-                reason=set(),
-                warehouse=713.45,
-                date=1761.27,
             )
 
 

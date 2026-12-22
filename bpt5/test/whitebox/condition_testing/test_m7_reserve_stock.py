@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TABLE, TODAY, cancel, hold, simple_store)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
 
@@ -131,6 +132,41 @@ class TestReserveStockConditionTesting(unittest.TestCase):
             cancel(store, "RS0001")
         with self.assertRaises(KeyError):
             hold(store, "NOPE")
+
+
+class TestExpiredBatchCondition(unittest.TestCase):
+    """same product and quantity > 0 and has a use-by date and use-by
+    before today"""
+
+    def free_after(self, change):
+        store = expired_store()
+        change(store.batches[0])
+        return reserve_stock(store, CHAIR, 10, "Eve", TODAY, 7)
+
+    # Other product (F, -, -, -), not counted
+    def test_other_product(self):
+        self.assertEqual(self.free_after(
+            lambda b: setattr(b, "sku", TABLE)).quantity, 10)
+
+    def test_empty_batch_t_f(self):
+        store = expired_store()
+        store.batches[0].quantity = 0
+        store.products[CHAIR].quantity = 6
+        self.assertEqual(hold(store, quantity=6).quantity, 6)
+
+    # No use-by date (T, T, F, -), not counted
+    def test_no_use_by_t_t_f(self):
+        self.assertEqual(self.free_after(
+            lambda b: setattr(b, "use_by_date", None)).quantity, 10)
+
+    def test_use_by_later_t_t_t_f(self):
+        self.assertEqual(self.free_after(
+            lambda b: setattr(b, "use_by_date", "2026-12-31")).quantity, 10)
+
+    # All true, the expired batch is counted
+    def test_all_true(self):
+        with self.assertRaises(ValueError):
+            self.free_after(lambda b: None)
 
 
 if __name__ == "__main__":

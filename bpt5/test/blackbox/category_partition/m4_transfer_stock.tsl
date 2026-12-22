@@ -42,6 +42,11 @@ Parameters:
     cancelled.                       [if Exists]
     not used.                        [if !Exists]
 
+  Batches at the sending site:
+    none.                            [if Create]
+    moved with the stock.            [if Create] [single]
+    not used.                        [if Change]
+
 Environment:
   Store:
     MAIN and NORTH warehouses, PIP-0001 stocked at both.

@@ -3,6 +3,7 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from stock_control.movements.returns import _whole_above_zero
 from stock_control.models import Product, Warehouse
 from stock_control.movements.returns import process_return
 from stock_control.store import Store
@@ -82,6 +83,27 @@ class TestProcessReturnSymbolicExecution(unittest.TestCase):
         self.assertEqual("return damaged",
                          run(store, condition="damaged").movement_type)
         self.assertEqual(10, store.products["DRL-0001"].quantity)
+
+
+class TestWholeAboveZeroSymbolic(unittest.TestCase):
+
+    def check(self, value, expected):
+        self.assertIs(_whole_above_zero(value), expected)
+
+    # Leaf L1, not an int
+    def test_leaf_l1_not_int(self):
+        self.check(2.5, False)
+
+    def test_leaf_l2_bool(self):
+        self.check(True, False)
+
+    # Leaf L3, whole number above 0
+    def test_leaf_l3_above_zero(self):
+        self.check(1, True)
+
+    def test_leaf_l4_zero_or_below(self):
+        self.check(0, False)
+        self.check(-1, False)
 
 
 if __name__ == "__main__":

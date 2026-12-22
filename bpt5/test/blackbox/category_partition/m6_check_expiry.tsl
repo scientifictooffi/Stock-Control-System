@@ -33,6 +33,10 @@ Parameters:
     less than the batch.             [if Expired]
     not used.                        [if !Expired]
 
+  Batch location:
+    in a warehouse.
+    in transit.                      [single]
+
 Environment:
   Store:
     MAIN warehouse with one milk batch.

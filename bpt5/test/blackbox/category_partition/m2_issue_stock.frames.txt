@@ -42,109 +42,121 @@ Test Case 9  		<single>
    Requested amount :  equal to stock
 
 
-Test Case 10 		(Key = 1.1.1.1.1.1.1.1.1.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  one batch
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  less than stock
-   Short handling   :  no shortage
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 10 		<single>
+   Expired stock elsewhere :  expired stock in another warehouse
 
 
-Test Case 11 		(Key = 1.1.1.1.1.1.1.3.2.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  one batch
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  part orders not allowed
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 11 		(Key = 1.1.1.1.1.1.1.1.1.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  one batch
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  less than stock
+   Short handling          :  no shortage
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 12 		(Key = 1.1.1.1.1.1.1.3.3.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  one batch
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  part orders allowed
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 12 		(Key = 1.1.1.1.1.1.1.3.2.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  one batch
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  part orders not allowed
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 13 		(Key = 1.1.1.1.1.1.1.3.4.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  one batch
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  nothing in stock
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 13 		(Key = 1.1.1.1.1.1.1.3.3.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  one batch
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  part orders allowed
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 14 		(Key = 1.1.1.1.2.1.1.1.1.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  several batches with use-by dates
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  less than stock
-   Short handling   :  no shortage
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 14 		(Key = 1.1.1.1.1.1.1.3.4.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  one batch
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  nothing in stock
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 15 		(Key = 1.1.1.1.2.1.1.3.2.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  several batches with use-by dates
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  part orders not allowed
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 15 		(Key = 1.1.1.1.2.1.1.1.1.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  several batches with use-by dates
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  less than stock
+   Short handling          :  no shortage
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 16 		(Key = 1.1.1.1.2.1.1.3.3.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  several batches with use-by dates
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  part orders allowed
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 16 		(Key = 1.1.1.1.2.1.1.3.2.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  several batches with use-by dates
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  part orders not allowed
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-Test Case 17 		(Key = 1.1.1.1.2.1.1.3.4.1.)
-   Product          :  exists
-   Quantity         :  whole number above 0
-   Warehouse        :  existing
-   Date             :  valid date
-   Batches          :  several batches with use-by dates
-   Expired batches  :  none expired
-   Holds            :  no active holds
-   Requested amount :  more than stock
-   Short handling   :  nothing in stock
-   Store            :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+Test Case 17 		(Key = 1.1.1.1.2.1.1.3.3.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  several batches with use-by dates
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  part orders allowed
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
 
 
-	17 test frames generated and written to the standard output
+Test Case 18 		(Key = 1.1.1.1.2.1.1.3.4.1.1.)
+   Product                 :  exists
+   Quantity                :  whole number above 0
+   Warehouse               :  existing
+   Date                    :  valid date
+   Batches                 :  several batches with use-by dates
+   Expired batches         :  none expired
+   Holds                   :  no active holds
+   Requested amount        :  more than stock
+   Short handling          :  nothing in stock
+   Expired stock elsewhere :  none
+   Store                   :  MAIN and NORTH warehouses, pipe and tap with batches in MAIN
+
+
+	18 test frames generated and written to the standard output
 

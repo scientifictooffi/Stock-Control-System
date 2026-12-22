@@ -98,3 +98,41 @@ Hand-made mutants (one change each, all other M1 tests run against it):
 
 The Pynguin random tests from Lab 9 are in
 `bpt5/test/blackbox/random_testing/pynguin/test_m1_receive_stock_pynguin.py`.
+
+## Helper: _parse_date
+
+Private helper in `stock_control/movements/receiving.py`. Every M function
+that reads a date (M1, M2, M5, M6, M7, M8, M9) uses it.
+Tests: `TestParseDateSymbolic` in
+`bpt5/test/whitebox/symbolic_execution/test_m1_receive_stock.py` and
+`TestParseDateConcolic` in
+`bpt5/test/whitebox/concolic_testing/test_m1_receive_stock.py`.
+
+```
+Symbolic input: V (value). P = date.fromisoformat(V).
+Symbolic execution tree (one branch per decision, left = True):
+
+  D1: fromisoformat(V) raises TypeError or ValueError
+   |-T-> P := None
+   |     D2: P is None or P.isoformat() != V
+   |      `-T-> leaf L1: raise ValueError
+   `-F-> D2: P is None or P.isoformat() != V
+          |-T-> leaf L2: raise ValueError (not written as YYYY-MM-DD)
+          `-F-> leaf L3: return P
+
+Path conditions (PC) and one solution per leaf:
+  L1: V is not text                        V=None   (TypeError)
+      V is text but not a real date        V="2026-02-30" (ValueError)
+  L2: V is a date but not YYYY-MM-DD       V="20261107"
+      (Python 3.11+ parses it; 3.9 and 3.10 raise, so it ends in L1)
+  L3: V is a real date in YYYY-MM-DD       V="2026-11-07"
+```
+
+```
+Concolic: Iteration 0 (seed): V="2026-11-07"
+    observed PC: !D1 & !D2 -> returns 7 Nov 2026
+Iteration 1: negate D2 -> P.isoformat() != V      => V="20261107"
+Iteration 2: negate D1 -> fromisoformat raises    => V="2026-02-30"
+Iteration 3: negate D1 with another type          => V=None
+All decisions have been taken both ways.
+```

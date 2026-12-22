@@ -39,6 +39,10 @@ Parameters:
     inactive manager.                [if Big]
     missing.                         [if Big]
 
+  Batches in the warehouse:
+    none.
+    write-off taken from batches.    [single]
+
 Environment:
   Store:
     MAIN and NORTH warehouses, pipe and dear tap, managers and staff.

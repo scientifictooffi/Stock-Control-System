@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, make_store, simple_store)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.movements.reservations import reserve_stock
 
 
@@ -67,6 +68,13 @@ class TestReserveStockBranchCoverage(unittest.TestCase):
         self.assertEqual(reservation.reservation_id, "RS0005")
         self.assertEqual(self.store.reservations["RS0002"].status, "expired")
         self.assertEqual(self.store.reservations["RS0001"].status, "active")
+
+
+class TestReserveExpiredBranches(unittest.TestCase):
+
+    # Expired batch True and good batch False in one run
+    def test_expired_true_and_false(self):
+        self.assertEqual(hold(expired_store(), quantity=6).quantity, 6)
 
 
 if __name__ == "__main__":

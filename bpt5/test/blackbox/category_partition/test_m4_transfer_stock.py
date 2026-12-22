@@ -1,4 +1,4 @@
-"""M4 transfer_stock - black-box: category partition (23 frames).
+"""M4 transfer_stock - black-box: category partition (24 frames).
 
 Tools: TSLgenerator, unittest, coverage.py.
 """
@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     snapshot, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -66,61 +67,73 @@ class TestTransferStockCategoryPartition(unittest.TestCase):
     def test_frame_10_unknown_transfer_error(self):
         self.refused(KeyError, None, None, None, None, "receive", "TR0404")
 
-    # Frame 11, create
-    def test_frame_11_create(self):
+    # Frame 12, create
+    def test_frame_12_create(self):
         transfer = transfer_stock(self.store, SKU, 10, "MAIN", "NORTH")
         self.assertEqual(transfer.status, "pending")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY - 10)
 
-    # Frame 12, dispatch pending
-    def test_frame_12_dispatch_pending(self):
+    # Frame 13, dispatch pending
+    def test_frame_13_dispatch_pending(self):
         self.assertEqual(self.change("pending", "dispatch").status,
                          "in transit")
 
-    def test_frame_13_dispatch_in_transit(self):
+    def test_frame_14_dispatch_in_transit(self):
         self.change_refused("in transit", "dispatch")
 
-    # Reject frame 14, dispatch received
-    def test_frame_14_dispatch_received(self):
+    # Reject frame 15, dispatch received
+    def test_frame_15_dispatch_received(self):
         self.change_refused("received", "dispatch")
 
-    def test_frame_15_dispatch_cancelled(self):
+    def test_frame_16_dispatch_cancelled(self):
         self.change_refused("cancelled", "dispatch")
 
-    # Reject frame 16, receive pending
-    def test_frame_16_receive_pending(self):
+    # Reject frame 17, receive pending
+    def test_frame_17_receive_pending(self):
         self.change_refused("pending", "receive")
 
-    def test_frame_17_receive_in_transit(self):
+    def test_frame_18_receive_in_transit(self):
         self.assertEqual(self.change("in transit", "receive").status,
                          "received")
         self.assertEqual(stock(self.store, "NORTH"), NORTH_QTY + 10)
 
-    def test_frame_18_receive_received(self):
+    def test_frame_19_receive_received(self):
         self.change_refused("received", "receive")
 
-    # Reject frame 19, receive cancelled
-    def test_frame_19_receive_cancelled(self):
+    # Reject frame 20, receive cancelled
+    def test_frame_20_receive_cancelled(self):
         self.change_refused("cancelled", "receive")
 
-    # Frame 20, cancel pending
-    def test_frame_20_cancel_pending(self):
+    # Frame 21, cancel pending
+    def test_frame_21_cancel_pending(self):
         self.assertEqual(self.change("pending", "cancel").status,
                          "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
 
-    # Frame 21, cancel in transit
-    def test_frame_21_cancel_in_transit(self):
+    # Frame 22, cancel in transit
+    def test_frame_22_cancel_in_transit(self):
         self.assertEqual(self.change("in transit", "cancel").status,
                          "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
 
-    def test_frame_22_cancel_received(self):
+    def test_frame_23_cancel_received(self):
         self.change_refused("received", "cancel")
 
-    # Reject frame 23, cancel cancelled
-    def test_frame_23_cancel_cancelled(self):
+    # Reject frame 24, cancel cancelled
+    def test_frame_24_cancel_cancelled(self):
         self.change_refused("cancelled", "cancel")
+
+
+class TestTransferBatchFrame(unittest.TestCase):
+
+    # Frame 11, batches move with the stock
+    def test_frame_11_batches_move_with_stock_single(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 25, "MAIN", "NORTH", date=TODAY)
+        transfer_stock(store, None, None, None, None, "dispatch", "TR0001")
+        transfer_stock(store, None, None, None, None, "receive", "TR0001")
+        self.assertEqual(batch_total(store, "MAIN"), 25)
+        self.assertEqual(batch_total(store, "NORTH"), 30)
 
 
 if __name__ == "__main__":

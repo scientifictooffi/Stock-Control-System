@@ -4,7 +4,7 @@
 
 ```
 Symbolic inputs: ACTION, SKU, QTY, FROM, TO, TID; store state: PRODUCTS,
-WAREHOUSES, TRANSFERS, STOCK = stock of SKU in FROM,
+WAREHOUSES, TRANSFERS, BATCHES, STOCK = stock of SKU in FROM,
 ST = status of transfer TID, Q = quantity of transfer TID.
 ALLOWED(dispatch) = {pending}, ALLOWED(receive) = {in transit},
 ALLOWED(cancel) = {pending, in transit}.
@@ -21,8 +21,10 @@ Symbolic execution tree (one branch per decision, left = True):
    |                           |-T-> leaf L4: raise
    |                           `-F-> D6: QTY > STOCK
    |                                  |-T-> leaf L5: raise
-   |                                  `-F-> leaf L6: STOCK := STOCK - QTY,
-   |                                                 new transfer "pending"
+   |                                  `-F-> STOCK := STOCK - QTY,
+   |                                        new transfer "pending",
+   |                                        batch loop (D12, D13)
+   |                                        -> leaf L6: batches under TID
    `-F-> D7: ACTION not in {dispatch, receive, cancel}
           |-T-> leaf L7: raise
           `-F-> D8: TID not in TRANSFERS
@@ -33,9 +35,18 @@ Symbolic execution tree (one branch per decision, left = True):
                                |-T-> leaf L10: ST := in transit
                                `-F-> D11: ACTION == receive
                                       |-T-> leaf L11: ST := received,
-                                      |              stock in TO += Q
+                                      |     batches under TID -> TO (D14),
+                                      |     stock in TO += Q
                                       `-F-> leaf L12: ST := cancelled,
-                                                     stock in FROM += Q
+                                            batches under TID -> FROM (D14),
+                                            stock in FROM += Q
+
+Batch loops, unrolled per batch:
+  D12 (create): another batch of SKU in FROM with quantity above 0,
+       in use-by order
+  D13 (create): REMAINING == 0 -> stop, otherwise move
+       min(batch, REMAINING) into a new batch kept under TID
+  D14 (receive or cancel): batch is under TID -> it moves to TO or FROM
 
 Path conditions (PC) and one solution per leaf
 (store: PIP-0001 with STOCK(MAIN)=20; TR0001 = 5 units MAIN -> NORTH):
@@ -45,13 +56,20 @@ Path conditions (PC) and one solution per leaf
   L4:  ... & FROM!=TO & TO not in WAREHOUSES           TO="EAST"
   L5:  ... & both exist & QTY>STOCK                    QTY=21
   L6:  ... & QTY<=STOCK                                QTY=5
+       with batches B1=20, B2=30 in MAIN:
+         no batches (D12 false at once)                 batches=[]
+         stops after B1 (D13 true)                      QTY=5, B1 -> 15
+         uses every batch                               only B1, QTY=30,
+                                                        20 under TID
   L7:  ACTION!=create & ACTION not allowed             ACTION="return"
   L8:  ACTION allowed & TID not in TRANSFERS           TID="TR0001", none saved
   L9:  ... & TID in TRANSFERS & ST not in ALLOWED      cancel, ST=received
   L10: ... & ST in ALLOWED & ACTION=dispatch           ST=pending
   L11: ... & ST in ALLOWED & ACTION=receive            ST=in transit
+       (the batches under TID move to TO, other batches stay)
   L12: ... & ST in ALLOWED & ACTION=cancel             ST=in transit
-No loops, so the tree is finite: 12 leaves = 12 paths.
+       (the batches under TID go back to FROM)
+With the batch loops unrolled this gives 16 paths (path_coverage tests).
 ```
 
 ## Concolic testing
@@ -73,7 +91,10 @@ Iteration 8:  negate D10 -> ACTION != dispatch     => ACTION=cancel (L12)
 Iteration 9:  negate D11 -> ACTION == receive      => ST=in transit (L11)
 Iteration 10: negate D9  -> ST not in ALLOWED      => receive, ST=pending
 Iteration 11: negate D7  -> ACTION not allowed     => ACTION="lose"
-After iteration 11 no unexplored branch remains: 12 paths, 12 inputs.
+Iteration 12: negate D12 -> FROM has batches       => B1=20, B2=30,
+              QTY=25 (B1 -> 0, B2 -> 25, 25 under TID)
+Iteration 13: negate D14 -> receive with batches   => the 25 move to NORTH
+After iteration 13 no unexplored branch remains: 14 inputs.
 ```
 
 ## Condition testing
@@ -101,27 +122,35 @@ D5: C4 = FROM not in WAREHOUSES, C5 = TO not in WAREHOUSES
 D9 with D10/D11: every ACTION x ST (3 x 4 = 12). Accepted only for
   dispatch/pending, receive/in transit, cancel/pending, cancel/in transit.
 
-Simple decisions D2, D4, D6, D7, D8 are each taken true and false.
-Loop testing does not apply: transfer_stock has no loops.
+D12 batch filter: C6 = same product, C7 = in FROM, C8 = quantity > 0
+  C6 C7 C8   input                     outcome
+  F  -  -    batch of another product  not moved
+  T  F  -    batch in NORTH            not moved
+  T  T  F    empty batch               skipped
+  T  T  T    normal batch              moved
+
+Simple decisions D2, D4, D6, D7, D8, D13, D14 are each taken true and
+false.
 ```
 
 ## Category partition
 
 Specification: `bpt5/test/blackbox/category_partition/m4_transfer_stock.tsl`.
-Six parameters. The properties `Create`, `Change` and `Exists` stop impossible
-mixes: product, quantity and warehouses are only chosen for create, and the
-status is only chosen when a change action points at an existing transfer.
-Frames: 10 error + 1 single + 1 create + 3 change actions x 4 statuses
-= 23 frames, one test per frame in `test_m4_transfer_stock.py` in the same
-package.
+Seven parameters. The properties `Create`, `Change` and `Exists` stop
+impossible mixes: product, quantity, warehouses and batches are only chosen
+for create, and the status is only chosen when a change action points at an
+existing transfer. Frames: 10 error + 2 single (equal to stock, batches move
+with the stock) + 1 create + 3 change actions x 4 statuses = 24 frames, one
+test per frame in `test_m4_transfer_stock.py` in the same package.
 
 ## Loop testing
 
-transfer_stock has no loop of its own: the product, warehouse and transfer
-checks are dictionary lookups. Like P6, P7 and P9 the loop tests grow what
-can grow: the number of transfers and movements already saved (the new
-transfer and movement ids come after them), each with 0, 1, 2, m, n-1, n
-and n+1 (n = 6).
+The batch loop in create is tested with 0 (no batches), 1, 2, m, n-1, n and
+n+1 passes: n = 6 batches of 1 item in MAIN, so moving k items runs the loop
+k times and n+1 moves one item that has no batch. The loop tests also grow
+the number of transfers and movements already saved (the new transfer and
+movement ids come after them), each with 0, 1, 2, m, n-1, n and n+1
+(n = 6).
 
 ## Mutation testing
 
@@ -131,15 +160,15 @@ Both parts are in `bpt5/test/whitebox/mutation_testing/test_m4_transfer_stock.py
 ```
 Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
-    92 mutants created, 26 killed, score 28.3%, branch coverage 17%
-    test_0 and test_14 kill all 26, so they are kept.
+    116 mutants created, 25 killed, score 25 / 116 = 21.6%, branch
+    coverage 11%. test_0 and test_6 kill all 25, so they are kept.
 
 Hand-made mutants (one change each, all other M4 tests run against it):
-    ROR  relational operator   10 mutants   all killed
-    COR  conditional operator   1 mutant    killed
-    AOR  arithmetic operator    2 mutants   all killed
-    SVR  value replacement      5 mutants   all killed
-    score = 18 / (18 - 0) = 100%
+    ROR  relational operator   12 mutants   all killed
+    COR  conditional operator   2 mutants   all killed
+    AOR  arithmetic operator    4 mutants   all killed
+    SVR  value replacement      8 mutants   all killed
+    score = 26 / (26 - 0) = 100%
 ```
 
 The Pynguin random tests from Lab 9 are in

@@ -161,5 +161,42 @@ class TestExpiredCondition(unittest.TestCase):
         self.assertEqual(self.left_in(YESTERDAY), 3)
 
 
+class TestBatchSkipCondition(unittest.TestCase):
+    """b.sku != sku or b.quantity <= 0"""
+
+    # Other product (T, -), skipped
+    def test_other_product_t(self):
+        store = make_store()
+        self.assertEqual(issue_stock(store, SKU, 5, "MAIN", TODAY), 5)
+        self.assertEqual(batch(store, "B0004").quantity, 5)
+
+    def test_empty_batch_f_t(self):
+        store = make_store()
+        batch(store, "B0002").quantity = 0
+        issue_stock(store, SKU, 3, "MAIN", TODAY)
+        self.assertEqual(batch(store, "B0001").quantity, 1)
+
+    # Expired in another warehouse, counted but not in this warehouse
+    def test_expired_other_warehouse(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 6, "MAIN", TODAY)
+
+
+class TestExpiredHereCondition(unittest.TestCase):
+
+    # Expired and in this warehouse (T, T), not counted as stock here
+    def test_expired_here_t_t(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 11, "MAIN", TODAY)
+
+
 if __name__ == "__main__":
     unittest.main()

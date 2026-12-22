@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m7_fixtures import expired_store as m7_expired_store
+from stock_control.movements.reservations import _whole_above_zero
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
 from stock_control.store import Store
@@ -87,6 +89,41 @@ class TestReserveStockSymbolicExecution(unittest.TestCase):
                          (reservation.reservation_id,
                           reservation.expires_date))
         self.assertEqual("expired", store.reservations["RS0001"].status)
+
+
+class TestReserveSymbolicExpired(unittest.TestCase):
+
+    # PC is QTY > S - held - expired, 7 > 10 - 0 - 4
+    def test_leaf_l10_expired_stock(self):
+        with self.assertRaises(ValueError):
+            reserve_stock(m7_expired_store(), "CHR-0001", 7, "Eve",
+                          "2026-12-10", 7)
+
+    def test_leaf_l11_fits_good_stock(self):
+        hold_ = reserve_stock(m7_expired_store(), "CHR-0001", 6, "Eve",
+                              "2026-12-10", 7)
+        self.assertEqual(hold_.quantity, 6)
+
+
+class TestWholeAboveZeroSymbolic(unittest.TestCase):
+
+    def check(self, value, expected):
+        self.assertIs(_whole_above_zero(value), expected)
+
+    # Leaf L1, not an int
+    def test_leaf_l1_not_int(self):
+        self.check(2.5, False)
+
+    def test_leaf_l2_bool(self):
+        self.check(True, False)
+
+    # Leaf L3, whole number above 0
+    def test_leaf_l3_above_zero(self):
+        self.check(1, True)
+
+    def test_leaf_l4_zero_or_below(self):
+        self.check(0, False)
+        self.check(-1, False)
 
 
 if __name__ == "__main__":

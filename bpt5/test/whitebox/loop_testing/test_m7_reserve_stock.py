@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m7_fixtures import CHAIR, hold
+from stock_control.models import Batch
 from stock_control.models import Product, Reservation
 from stock_control.store import Store
 
@@ -89,6 +90,32 @@ class TestReserveStockLoopL2(unittest.TestCase):
     # Loop runs n+1 times
     def test_n_plus_one_passes(self):
         self.passes(N + 1)
+
+
+class TestExpiredBatchLoop(unittest.TestCase):
+    """20 chairs, ask for 14, expired batches of 1 chair each.
+    n = 6 expired batches still leaves 14 free, so n + 1 is refused."""
+
+    def hold_with(self, expired):
+        store = make_store()
+        store.batches = [Batch(f"B{i}", CHAIR, "MAIN", 1, "2026-11-01",
+                               "2026-12-01") for i in range(expired)]
+        return hold(store, quantity=14)
+
+    # 0, 1, 2 and m = 3 passes
+    def test_zero_one_two_m_passes(self):
+        for expired in (0, 1, 2, 3):
+            with self.subTest(expired=expired):
+                self.assertEqual(self.hold_with(expired).quantity, 14)
+
+    def test_n_minus_one_and_n_passes(self):
+        self.assertEqual(self.hold_with(5).quantity, 14)
+        self.assertEqual(self.hold_with(6).quantity, 14)
+
+    # Reject n + 1 passes
+    def test_n_plus_one_passes(self):
+        with self.assertRaises(ValueError):
+            self.hold_with(7)
 
 
 if __name__ == "__main__":

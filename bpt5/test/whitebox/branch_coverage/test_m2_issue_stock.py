@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, add_expired_batch, add_hold, batch,
     make_store)
+from stock_control.models import Batch
 from stock_control.movements.issuing import issue_stock
 
 
@@ -74,6 +75,19 @@ class TestIssueStockBranchesHoldsAndExpiry(unittest.TestCase):
         expired = add_expired_batch(self.store, 2)
         self.assertEqual(issue_stock(self.store, SKU, 3, "MAIN", TODAY), 3)
         self.assertEqual(expired.quantity, 2)
+
+
+class TestIssueStockBranchesOtherWarehouse(unittest.TestCase):
+
+    # Expired here False and good batch here False
+    def test_other_warehouse_branches_false(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        store.batches.append(Batch("B0009", SKU, "NORTH", 4, "2026-11-01",
+                                   None))
+        self.assertEqual(
+            issue_stock(store, SKU, 20, "MAIN", TODAY, True), 5)
 
 
 if __name__ == "__main__":

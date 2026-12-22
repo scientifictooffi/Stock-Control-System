@@ -15,6 +15,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store)
+from bpt5.test.m3_fixtures import batch_left, batch_store
 from stock_control.movements.adjustments import adjust_stock
 
 
@@ -107,6 +108,35 @@ class TestAdjustStockConditionTesting(unittest.TestCase):
         self.adjust(approved_by="kim")
         self.assertEqual(self.store.movements[-1].reason,
                          "damaged, approved by kim")
+
+
+class TestWriteOffBatchFilter(unittest.TestCase):
+    """b.sku == sku and b.warehouse == warehouse and b.quantity > 0"""
+
+    def write_off(self, store):
+        adjust_stock(store, SKU, -3, "damaged", "MAIN", TODAY)
+        return batch_left(store)
+
+    # Other product (F, -, -), batch not used
+    def test_other_product_f(self):
+        store = batch_store()
+        store.batches[0].sku = DEAR_SKU
+        self.assertEqual(self.write_off(store), {"B1": 20, "B2": 27})
+
+    def test_other_warehouse_t_f(self):
+        store = batch_store()
+        store.batches[0].warehouse = "NORTH"
+        self.assertEqual(self.write_off(store), {"B1": 20, "B2": 27})
+
+    # Empty batch (T, T, F) is skipped
+    def test_empty_batch_t_t_f(self):
+        store = batch_store()
+        store.batches[0].quantity = 0
+        self.assertEqual(self.write_off(store), {"B1": 0, "B2": 27})
+
+    def test_all_true(self):
+        self.assertEqual(self.write_off(batch_store()),
+                         {"B1": 17, "B2": 30})
 
 
 if __name__ == "__main__":

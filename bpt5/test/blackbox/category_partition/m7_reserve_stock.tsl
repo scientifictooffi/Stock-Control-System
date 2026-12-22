@@ -52,6 +52,11 @@ Parameters:
     already ended.                   [if Cancel] [error]
     not used.                        [if Create]
 
+  Expired stock:
+    none.                            [if Create]
+    some expired.                    [if Create] [single]
+    not used.                        [if Cancel]
+
 Environment:
   Store:
     chair with 10 in stock.

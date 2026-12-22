@@ -10,6 +10,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m3_fixtures import MAIN_QTY, SKU, TODAY, make_store
+from stock_control.models import Batch
 from stock_control.models import Movement, Product
 from stock_control.movements.adjustments import adjust_stock
 
@@ -101,6 +102,37 @@ class TestAdjustStockMovementHistory(unittest.TestCase):
     # N plus one movements
     def test_n_plus_one_movements(self):
         self.saved(N + 1)
+
+
+class TestWriteOffBatchLoop(unittest.TestCase):
+    """n = 6 batches of 1 item and 7 in stock; writing off k items runs
+    the batch loop k times. n + 1 leaves the last item with no batch."""
+
+    def left(self, k):
+        store = make_store()
+        store.products[SKU].quantity = 7
+        store.products[SKU].stock_by_warehouse["MAIN"] = 7
+        store.batches = [Batch(f"B{i}", SKU, "MAIN", 1, "2026-11-01", None)
+                         for i in range(1, 7)]
+        adjust_stock(store, SKU, -k, "lost", "MAIN", TODAY, "kim")
+        return sum(b.quantity for b in store.batches)
+
+    # 0 passes when there are no batches
+    def test_zero_passes(self):
+        store = make_store()
+        adjust_stock(store, SKU, -3, "lost", "MAIN", TODAY)
+        self.assertEqual(store.batches, [])
+
+    def test_one_two_m_passes(self):
+        for k in (1, 2, 3):
+            with self.subTest(k=k):
+                self.assertEqual(self.left(k), 6 - k)
+
+    # n - 1, n and n + 1 passes
+    def test_n_minus_one_n_and_n_plus_one(self):
+        self.assertEqual(self.left(5), 1)
+        self.assertEqual(self.left(6), 0)
+        self.assertEqual(self.left(7), 0)
 
 
 if __name__ == "__main__":

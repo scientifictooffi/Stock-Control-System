@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m7_fixtures import cancel, hold, make_store, simple_store
+from bpt5.test.m7_fixtures import expired_store
 
 
 class TestReserveStockBoundaryValues(unittest.TestCase):
@@ -91,6 +92,35 @@ class TestReserveStockBoundaryValues(unittest.TestCase):
         store = simple_store(10, [(3, "2026-12-10", "active")])
         with self.assertRaises(ValueError):
             cancel(store, "RS0001")
+
+
+class TestFreeStockWithExpiredBoundary(unittest.TestCase):
+    """10 chairs, 4 expired, so 6 are free."""
+
+    # Accept free - 1 and free
+    def test_free_minus_one_and_free(self):
+        self.assertEqual(hold(expired_store(), quantity=5).quantity, 5)
+        self.assertEqual(hold(expired_store(), quantity=6).quantity, 6)
+
+    def test_free_plus_one(self):
+        with self.assertRaises(ValueError):
+            hold(expired_store(), quantity=7)
+
+    # Use-by today is not expired yet, use-by yesterday is
+    def test_use_by_today_and_yesterday(self):
+        self.assertEqual(
+            hold(expired_store(use_by="2026-12-10"), quantity=10).quantity,
+            10)
+        with self.assertRaises(ValueError):
+            hold(expired_store(use_by="2026-12-09"), quantity=10)
+
+    def test_random_low_mid_high_expired(self):
+        # random low 1, random mid 5, random high 9 expired chairs
+        for expired in (1, 5, 9):
+            with self.subTest(expired=expired):
+                store = expired_store(expired=expired)
+                self.assertEqual(hold(store, quantity=10 - expired).quantity,
+                                 10 - expired)
 
 
 if __name__ == "__main__":

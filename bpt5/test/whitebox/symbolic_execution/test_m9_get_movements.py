@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from datetime import date
+from stock_control.movements.history import _day
 from stock_control.models import Movement, Warehouse
 from stock_control.movements.history import get_movements
 from stock_control.store import Store
@@ -82,6 +84,20 @@ class TestGetMovementsSymbolicExecution(unittest.TestCase):
     def test_leaf_l13_pc_no_movements(self):
         with self.assertRaises(LookupError):
             get_movements(make_store(empty=True))
+
+
+class TestDaySymbolic(unittest.TestCase):
+
+    # Leaf L1, not text
+    def test_leaf_l1_not_text(self):
+        self.assertIsNone(_day(None))
+
+    def test_leaf_l1_not_a_date(self):
+        self.assertIsNone(_day(""))
+
+    # Leaf L2, a date
+    def test_leaf_l2_date(self):
+        self.assertEqual(_day("2026-12-05"), date(2026, 12, 5))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
-from stock_control.models import Movement, Transfer
+from stock_control.models import Batch, Movement, Transfer
+from stock_control.movements.issuing import _use_by_order
 from stock_control.store import Store
 
 PENDING = "pending"
@@ -26,6 +27,7 @@ def transfer_stock(
         3. Enough stock at the sending site
         4. Status: pending, in transit, received
         5. Cancel returns stock
+        6. The stock's batches move with it (oldest use-by date first)
     """
     if action == "create":
         product = store.products.get(sku)
@@ -54,6 +56,21 @@ def transfer_stock(
             store.next_id("TR", store.transfers), sku, quantity,
             from_warehouse, to_warehouse, PENDING)
         store.transfers[transfer.transfer_id] = transfer
+
+        remaining = quantity
+        for batch in sorted(
+                (b for b in store.batches
+                 if b.sku == sku and b.warehouse == from_warehouse
+                 and b.quantity > 0), key=_use_by_order):
+            if remaining == 0:
+                break
+            taken = min(batch.quantity, remaining)
+            batch.quantity -= taken
+            remaining -= taken
+            store.batches.append(Batch(
+                store.next_id("B", store.batches), sku,
+                transfer.transfer_id, taken, batch.received_date,
+                batch.use_by_date, batch.cost))
         store.movements.append(Movement(
             store.next_id("MV", store.movements), sku, "transfer out",
             quantity, from_warehouse, date, user,
@@ -85,6 +102,10 @@ def transfer_stock(
         warehouse = transfer.from_warehouse
         transfer.status = CANCELLED
         kind, note = "transfer cancel", f"{transfer.transfer_id} cancelled"
+
+    for batch in store.batches:
+        if batch.warehouse == transfer.transfer_id:
+            batch.warehouse = warehouse
 
     product = store.products[transfer.sku]
     product.stock_by_warehouse[warehouse] = (

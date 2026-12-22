@@ -50,10 +50,11 @@ def add_hold(store, quantity, expires=TOMORROW, status="active", sku=SKU):
     return store.reservations[rid]
 
 
-def add_expired_batch(store, quantity, use_by=YESTERDAY):
+def add_expired_batch(store, quantity, use_by=YESTERDAY, warehouse="MAIN"):
     store.batches.append(
-        Batch("B0005", SKU, "MAIN", quantity, "2026-10-01", use_by))
+        Batch("B0005", SKU, warehouse, quantity, "2026-10-01", use_by))
     product = store.products[SKU]
     product.quantity += quantity
-    product.stock_by_warehouse["MAIN"] += quantity
+    product.stock_by_warehouse[warehouse] = (
+        product.stock_by_warehouse.get(warehouse, 0) + quantity)
     return store.batches[-1]

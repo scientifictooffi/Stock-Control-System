@@ -129,3 +129,31 @@ M9 tests run against it):
 
 The Pynguin random tests from Lab 9 are in
 `bpt5/test/blackbox/random_testing/pynguin/test_m9_get_movements_pynguin.py`.
+
+## Helper: _day
+
+Private helper in `stock_control/movements/history.py`.
+Tests: `TestDaySymbolic` in
+`bpt5/test/whitebox/symbolic_execution/test_m9_get_movements.py` and
+`TestDayConcolic` in
+`bpt5/test/whitebox/concolic_testing/test_m9_get_movements.py`.
+
+```
+Symbolic input: T (text). Used by M9 to read the date saved in a
+movement, so a bad saved date is left out instead of stopping the search.
+
+  D1: date.fromisoformat(T) raises TypeError or ValueError
+   |-T-> leaf L1: return None
+   `-F-> leaf L2: return the date
+
+PC and solutions:
+  L1: T not text                           T=None
+      T text but not a date                T=""
+  L2: T is a date                          T="2026-12-05"
+```
+
+```
+Concolic: Iteration 0 (seed): T="2026-12-05"       -> 5 Dec 2026
+Iteration 1: negate D1 -> not a date               => T="" -> None
+Iteration 2: negate D1 with another type           => T=None -> None
+```

@@ -1,10 +1,11 @@
-"""M3 adjust_stock - white-box: path coverage (9 basis paths, V(G) = 9).
+"""M3 adjust_stock - white-box: path coverage (12 basis paths, V(G) = 12).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
+from bpt5.test.m3_fixtures import batch_left, batch_store
 from stock_control.movements.adjustments import adjust_stock
 
 
@@ -69,6 +70,26 @@ class TestAdjustStockPathCoverage(unittest.TestCase):
             MAIN_QTY - 3, SKU, -3, "damaged", "MAIN", TODAY, "kim")
         self.assertEqual(self.store.movements[-1].reason,
                          "damaged, approved by kim")
+
+
+class TestAdjustBatchPaths(unittest.TestCase):
+
+    # Path 10, write-off with no batches
+    def test_path_10_write_off_no_batches(self):
+        store = make_store()
+        adjust_stock(store, SKU, -3, "damaged", "MAIN", TODAY)
+        self.assertEqual(store.batches, [])
+
+    def test_path_11_write_off_stops_after_first_batch(self):
+        store = batch_store()
+        adjust_stock(store, SKU, -4, "damaged", "MAIN", TODAY)
+        self.assertEqual(batch_left(store), {"B1": 16, "B2": 30})
+
+    # Path 12, write-off uses every batch
+    def test_path_12_write_off_uses_all_batches(self):
+        store = batch_store()
+        adjust_stock(store, SKU, -MAIN_QTY, "lost", "MAIN", TODAY, "kim")
+        self.assertEqual(batch_left(store), {"B1": 0, "B2": 0})
 
 
 if __name__ == "__main__":

@@ -48,3 +48,10 @@ def ids(lines):
 
 def snapshot(store):
     return copy.deepcopy(store)
+
+
+def transit_store(use_by="2026-11-28"):
+    """One milk batch of 10 still travelling under transfer TR0001."""
+    store = one_batch_store(use_by, stock=0)
+    store.batches[0].warehouse = "TR0001"
+    return store

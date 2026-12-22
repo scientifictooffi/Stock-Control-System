@@ -1,10 +1,11 @@
-"""M2 issue_stock - white-box: concolic testing (9 iterations).
+"""M2 issue_stock - white-box: concolic testing (13 iterations).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, SKU, TODAY, add_expired_batch, add_hold, make_store as m2_store)
+from stock_control.movements.issuing import _use_by_order
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
@@ -99,6 +100,30 @@ class TestIssueStockConcolicHoldsAndExpiry(unittest.TestCase):
     def test_iteration_11_bad_date(self):
         with self.assertRaises(ValueError):
             issue_stock(m2_store(), SKU, 5, "MAIN", "2026-13-01")
+
+
+class TestIssueStockConcolicOtherWarehouse(unittest.TestCase):
+
+    # Iteration 12, negate "expired batch is in WH"
+    def test_iteration_12_expired_elsewhere(self):
+        store = m2_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        self.assertEqual(
+            issue_stock(store, "PIP-0001", 9, "MAIN", "2026-11-11", True), 5)
+
+
+class TestUseByOrderConcolic(unittest.TestCase):
+
+    # Iteration 0, seed input with a use-by date
+    def test_iteration_0_seed(self):
+        batch = Batch("B1", "PIP-0001", "MAIN", 1, "2026-11-05",
+                      "2026-11-20")
+        self.assertEqual(_use_by_order(batch)[0], False)
+
+    def test_iteration_1_negate_d1_no_use_by(self):
+        batch = Batch("B1", "PIP-0001", "MAIN", 1, "2026-11-05", None)
+        self.assertEqual(_use_by_order(batch)[0], True)
 
 
 if __name__ == "__main__":

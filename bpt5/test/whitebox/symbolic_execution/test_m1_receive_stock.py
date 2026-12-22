@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from datetime import date
+from stock_control.movements.receiving import _parse_date
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
 from stock_control.store import Store
@@ -67,6 +69,28 @@ class TestReceiveStockSymbolicExecution(unittest.TestCase):
                               "2026-11-07")
         self.assertEqual(5, total)
         self.assertEqual("2026-11-07", store.batches[0].use_by_date)
+
+
+class TestParseDateSymbolic(unittest.TestCase):
+
+    # Leaf L1, V is not text so fromisoformat raises TypeError
+    def test_leaf_l1_not_text(self):
+        with self.assertRaises(ValueError):
+            _parse_date(None, "date")
+
+    def test_leaf_l1_not_a_real_date(self):
+        with self.assertRaises(ValueError):
+            _parse_date("2026-02-30", "date")
+
+    # Leaf L2, a date that is not written as YYYY-MM-DD
+    def test_leaf_l2_not_yyyy_mm_dd(self):
+        with self.assertRaises(ValueError):
+            _parse_date("20261107", "date")
+
+    # Leaf L3, a real date in YYYY-MM-DD
+    def test_leaf_l3_valid(self):
+        self.assertEqual(_parse_date("2026-11-07", "date"),
+                         date(2026, 11, 7))
 
 
 if __name__ == "__main__":

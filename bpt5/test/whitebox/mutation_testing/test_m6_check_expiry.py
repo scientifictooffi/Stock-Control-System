@@ -2,10 +2,10 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 76 mutants and its tests
-killed 2 (score 2.6%). test_0 kills all 2, so it is kept.
-TestCheckExpiryMutants runs 16 hand-made mutants (Lecture 10 operators)
-against the other M6 tests: all 16 are killed, score = 16 / (16 - 0) =
+changed from pytest to unittest. Pynguin made 77 mutants and its tests
+killed 2 (score 2 / 77 = 2.6%). test_0 kills all 2, so it is kept.
+TestCheckExpiryMutants runs 18 hand-made mutants (Lecture 10 operators)
+against the other M6 tests: all 18 are killed, score = 18 / (18 - 0) =
 100%.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -51,13 +51,17 @@ MUTANTS = [
         "isinstance(days, bool) and days",
     ),
     ("UOI", "if not isinstance(days, int)", "if isinstance(days, int)"),
-    ("ROR", "if batch.quantity <= 0 or", "if batch.quantity < 0 or"),
+    ("ROR", "(batch.quantity <= 0 or", "(batch.quantity < 0 or"),
     (
         "COR",
-        "if batch.quantity <= 0 or batch",
-        "if batch.quantity <= 0 and batch",
+        "(batch.quantity <= 0 or batch",
+        "(batch.quantity <= 0 and batch",
     ),
-    ("ROR", "batch.use_by_date is None:", "batch.use_by_date is not None:"),
+    (
+        "ROR",
+        "batch.use_by_date is None\n",
+        "batch.use_by_date is not None\n",
+    ),
     ("ROR", "if days_left < 0:", "if days_left <= 0:"),
     ("ROR", "elif days_left <= days:", "elif days_left < days:"),
     ("AOR", "stock - removed", "stock + removed"),
@@ -79,6 +83,16 @@ MUTANTS = [
         "SVR",
         "removed, batch.warehouse, today,",
         "batch.quantity, batch.warehouse, today,",
+    ),
+    (
+        "ROR",
+        "or batch.warehouse not in store.warehouses",
+        "or batch.warehouse in store.warehouses",
+    ),
+    (
+        "COR",
+        "is None\n                or batch.warehouse",
+        "is None\n                and batch.warehouse",
     ),
 ]
 EQUIVALENT = []

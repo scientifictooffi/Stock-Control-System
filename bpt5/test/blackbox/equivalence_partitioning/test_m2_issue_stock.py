@@ -125,5 +125,45 @@ class TestIssueStockHoldAndExpiryClasses(unittest.TestCase):
             issue_stock(self.store, SKU, 1, "MAIN", "11/11/2026")
 
 
+class TestExpiredElsewhereClasses(unittest.TestCase):
+    """MAIN 10, NORTH 5 expired, 5 held, so only 5 can be sold."""
+
+    # Reject selling stock that the hold needs, expired stock is not free
+    def test_invalid_class_hold_needs_stock(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 6, "MAIN", TODAY)
+
+    def test_valid_class_rest_can_be_sold(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        self.assertEqual(issue_stock(store, SKU, 5, "MAIN", TODAY), 5)
+
+
+class TestExpiredHereClasses(unittest.TestCase):
+    """MAIN 15 with 5 expired, NORTH 20 good, so MAIN can sell 10."""
+
+    # Reject selling expired stock even when another site has plenty
+    def test_invalid_class_expired_here(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 11, "MAIN", TODAY)
+
+    def test_valid_class_good_stock_here(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        self.assertEqual(issue_stock(store, SKU, 10, "MAIN", TODAY), 10)
+
+
 if __name__ == "__main__":
     unittest.main()

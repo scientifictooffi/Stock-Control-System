@@ -1,4 +1,4 @@
-"""M2 issue_stock - black-box: category partition (17 frames).
+"""M2 issue_stock - black-box: category partition (18 frames).
 
 Tools: TSLgenerator, unittest, coverage.py.
 """
@@ -65,52 +65,63 @@ class TestIssueStockCategoryPartition(unittest.TestCase):
         self.assertEqual(self.store.products[SKU].stock_by_warehouse["MAIN"],
                          0)
 
-    # Frame 10, one batch less than stock
-    def test_frame_10_one_batch_less_than_stock(self):
+    # Frame 11, one batch less than stock
+    def test_frame_11_one_batch_less_than_stock(self):
         self.one_batch()
         self.assertEqual(issue_stock(self.store, SKU, 4, "MAIN", TODAY), 4)
         self.assertEqual(batch(self.store, "B0001").quantity, MAIN_QTY - 4)
 
-    def test_frame_11_one_batch_more_part_orders_not_allowed(self):
+    def test_frame_12_one_batch_more_part_orders_not_allowed(self):
         self.one_batch()
         self.refused(quantity=MAIN_QTY + 1)
 
-    # Frame 12, one batch more part orders allowed
-    def test_frame_12_one_batch_more_part_orders_allowed(self):
+    # Frame 13, one batch more part orders allowed
+    def test_frame_13_one_batch_more_part_orders_allowed(self):
         self.one_batch()
         self.assertEqual(issue_stock(self.store, SKU, MAIN_QTY + 5, "MAIN",
                                      TODAY, True), MAIN_QTY)
         self.assertEqual(batch(self.store, "B0001").quantity, 0)
 
-    # Reject frame 13, one batch more nothing in stock
-    def test_frame_13_one_batch_more_nothing_in_stock(self):
+    # Reject frame 14, one batch more nothing in stock
+    def test_frame_14_one_batch_more_nothing_in_stock(self):
         self.one_batch()
         self.store.products[SKU].stock_by_warehouse["MAIN"] = 0
         self.store.products[SKU].quantity = 0
         self.refused(quantity=2, partial=True)
 
-    # Frame 14, several batches less than stock
-    def test_frame_14_several_batches_less_than_stock(self):
+    # Frame 15, several batches less than stock
+    def test_frame_15_several_batches_less_than_stock(self):
         self.assertEqual(issue_stock(self.store, SKU, 5, "MAIN", TODAY), 5)
         self.assertEqual(batch(self.store, "B0002").quantity, 0)
         self.assertEqual(batch(self.store, "B0001").quantity, 2)
         self.assertEqual(batch(self.store, "B0003").quantity, 2)
 
-    # Reject frame 15, several batches more part orders not allowed
-    def test_frame_15_several_batches_more_part_orders_not_allowed(self):
+    # Reject frame 16, several batches more part orders not allowed
+    def test_frame_16_several_batches_more_part_orders_not_allowed(self):
         self.refused(quantity=MAIN_QTY + 1)
 
-    # Frame 16, several batches more part orders allowed
-    def test_frame_16_several_batches_more_part_orders_allowed(self):
+    # Frame 17, several batches more part orders allowed
+    def test_frame_17_several_batches_more_part_orders_allowed(self):
         self.assertEqual(issue_stock(self.store, SKU, 50, "MAIN", TODAY,
                                      True), MAIN_QTY)
         self.assertEqual(self.store.products[SKU].stock_by_warehouse["MAIN"],
                          0)
 
-    def test_frame_17_several_batches_more_nothing_in_stock(self):
+    def test_frame_18_several_batches_more_nothing_in_stock(self):
         self.store.products[SKU].stock_by_warehouse["MAIN"] = 0
         self.store.products[SKU].quantity = 0
         self.refused(quantity=1, partial=True)
+
+
+class TestIssueStockExpiredElsewhereFrame(unittest.TestCase):
+
+    # Frame 10, expired stock in another warehouse is not free for holds
+    def test_frame_10_expired_stock_in_another_warehouse_single(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 6, "MAIN", TODAY)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
-"""M3 adjust_stock - white-box: concolic testing (8 iterations).
+"""M3 adjust_stock - white-box: concolic testing (10 iterations).
 
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m3_fixtures import batch_left, batch_store as m3_batch_store
 from stock_control.models import Product, User, Warehouse
 from stock_control.movements.adjustments import adjust_stock
 from stock_control.store import Store
@@ -63,6 +64,22 @@ class TestAdjustStockConcolic(unittest.TestCase):
         with self.assertRaises(KeyError):
             adjust_stock(make_store(), "XYZ-9999", 0, "stolen", "EAST",
                          "2026-11-14", "kim")
+
+
+class TestAdjustConcolicBatches(unittest.TestCase):
+
+    # Iteration 8, negate D9 so the stock has batches
+    def test_iteration_8_negate_d9_batches(self):
+        store = m3_batch_store()
+        adjust_stock(store, "PIP-0001", -25, "damaged", "MAIN",
+                     "2026-11-14", "kim")
+        self.assertEqual(batch_left(store), {"B1": 0, "B2": 25})
+
+    def test_iteration_9_negate_d8_found_stock(self):
+        store = m3_batch_store()
+        adjust_stock(store, "PIP-0001", 2, "count error", "MAIN",
+                     "2026-11-14")
+        self.assertEqual(batch_left(store), {"B1": 20, "B2": 30})
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, make_store)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.movements.reservations import reserve_stock
 
 
@@ -58,6 +59,14 @@ class TestReserveStockStatementCoverage(unittest.TestCase):
         reservation = hold(self.store, quantity=7)
         self.assertEqual(reservation.status, "active")
         self.assertEqual(self.store.reservations["RS0002"].status, "expired")
+
+
+class TestReserveStatementsExpired(unittest.TestCase):
+
+    # Runs the expired stock lines
+    def test_expired_lines(self):
+        with self.assertRaises(ValueError):
+            hold(expired_store(), quantity=8)
 
 
 if __name__ == "__main__":

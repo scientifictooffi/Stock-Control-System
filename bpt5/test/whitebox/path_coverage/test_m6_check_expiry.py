@@ -1,9 +1,10 @@
-"""M6 check_expiry - white-box: path coverage (8 paths).
+"""M6 check_expiry - white-box: path coverage (9 paths).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m6_fixtures import MILK, TODAY, make_store, one_batch_store
+from bpt5.test.m6_fixtures import transit_store
 from stock_control.movements.batches import check_expiry
 from stock_control.store import Store
 
@@ -52,6 +53,18 @@ class TestCheckExpiryPathCoverage(unittest.TestCase):
     def test_path_8_not_shown(self):
         result = check_expiry(one_batch_store("2026-12-25"), TODAY, 7)
         self.assertEqual((result["expiring"], result["expired"]), ([], []))
+
+
+class TestCheckExpiryInTransitPath(unittest.TestCase):
+
+    # Path 9, batch in transit is skipped
+    def test_path_9_batch_in_transit(self):
+        store = transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

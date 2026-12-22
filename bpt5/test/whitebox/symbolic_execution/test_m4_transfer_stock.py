@@ -3,6 +3,7 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m4_fixtures import batch_store as m4_batch_store, batch_total
 from stock_control.models import Product, Transfer, Warehouse
 from stock_control.movements.transfers import transfer_stock
 from stock_control.store import Store
@@ -90,6 +91,22 @@ class TestTransferStockSymbolicExecution(unittest.TestCase):
         self.assertEqual("cancelled", change(store, "cancel").status)
         self.assertEqual(20, store.products["PIP-0001"].stock_by_warehouse[
             "MAIN"])
+
+
+class TestTransferSymbolicBatches(unittest.TestCase):
+
+    # Leaf L13, QTY <= B1 so one batch is split
+    def test_leaf_split_first_batch(self):
+        store = m4_batch_store()
+        transfer_stock(store, "PIP-0001", 5, "MAIN", "NORTH")
+        self.assertEqual(batch_total(store, "TR0001"), 5)
+
+    def test_leaf_cancel_returns_batches(self):
+        # PC is ACTION = cancel & status pending, batches go back to FROM
+        store = m4_batch_store()
+        transfer_stock(store, "PIP-0001", 25, "MAIN", "NORTH")
+        transfer_stock(store, None, None, None, None, "cancel", "TR0001")
+        self.assertEqual(batch_total(store, "MAIN"), 50)
 
 
 if __name__ == "__main__":

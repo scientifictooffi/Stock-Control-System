@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m6_fixtures import (
     BREAD, MILK, TODAY, ids, make_store, snapshot)
+from bpt5.test.m6_fixtures import transit_store
 from stock_control.models import Batch
 from stock_control.movements.batches import check_expiry
 from stock_control.movements.issuing import issue_stock
@@ -117,6 +118,18 @@ class TestCheckExpiryEquivalencePartitioning(unittest.TestCase):
         result = self.check(days=7)
         self.assertEqual([line["batch_id"] for line in result["expiring"]],
                          ["B2", "B0", "B3"])
+
+
+class TestCheckExpiryInTransitClass(unittest.TestCase):
+
+    # Reject a batch still in transit, it is checked when it arrives
+    def test_invalid_class_batch_in_transit_not_checked(self):
+        store = transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

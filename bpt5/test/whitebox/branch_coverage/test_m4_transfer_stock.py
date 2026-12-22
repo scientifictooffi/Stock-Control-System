@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, UNKNOWN_SKU, add_transfer, make_store, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -74,6 +75,24 @@ class TestTransferStockBranchCoverage(unittest.TestCase):
         add_transfer(self.store, "in transit")
         self.assertEqual(self.change("cancel").status, "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
+
+
+class TestTransferBatchBranches(unittest.TestCase):
+
+    # Loop stops early (remaining == 0 True) and batch moved (True)
+    def test_stop_early_and_move(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        transfer_stock(store, None, None, None, None, "cancel", "TR0001")
+        self.assertEqual(batch_total(store, "MAIN"), 50)
+
+    def test_all_batches_used_and_others_not_moved(self):
+        store = batch_store()
+        transfer_stock(store, SKU, MAIN_QTY, "MAIN", "NORTH")
+        transfer_stock(store, None, None, None, None, "dispatch", "TR0001")
+        transfer_stock(store, None, None, None, None, "receive", "TR0001")
+        self.assertEqual(batch_total(store, "NORTH"), 55)
+        self.assertEqual(batch_total(store, "MAIN"), 0)
 
 
 if __name__ == "__main__":

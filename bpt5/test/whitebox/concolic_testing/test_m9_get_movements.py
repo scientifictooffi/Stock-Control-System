@@ -3,6 +3,8 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from datetime import date
+from stock_control.movements.history import _day
 from stock_control.models import Movement, Warehouse
 from stock_control.movements.history import get_movements
 from stock_control.store import Store
@@ -80,6 +82,20 @@ class TestGetMovementsConcolic(unittest.TestCase):
     def test_iteration_12_negate_d1_unknown_warehouse(self):
         with self.assertRaises(ValueError):
             run(warehouse="EAST")
+
+
+class TestDayConcolic(unittest.TestCase):
+
+    # Iteration 0, seed input
+    def test_iteration_0_seed(self):
+        self.assertEqual(_day("2026-12-05"), date(2026, 12, 5))
+
+    def test_iteration_1_negate_d1_empty(self):
+        self.assertIsNone(_day(""))
+
+    # Iteration 2, negate D1 with a value that is not text
+    def test_iteration_2_negate_d1_none(self):
+        self.assertIsNone(_day(None))
 
 
 if __name__ == "__main__":

@@ -2,11 +2,11 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 111 mutants (110 checked)
-and its tests killed 3 (score 3 / 110 = 2.7%). test_1 kills all 3, so it is
-kept. TestIssueStockMutants runs 31 hand-made mutants (Lecture 10
-operators) against the other M2 tests: 30 are killed and 1 is equivalent
-(remaining is never below 0), score = 30 / (31 - 1) = 100%.
+changed from pytest to unittest. Pynguin made 118 mutants (117 checked)
+and its tests killed 3 (score 3 / 117 = 2.6%). test_1 kills all 3, so it is
+kept. TestIssueStockMutants runs 35 hand-made mutants (Lecture 10
+operators) against the other M2 tests: 34 are killed and 1 is equivalent
+(remaining is never below 0), score = 34 / (35 - 1) = 100%.
 
 Tools: Pynguin, unittest, coverage.py.
 """
@@ -58,8 +58,8 @@ MUTANTS = [
     ("ROR", "if remaining > 0:", "if remaining >= 0:"),
     (
         "COR",
-        "if b.sku != sku or b.warehouse != warehouse",
-        "if b.sku != sku and b.warehouse != warehouse",
+        "if b.sku != sku or b.quantity <= 0:",
+        "if b.sku != sku and b.quantity <= 0:",
     ),
     ("AOR", "batch.quantity -= taken", "batch.quantity += taken"),
     ("AOR", "product.quantity -= to_issue", "product.quantity += to_issue"),
@@ -97,11 +97,31 @@ MUTANTS = [
         "is not None\n                or _parse_date",
     ),
     ("AOR", "held += reservation.quantity", "held -= reservation.quantity"),
-    ("AOR", "expired += b.quantity", "expired -= b.quantity"),
-    ("AOR", "in_stock - expired", "in_stock + expired"),
+    ("AOR", "expired_all += b.quantity", "expired_all -= b.quantity"),
+    ("AOR", "in_stock - expired_here", "in_stock + expired_here"),
     ("AOR", "product.quantity - held", "product.quantity + held"),
     ("SVR", "max(0, min(", "max(1, min("),
     ("SVR", "max(0, min(", "max(0, max("),
+    (
+        "AOR",
+        "expired_here += b.quantity",
+        "expired_here -= b.quantity",
+    ),
+    (
+        "ROR",
+        "            if b.warehouse == warehouse:",
+        "            if b.warehouse != warehouse:",
+    ),
+    (
+        "ROR",
+        "        elif b.warehouse == warehouse:",
+        "        elif b.warehouse != warehouse:",
+    ),
+    (
+        "AOR",
+        "- held - expired_all))",
+        "- held + expired_all))",
+    ),
 ]
 EQUIVALENT = [
     ("ROR", "if remaining == 0:", "if remaining <= 0:"),
@@ -131,20 +151,33 @@ class TestIssueStockPynguinMutation(unittest.TestCase):
     # Pynguin test that catches its mutants
     def test_1(self):
         def var_0(*args, **kwargs):
-            return 3510
+            return []
 
-        var_1 = complex
-        var_2 = issuing_.Store(
-            warehouses=var_1, transfers=2669.31, product_suppliers=-1436.64
+        var_1 = issuing_.Store(categories=[0], suppliers=[], audit_log=var_0)
+        var_3 = "55"
+        var_4 = -1737
+        var_5 = "R\x0cj"
+        var_6 = "F}waJ9fJ_3IIm1t"
+        var_7 = "\t0B"
+        var_8 = issuing_.Movement(
+            movement_id=b"\t\xc8dq_\xc10",
+            sku=var_3,
+            movement_type=(-1685,),
+            quantity=var_4,
+            warehouse=var_0,
+            date=var_5,
+            user=var_6,
+            reason=var_7,
         )
-        var_4 = var_2.__eq__(other=var_0)
+        var_11 = object
         with self.assertRaises(KeyError):
             issuing_.issue_stock(
-                store=var_2,
-                sku=var_4,
-                quantity=var_0,
-                warehouse=var_0,
-                date=None,
+                store=var_1,
+                sku=2159,
+                quantity=var_11,
+                warehouse=var_8,
+                date=var_4,
+                user=var_6,
             )
 
 
