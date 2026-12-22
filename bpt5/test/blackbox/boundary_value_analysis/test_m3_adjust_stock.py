@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, make_store)
+from bpt5.test.m3_fixtures import batch_left, batch_store
 from stock_control.movements.adjustments import adjust_stock
 
 
@@ -92,6 +93,33 @@ class TestAdjustStockBoundaryValues(unittest.TestCase):
     def test_random_high_change_is_rejected(self):
         with self.assertRaises(ValueError):
             adjust_stock(self.store, SKU, 31, "count error", "MAIN", TODAY)
+
+
+class TestWriteOffBatchBoundary(unittest.TestCase):
+    """B1 holds 20, so 19, 20 and 21 are the edges of the first batch."""
+
+    def left(self, change):
+        store = batch_store()
+        adjust_stock(store, SKU, change, "damaged", "MAIN", TODAY, "kim")
+        return batch_left(store)
+
+    # B1 - 1 leaves 1 item in B1
+    def test_one_less_than_first_batch(self):
+        self.assertEqual(self.left(-19), {"B1": 1, "B2": 30})
+
+    def test_exactly_first_batch(self):
+        self.assertEqual(self.left(-20), {"B1": 0, "B2": 30})
+
+    # B1 + 1 also takes 1 from B2
+    def test_one_more_than_first_batch(self):
+        self.assertEqual(self.left(-21), {"B1": 0, "B2": 29})
+
+    def test_random_low_mid_high(self):
+        # random low 2, random mid 27, random high 46
+        for change in (-2, -27, -46):
+            with self.subTest(change=change):
+                self.assertEqual(sum(self.left(change).values()),
+                                 MAIN_QTY + change)
 
 
 if __name__ == "__main__":

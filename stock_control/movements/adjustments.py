@@ -1,4 +1,5 @@
 from stock_control.models import Movement
+from stock_control.movements.issuing import _use_by_order
 from stock_control.store import Store
 
 REASONS = ("damaged", "lost", "count error")
@@ -17,6 +18,7 @@ def adjust_stock(
         1. Reason must be damaged, lost or count error
         2. Big changes (over 10% or over 500 pounds) need manager approval
         3. Stock cannot go below 0
+        4. Items written off are taken from the batches (oldest use-by first)
     """
     product = store.products.get(sku)
     if product is None:
@@ -45,6 +47,18 @@ def adjust_stock(
         if (approver is None or approver.role != "manager"
                 or not approver.active):
             raise ValueError("this change needs manager approval")
+
+    if quantity_change < 0:
+        remaining = -quantity_change
+        for batch in sorted(
+                (b for b in store.batches
+                 if b.sku == sku and b.warehouse == warehouse
+                 and b.quantity > 0), key=_use_by_order):
+            if remaining == 0:
+                break
+            taken = min(batch.quantity, remaining)
+            batch.quantity -= taken
+            remaining -= taken
 
     product.quantity += quantity_change
     product.stock_by_warehouse[warehouse] = stock + quantity_change

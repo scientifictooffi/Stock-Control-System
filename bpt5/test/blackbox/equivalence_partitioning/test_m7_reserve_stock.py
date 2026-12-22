@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TABLE, TODAY, UNKNOWN_SKU, cancel, hold, make_store, snapshot)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.movements.reservations import reserve_stock
 
 
@@ -129,6 +130,25 @@ class TestReserveStockEquivalencePartitioning(unittest.TestCase):
     # Reject cancel already ended
     def test_cancel_already_ended(self):
         self.assert_refused(ValueError, lambda: cancel(self.store, "RS0002"))
+
+
+class TestExpiredStockClasses(unittest.TestCase):
+
+    # Accept a hold that fits in the stock that is not expired
+    def test_valid_class_hold_fits_good_stock(self):
+        self.assertEqual(hold(expired_store(), quantity=6).quantity, 6)
+
+    # Reject a hold that needs expired stock (M6)
+    def test_invalid_class_hold_needs_expired_stock(self):
+        store = expired_store()
+        before = snapshot(store)
+        with self.assertRaises(ValueError):
+            hold(store, quantity=7)
+        self.assertEqual(store, before)
+
+    def test_invalid_class_only_expired_stock(self):
+        with self.assertRaises(ValueError):
+            hold(expired_store(expired=10), quantity=1)
 
 
 if __name__ == "__main__":

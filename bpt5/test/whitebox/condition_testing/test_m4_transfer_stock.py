@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, SKU, UNKNOWN_SKU, add_transfer, make_store, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 D9_TABLE = [
@@ -120,6 +121,38 @@ class TestTransferStockConditionTesting(unittest.TestCase):
                     transfer = transfer_stock(store, None, None, None, None,
                                               action, "TR0001")
                     self.assertEqual(transfer.status, result)
+
+
+class TestBatchFilterCondition(unittest.TestCase):
+    """b.sku == sku and b.warehouse == from and b.quantity > 0"""
+
+    def moved_ids(self, store):
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        return [b.batch_id for b in store.batches if b.quantity == 0]
+
+    # Other product (F, -, -), its batch is not used
+    def test_other_product_f(self):
+        store = batch_store()
+        store.batches[0].sku = "TAP-0001"
+        self.assertEqual(self.moved_ids(store), [])
+        self.assertEqual(store.batches[0].quantity, 20)
+
+    def test_other_warehouse_t_f(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[2].quantity, 5)
+
+    # Empty batch (T, T, F) is skipped
+    def test_empty_batch_t_t_f(self):
+        store = batch_store()
+        store.batches[0].quantity = 0
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[1].quantity, 25)
+
+    def test_all_true(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[0].quantity, 15)
 
 
 if __name__ == "__main__":

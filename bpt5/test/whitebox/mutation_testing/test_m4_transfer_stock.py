@@ -2,11 +2,11 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 92 mutants and its tests
-killed 26 (score 28.3%). test_0 and test_14 kill all 26, so they are kept.
-TestTransferStockMutants runs 18 hand-made mutants (Lecture 10 operators)
-against the other M4 tests: all 18 are killed, score = 18 / (18 - 0) =
-100%.
+changed from pytest to unittest. Pynguin made 116 mutants and its tests
+killed 25 (score 25 / 116 = 21.6%). test_0 and test_6 kill all 25, so they
+are kept. TestTransferStockMutants runs 26 hand-made mutants (Lecture 10
+operators) against the other M4 tests: all 26 are killed, score =
+26 / (26 - 0) = 100%.
 
 Tools: Pynguin, unittest, coverage.py.
 """
@@ -86,6 +86,46 @@ MUTANTS = [
         ".get(warehouse, 0) - transfer.quantity)",
     ),
     ("SVR", 'sku, "transfer out",', 'sku, "transfer in",'),
+    (
+        "COR",
+        "if b.sku == sku and b.warehouse == from_warehouse",
+        "if b.sku == sku or b.warehouse == from_warehouse",
+    ),
+    (
+        "ROR",
+        "            if remaining == 0:",
+        "            if remaining != 0:",
+    ),
+    (
+        "AOR",
+        "remaining -= taken",
+        "remaining += taken",
+    ),
+    (
+        "AOR",
+        "batch.quantity -= taken",
+        "batch.quantity += taken",
+    ),
+    (
+        "SVR",
+        "taken = min(batch.quantity, remaining)",
+        "taken = max(batch.quantity, remaining)",
+    ),
+    (
+        "SVR",
+        "transfer.transfer_id, taken,",
+        "to_warehouse, taken,",
+    ),
+    (
+        "ROR",
+        "if batch.warehouse == transfer.transfer_id:",
+        "if batch.warehouse != transfer.transfer_id:",
+    ),
+    (
+        "SVR",
+        "            batch.warehouse = warehouse",
+        "            batch.warehouse = transfer.to_warehouse",
+    ),
 ]
 EQUIVALENT = []
 
@@ -136,8 +176,8 @@ class TestTransferStockPynguinMutation(unittest.TestCase):
             )
 
     # Pynguin test that catches its mutants
-    def test_14(self):
-        var_0 = "'_iM \t*DuM"
+    def test_6(self):
+        var_0 = transfers_.Store()
         self.assertEqual(transfers_.RECEIVED, "received")
         self.assertEqual(transfers_.CANCELLED, "cancelled")
         self.assertEqual(
@@ -148,30 +188,13 @@ class TestTransferStockPynguinMutation(unittest.TestCase):
                 "cancel": ("pending", "in transit"),
             },
         )
-        var_1 = "M"
-        var_2 = "5Z<dy#!)?OYxnt"
-        var_3 = transfers_.Movement(
-            movement_id=var_0,
-            sku=["d`\x0c?`q/?:$ey_~;l", -2973.78, 963],
-            movement_type=-2137.65,
-            quantity=b"\xeb\xe2+\x06\xd3\xa4\xd9*\xe0\xfe\x84h\x9b\xa95p\xb5",
-            warehouse=var_0,
-            date=var_1,
-            user=var_2,
-        )
-        var_4 = var_3.__eq__(other=var_1)
-        var_5 = transfers_.Store(
-            warehouses=(), suppliers=var_4, product_suppliers=677.18
-        )
-        var_6 = list
         with self.assertRaises(KeyError):
             transfers_.transfer_stock(
-                store=var_5,
-                sku=var_6,
-                quantity=var_6,
-                from_warehouse={-1579, -550.51},
-                to_warehouse=None,
-                user={"create": True, "create": 1353},
+                store=var_0,
+                sku=None,
+                quantity=var_0,
+                from_warehouse=var_0,
+                to_warehouse=var_0,
             )
 
 

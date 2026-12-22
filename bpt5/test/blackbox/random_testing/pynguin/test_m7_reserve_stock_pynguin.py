@@ -2,7 +2,7 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Branch coverage 8%: every random
+changed from pytest to unittest. Branch coverage 6%: every random
 input breaks the first rule, so each test expects ValueError.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -18,6 +18,7 @@ reservations_ = sys.modules["stock_control.movements.reservations"]
 
 class TestReserveStockPynguinRandom(unittest.TestCase):
 
+    # Random input from Pynguin raises ValueError
     def test_0(self):
         var_0 = dict
         with self.assertRaises(ValueError):
@@ -64,7 +65,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=var_0,
             )
 
-    # Random input from Pynguin raises ValueError
     def test_4(self):
         var_0 = abs
         with self.assertRaises(ValueError):
@@ -77,6 +77,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 hold_days=None,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_5(self):
         var_0 = "=ZA-lh1)#FK"
         var_1 = 0
@@ -150,6 +151,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_1,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_8(self):
         var_0 = abs
         with self.assertRaises(ValueError):
@@ -162,7 +164,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=complex(-4118.0, 369.252942),
             )
 
-    # Random input from Pynguin raises ValueError
     def test_9(self):
         var_0 = "uMINY$DQQ"
         var_1 = -3298
@@ -210,7 +211,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_0,
             )
 
-    # Random input from Pynguin raises ValueError
     def test_11(self):
         var_0 = "8is\ne\njOX{(qL{"
         var_1 = str
@@ -249,6 +249,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 hold_days=complex(1906.7505, 701.23),
             )
 
+    # Random input from Pynguin raises ValueError
     def test_13(self):
         var_0 = bool
         with self.assertRaises(ValueError):
@@ -271,6 +272,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=b"@sT\xae|x\x89",
             )
 
+    # Random input from Pynguin raises ValueError
     def test_15(self):
         def var_0(*args, **kwargs):
             return -924
@@ -313,6 +315,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=-756,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_17(self):
         def var_0(*args, **kwargs):
             return []
@@ -348,7 +351,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_0,
             )
 
-    # Random input from Pynguin raises ValueError
     def test_19(self):
         var_0 = float
         with self.assertRaises(ValueError):
@@ -392,7 +394,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=(),
             )
 
-    # Random input from Pynguin raises ValueError
     def test_21(self):
         var_0 = tuple
         with self.assertRaises(ValueError):
@@ -433,7 +434,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 reservation_id=var_0,
             )
 
-    # Random input from Pynguin raises ValueError
     def test_24(self):
         var_0 = float
         with self.assertRaises(ValueError):
@@ -527,6 +527,7 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 today=var_5,
             )
 
+    # Random input from Pynguin raises ValueError
     def test_28(self):
         var_0 = reservations_.Store(warehouses=False, transfers=False)
 
@@ -544,7 +545,6 @@ class TestReserveStockPynguinRandom(unittest.TestCase):
                 action=var_1,
             )
 
-    # Random input from Pynguin raises ValueError
     def test_29(self):
         def var_0(*args, **kwargs):
             return []

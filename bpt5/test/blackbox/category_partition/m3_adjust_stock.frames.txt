@@ -42,104 +42,117 @@ Test Case 9  		<error>
    Stock after change :  below 0
 
 
-Test Case 10 		(Key = 1.1.1.1.1.1.1.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  small
-   Approval           :  not needed
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 10 		<single>
+   Batches in the warehouse :  write-off taken from batches
 
 
-Test Case 11 		(Key = 1.1.1.1.1.2.2.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 10 percent
-   Approval           :  active manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 11 		(Key = 1.1.1.1.1.1.1.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  small
+   Approval                 :  not needed
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 12 		(Key = 1.1.1.1.1.2.3.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 10 percent
-   Approval           :  not a manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 12 		(Key = 1.1.1.1.1.2.2.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 10 percent
+   Approval                 :  active manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 13 		(Key = 1.1.1.1.1.2.4.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 10 percent
-   Approval           :  inactive manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 13 		(Key = 1.1.1.1.1.2.3.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 10 percent
+   Approval                 :  not a manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 14 		(Key = 1.1.1.1.1.2.5.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 10 percent
-   Approval           :  missing
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 14 		(Key = 1.1.1.1.1.2.4.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 10 percent
+   Approval                 :  inactive manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 15 		(Key = 1.1.1.1.1.3.2.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 500 pounds
-   Approval           :  active manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 15 		(Key = 1.1.1.1.1.2.5.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 10 percent
+   Approval                 :  missing
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 16 		(Key = 1.1.1.1.1.3.3.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 500 pounds
-   Approval           :  not a manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 16 		(Key = 1.1.1.1.1.3.2.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 500 pounds
+   Approval                 :  active manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 17 		(Key = 1.1.1.1.1.3.4.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 500 pounds
-   Approval           :  inactive manager
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 17 		(Key = 1.1.1.1.1.3.3.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 500 pounds
+   Approval                 :  not a manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-Test Case 18 		(Key = 1.1.1.1.1.3.5.1.)
-   Product            :  exists
-   Reason             :  damaged
-   Change             :  negative
-   Warehouse          :  existing
-   Stock after change :  0 or more
-   Size               :  over 500 pounds
-   Approval           :  missing
-   Store              :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+Test Case 18 		(Key = 1.1.1.1.1.3.4.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 500 pounds
+   Approval                 :  inactive manager
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
 
 
-	18 test frames generated and written to the standard output
+Test Case 19 		(Key = 1.1.1.1.1.3.5.1.1.)
+   Product                  :  exists
+   Reason                   :  damaged
+   Change                   :  negative
+   Warehouse                :  existing
+   Stock after change       :  0 or more
+   Size                     :  over 500 pounds
+   Approval                 :  missing
+   Batches in the warehouse :  none
+   Store                    :  MAIN and NORTH warehouses, pipe and dear tap, managers and staff
+
+
+	19 test frames generated and written to the standard output
 

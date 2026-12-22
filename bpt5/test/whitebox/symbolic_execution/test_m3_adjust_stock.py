@@ -3,6 +3,7 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m3_fixtures import batch_left, batch_store as m3_batch_store
 from stock_control.models import Product, User, Warehouse
 from stock_control.movements.adjustments import adjust_stock
 from stock_control.store import Store
@@ -66,6 +67,23 @@ class TestAdjustStockSymbolicExecution(unittest.TestCase):
         self.assertEqual(30, adjust_stock(store, "PIP-0001", -20, "lost",
                                           "MAIN", "2026-11-14", "kim"))
         self.assertEqual(-20, store.movements[0].quantity)
+
+
+class TestAdjustSymbolicBatches(unittest.TestCase):
+
+    # PC is CHANGE < 0 & -CHANGE <= B1, one batch reduced
+    def test_leaf_write_off_one_batch(self):
+        store = m3_batch_store()
+        adjust_stock(store, "PIP-0001", -5, "damaged", "MAIN",
+                     "2026-11-14")
+        self.assertEqual(batch_left(store), {"B1": 15, "B2": 30})
+
+    def test_leaf_found_stock(self):
+        # PC is CHANGE > 0, batches unchanged
+        store = m3_batch_store()
+        adjust_stock(store, "PIP-0001", 2, "count error", "MAIN",
+                     "2026-11-14")
+        self.assertEqual(batch_left(store), {"B1": 20, "B2": 30})
 
 
 if __name__ == "__main__":

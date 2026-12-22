@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -77,6 +78,17 @@ class TestTransferStockStatementCoverage(unittest.TestCase):
         add_transfer(self.store, "pending")
         self.assertEqual(self.change("cancel").status, "cancelled")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
+
+
+class TestTransferStatementsBatches(unittest.TestCase):
+
+    # Runs the batch lines of create and receive
+    def test_batch_lines(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 25, "MAIN", "NORTH", date=TODAY)
+        transfer_stock(store, None, None, None, None, "dispatch", "TR0001")
+        transfer_stock(store, None, None, None, None, "receive", "TR0001")
+        self.assertEqual(batch_total(store, "NORTH"), 30)
 
 
 if __name__ == "__main__":

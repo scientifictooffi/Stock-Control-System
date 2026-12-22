@@ -1,10 +1,11 @@
-"""M7 reserve_stock - white-box: path coverage (15 basis paths).
+"""M7 reserve_stock - white-box: path coverage (17 basis paths).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TABLE, TODAY, UNKNOWN_SKU, cancel, hold, simple_store)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
 
@@ -93,6 +94,19 @@ class TestReserveStockPathCoverage(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             hold(store, quantity=7)
         self.assertIn("not enough free stock", str(ctx.exception))
+
+
+class TestReserveExpiredPaths(unittest.TestCase):
+
+    # Path 16, expired batch makes the hold too big
+    def test_path_16_expired_batch_counted(self):
+        with self.assertRaises(ValueError):
+            hold(expired_store(), quantity=7)
+
+    def test_path_17_batch_not_expired(self):
+        self.assertEqual(
+            hold(expired_store(use_by="2027-01-01"), quantity=10).quantity,
+            10)
 
 
 if __name__ == "__main__":

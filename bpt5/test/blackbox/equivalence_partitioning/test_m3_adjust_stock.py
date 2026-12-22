@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m3_fixtures import (
     DEAR_SKU, MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store, snapshot)
+from bpt5.test.m3_fixtures import batch_left, batch_store
 from stock_control.movements.adjustments import adjust_stock
 
 
@@ -106,6 +107,26 @@ class TestAdjustStockEquivalencePartitioning(unittest.TestCase):
     def test_unknown_approver(self):
         self.assert_refused(ValueError, SKU, -20, "lost", "MAIN", TODAY,
                             "bob")
+
+
+class TestAdjustBatchClasses(unittest.TestCase):
+    def setUp(self):
+        self.store = batch_store()
+
+    # Accept, a write-off comes out of the oldest batch first
+    def test_valid_class_write_off_takes_from_batch(self):
+        adjust_stock(self.store, SKU, -5, "damaged", "MAIN", TODAY)
+        self.assertEqual(batch_left(self.store), {"B1": 15, "B2": 30})
+
+    def test_valid_class_found_stock_leaves_batches(self):
+        adjust_stock(self.store, SKU, 5, "count error", "MAIN", TODAY)
+        self.assertEqual(batch_left(self.store), {"B1": 20, "B2": 30})
+
+    # Accept, writing off everything empties every batch
+    def test_valid_class_write_off_all(self):
+        adjust_stock(self.store, SKU, -MAIN_QTY, "lost", "MAIN", TODAY,
+                     "kim")
+        self.assertEqual(batch_left(self.store), {"B1": 0, "B2": 0})
 
 
 if __name__ == "__main__":

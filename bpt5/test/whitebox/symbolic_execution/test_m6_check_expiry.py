@@ -3,6 +3,7 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m6_fixtures import transit_store as m6_transit_store
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.batches import check_expiry
 from stock_control.store import Store
@@ -69,6 +70,18 @@ class TestCheckExpirySymbolicExecution(unittest.TestCase):
     def test_leaf_l9_pc_no_batches(self):
         result = run(make_store(batch=False))
         self.assertEqual(([], []), (result["expiring"], result["expired"]))
+
+
+class TestCheckExpiryInTransitSymbolic(unittest.TestCase):
+
+    # Leaf L3, WH not in WAREHOUSES so skipped
+    def test_leaf_l3_in_transit(self):
+        store = m6_transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

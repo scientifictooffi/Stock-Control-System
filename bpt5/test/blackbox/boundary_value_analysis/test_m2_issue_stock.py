@@ -177,5 +177,47 @@ class TestUseByExpiryBoundary(unittest.TestCase):
         self.assertEqual(b.quantity, 5)
 
 
+class TestExpiredElsewhereBoundary(unittest.TestCase):
+    """Free = 15 in stock - 5 held - 5 expired in NORTH = 5."""
+
+    # Accept free
+    def test_free_is_accepted(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        self.assertEqual(issue_stock(store, SKU, 5, "MAIN", TODAY), 5)
+
+    # Reject free + 1
+    def test_free_plus_one_is_rejected(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 6, "MAIN", TODAY)
+
+
+class TestExpiredHereBoundary(unittest.TestCase):
+    """MAIN 15 with 5 expired, NORTH 20 good, so 10 is the edge."""
+
+    # Accept 10, the good stock in MAIN
+    def test_good_stock_here_is_accepted(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        self.assertEqual(issue_stock(store, SKU, 10, "MAIN", TODAY), 10)
+
+    # Reject 11
+    def test_good_stock_here_plus_one_is_rejected(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        with self.assertRaises(ValueError):
+            issue_stock(store, SKU, 11, "MAIN", TODAY)
+
+
 if __name__ == "__main__":
     unittest.main()

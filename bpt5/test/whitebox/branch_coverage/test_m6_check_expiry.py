@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m6_fixtures import TODAY, ids, make_store, one_batch_store
+from bpt5.test.m6_fixtures import transit_store
 from stock_control.movements.batches import check_expiry
 from stock_control.store import Store
 
@@ -39,6 +40,18 @@ class TestCheckExpiryBranchCoverage(unittest.TestCase):
         self.assertEqual(ids(result["expired"]), ["B1"])
         self.assertEqual(ids(result["expiring"]), ["B2", "B3"])
         self.assertNotIn("B4", ids(result["expiring"]))
+
+
+class TestCheckExpiryInTransitBranch(unittest.TestCase):
+
+    # Skip branch True because the batch is in transit
+    def test_in_transit_true(self):
+        store = transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

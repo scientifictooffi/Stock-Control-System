@@ -1,4 +1,4 @@
-"""M2 issue_stock - white-box: path coverage (15 basis paths, V(G) = 15).
+"""M2 issue_stock - white-box: path coverage (17 basis paths, V(G) = 17).
 
 Tools: unittest, coverage.py.
 """
@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, add_expired_batch,
     add_hold, make_store, snapshot)
+from stock_control.models import Batch
 from stock_control.movements.issuing import issue_stock
 
 
@@ -115,6 +116,37 @@ class TestIssueStockPathCoverage(unittest.TestCase):
         self.before = snapshot(self.store)
         self.assert_path_refused(
             ValueError, "10 available", SKU, 11, "MAIN", TODAY)
+
+
+class TestIssueStockPathsOtherWarehouse(unittest.TestCase):
+
+    # Path 16, expired batch in another warehouse is counted for holds
+    def test_path_16_expired_in_other_warehouse(self):
+        store = make_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        self.assertEqual(
+            issue_stock(store, SKU, 20, "MAIN", TODAY, True), 5)
+
+    def test_path_17_good_batch_in_other_warehouse_skipped(self):
+        store = make_store()
+        store.batches.append(Batch("B0009", SKU, "NORTH", 4, "2026-11-01",
+                                   None))
+        issue_stock(store, SKU, MAIN_QTY, "MAIN", TODAY)
+        self.assertEqual(store.batches[-1].quantity, 4)
+
+
+class TestIssueStockPathExpiredHere(unittest.TestCase):
+
+    # Path 15 again, the expired batch here is the limit
+    def test_path_15_expired_here_is_the_limit(self):
+        store = make_store()
+        add_expired_batch(store, 5)
+        product = store.products[SKU]
+        product.quantity += 20
+        product.stock_by_warehouse["NORTH"] = 20
+        self.assertEqual(
+            issue_stock(store, SKU, 30, "MAIN", TODAY, True), 10)
 
 
 if __name__ == "__main__":

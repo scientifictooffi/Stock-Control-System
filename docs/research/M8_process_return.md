@@ -116,3 +116,38 @@ M8 tests run against it):
 
 The Pynguin random tests from Lab 9 are in
 `bpt5/test/blackbox/random_testing/pynguin/test_m8_process_return_pynguin.py`.
+
+## Helper: _whole_above_zero
+
+Private helper in `stock_control/movements/returns.py`. It checks the
+quantity returned and the quantity bought. It is the same as the M7 copy, so
+the tree is the same.
+Tests: `TestWholeAboveZeroSymbolic` in
+`bpt5/test/whitebox/symbolic_execution/test_m8_process_return.py` and
+`TestWholeAboveZeroConcolic` in
+`bpt5/test/whitebox/concolic_testing/test_m8_process_return.py`.
+
+```
+Symbolic input: V.
+
+  D1: V is not an int
+   |-T-> leaf L1: False
+   `-F-> D2: V is a bool
+          |-T-> leaf L2: False
+          `-F-> D3: V > 0
+                 |-T-> leaf L3: True
+                 `-F-> leaf L4: False
+
+PC and solutions:
+  L1: V not int                            V=2.5
+  L2: V int & V is bool                    V=True
+  L3: V int & not bool & V > 0             V=1
+  L4: V int & not bool & V <= 0            V=0
+```
+
+```
+Concolic: Iteration 0 (seed): V=3                  -> True
+Iteration 1: negate D3 -> V <= 0                   => V=0  -> False
+Iteration 2: negate D2 -> V is a bool              => V=True -> False
+Iteration 3: negate D1 -> V not int                => V="3" -> False
+```

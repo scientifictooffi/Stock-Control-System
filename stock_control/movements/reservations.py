@@ -18,7 +18,7 @@ def reserve_stock(
     someone else.
 
     Rules:
-        1. Free stock = in stock minus already held
+        1. Free stock = in stock minus already held minus expired (M6)
         2. Refused if not enough is free
         3. Hold ends after X days
         4. Cancelling frees the stock
@@ -58,7 +58,15 @@ def reserve_stock(
         else:
             held += reservation.quantity
 
-    free = product.quantity - held
+    expired = 0
+    for batch in store.batches:
+        if (batch.sku == sku and batch.quantity > 0
+                and batch.use_by_date is not None
+                and _parse_date(batch.use_by_date, "use-by date")
+                < today_date):
+            expired += batch.quantity
+
+    free = product.quantity - held - expired
     if quantity > free:
         raise ValueError(
             f"not enough free stock: {free} free, {quantity} requested")

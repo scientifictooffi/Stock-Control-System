@@ -42,20 +42,24 @@ def issue_stock(
                 > today):
             held += reservation.quantity
 
-    expired = 0
+    expired_here = 0
+    expired_all = 0
     batches = []
     for b in store.batches:
-        if b.sku != sku or b.warehouse != warehouse or b.quantity <= 0:
+        if b.sku != sku or b.quantity <= 0:
             continue
         if (b.use_by_date is not None
                 and _parse_date(b.use_by_date, "use-by date") < today):
-            expired += b.quantity
-        else:
+            expired_all += b.quantity
+            if b.warehouse == warehouse:
+                expired_here += b.quantity
+        elif b.warehouse == warehouse:
             batches.append(b)
     batches.sort(key=_use_by_order)
 
     in_stock = product.stock_by_warehouse.get(warehouse, 0)
-    available = max(0, min(in_stock - expired, product.quantity - held))
+    available = max(0, min(in_stock - expired_here,
+                           product.quantity - held - expired_all))
     to_issue = quantity
     if quantity > available:
         if not allow_partial:

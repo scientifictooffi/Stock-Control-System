@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, make_store, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -91,6 +92,38 @@ class TestTransferStockBoundaryValues(unittest.TestCase):
         transfer_stock(self.store, None, None, None, None, "cancel",
                        "TR0001")
         self.assertEqual(stock(self.store, "MAIN"), MAIN_QTY)
+
+
+class TestBatchSplitBoundary(unittest.TestCase):
+    """B1 holds 20, so 19, 20 and 21 are the edges of the first batch."""
+
+    def moved(self, quantity):
+        store = batch_store()
+        transfer_stock(store, SKU, quantity, "MAIN", "NORTH", date=TODAY)
+        return {b.batch_id: b.quantity for b in store.batches}
+
+    # B1 - 1 leaves 1 item in B1
+    def test_one_less_than_first_batch(self):
+        left = self.moved(19)
+        self.assertEqual((left["B1"], left["B2"]), (1, 30))
+
+    def test_exactly_first_batch(self):
+        left = self.moved(20)
+        self.assertEqual((left["B1"], left["B2"]), (0, 30))
+
+    # B1 + 1 also takes 1 from B2
+    def test_one_more_than_first_batch(self):
+        left = self.moved(21)
+        self.assertEqual((left["B1"], left["B2"]), (0, 29))
+
+    def test_random_low_mid_high(self):
+        # random low 3, random mid 26, random high 48
+        for quantity in (3, 26, 48):
+            with self.subTest(quantity=quantity):
+                store = batch_store()
+                transfer_stock(store, SKU, quantity, "MAIN", "NORTH",
+                               date=TODAY)
+                self.assertEqual(batch_total(store, "TR0001"), quantity)
 
 
 if __name__ == "__main__":

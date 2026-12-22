@@ -1,10 +1,11 @@
-"""M2 issue_stock - white-box: symbolic execution (9 leaves).
+"""M2 issue_stock - white-box: symbolic execution (10 leaves).
 
 Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
     MAIN_QTY, SKU, TODAY, add_expired_batch, add_hold, make_store as m2_store)
+from stock_control.movements.issuing import _use_by_order
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.issuing import issue_stock
 from stock_control.store import Store
@@ -104,6 +105,42 @@ class TestIssueStockSymbolicHoldsAndExpiry(unittest.TestCase):
         add_expired_batch(store, 5)
         self.assertEqual(
             issue_stock(store, SKU, 15, "MAIN", TODAY, True), MAIN_QTY)
+
+
+class TestIssueStockSymbolicOtherWarehouse(unittest.TestCase):
+
+    # PC is AVAIL = min(10 - 0, 15 - 5 - 5) = 5 & QTY = 6 & !PARTIAL
+    def test_leaf_expired_elsewhere(self):
+        store = m2_store()
+        add_hold(store, 5)
+        add_expired_batch(store, 5, warehouse="NORTH")
+        with self.assertRaises(ValueError):
+            issue_stock(store, "PIP-0001", 6, "MAIN", "2026-11-11")
+
+
+class TestUseByOrderSymbolic(unittest.TestCase):
+
+    # Leaf L1, no use-by date goes last
+    def test_leaf_l1_no_use_by(self):
+        batch = Batch("B1", "PIP-0001", "MAIN", 1, "2026-10-01", None)
+        self.assertEqual(_use_by_order(batch), (True, "", "2026-10-01"))
+
+    def test_leaf_l2_use_by_given(self):
+        batch = Batch("B1", "PIP-0001", "MAIN", 1, "2026-11-05",
+                      "2026-11-20")
+        self.assertEqual(_use_by_order(batch),
+                         (False, "2026-11-20", "2026-11-05"))
+
+    # Earliest use-by first, then earliest arrival, none last
+    def test_sort_order(self):
+        batches = [
+            Batch("B1", "PIP-0001", "MAIN", 1, "2026-10-01", None),
+            Batch("B2", "PIP-0001", "MAIN", 1, "2026-11-05", "2026-12-20"),
+            Batch("B3", "PIP-0001", "MAIN", 1, "2026-11-09", "2026-11-20"),
+            Batch("B4", "PIP-0001", "MAIN", 1, "2026-11-01", "2026-11-20"),
+        ]
+        order = [b.batch_id for b in sorted(batches, key=_use_by_order)]
+        self.assertEqual(order, ["B4", "B3", "B2", "B1"])
 
 
 if __name__ == "__main__":

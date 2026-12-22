@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m6_fixtures import TODAY, one_batch_store
+from bpt5.test.m6_fixtures import transit_store
 from stock_control.movements.batches import check_expiry
 
 
@@ -78,6 +79,18 @@ class TestCheckExpiryConditionTesting(unittest.TestCase):
     def test_d4_true_bad_use_by(self):
         with self.assertRaises(ValueError):
             self.batch(5, "2026-12-3")
+
+
+class TestCheckExpiryInTransitCondition(unittest.TestCase):
+
+    # D3 conditions F, F, T, batch is in transit
+    def test_d3_fft_in_transit(self):
+        store = transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

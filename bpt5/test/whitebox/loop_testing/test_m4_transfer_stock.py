@@ -10,6 +10,8 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m4_fixtures import MAIN_QTY, SKU, make_store, stock
+from bpt5.test.m4_fixtures import batch_total
+from stock_control.models import Batch
 from stock_control.models import Movement, Transfer
 from stock_control.movements.transfers import transfer_stock
 
@@ -63,6 +65,38 @@ class TestTransferStockHistorySize(unittest.TestCase):
     # N plus one saved
     def test_n_plus_one_saved(self):
         self.history(N + 1)
+
+
+class TestBatchLoop(unittest.TestCase):
+    """n = 6 batches of 1 item in MAIN; moving k items runs the loop k
+    times. n + 1 moves 7 items, so the last one has no batch."""
+
+    def moved(self, k):
+        store = make_store()
+        store.batches = [
+            Batch(f"B{i}", SKU, "MAIN", 1, "2026-11-01", None)
+            for i in range(1, 7)]
+        transfer_stock(store, SKU, k, "MAIN", "NORTH")
+        return batch_total(store, "TR0001")
+
+    # 0 passes when there are no batches
+    def test_zero_passes(self):
+        store = make_store()
+        transfer_stock(store, SKU, 3, "MAIN", "NORTH")
+        self.assertEqual(batch_total(store, "TR0001"), 0)
+
+    def test_one_two_m_passes(self):
+        for k in (1, 2, 3):
+            with self.subTest(k=k):
+                self.assertEqual(self.moved(k), k)
+
+    # n - 1 and n passes
+    def test_n_minus_one_and_n_passes(self):
+        self.assertEqual(self.moved(5), 5)
+        self.assertEqual(self.moved(6), 6)
+
+    def test_n_plus_one_passes(self):
+        self.assertEqual(self.moved(7), 6)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m3_fixtures import (
     MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, make_store)
+from bpt5.test.m3_fixtures import batch_left, batch_store
 from stock_control.movements.adjustments import adjust_stock
 
 
@@ -47,6 +48,15 @@ class TestAdjustStockStatementCoverage(unittest.TestCase):
             MAIN_QTY - 20)
         self.assertEqual(self.store.movements[0].reason,
                          "lost, approved by kim")
+
+
+class TestAdjustStatementsBatches(unittest.TestCase):
+
+    # Runs the write-off batch lines
+    def test_write_off_batch_lines(self):
+        store = batch_store()
+        adjust_stock(store, SKU, -25, "damaged", "MAIN", TODAY, "kim")
+        self.assertEqual(batch_left(store), {"B1": 0, "B2": 25})
 
 
 if __name__ == "__main__":

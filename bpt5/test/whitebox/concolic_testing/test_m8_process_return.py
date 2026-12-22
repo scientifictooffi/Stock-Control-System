@@ -3,6 +3,7 @@
 Tools: unittest, coverage.py.
 """
 import unittest
+from stock_control.movements.returns import _whole_above_zero
 from stock_control.models import Product, Warehouse
 from stock_control.movements.returns import process_return
 from stock_control.store import Store
@@ -78,6 +79,27 @@ class TestProcessReturnConcolic(unittest.TestCase):
     def test_iteration_11_negate_d1_unknown_product(self):
         with self.assertRaises(KeyError):
             run(sku="NOPE")
+
+
+class TestWholeAboveZeroConcolic(unittest.TestCase):
+
+    def check(self, value, expected):
+        self.assertIs(_whole_above_zero(value), expected)
+
+    # Iteration 0, seed input
+    def test_iteration_0_seed(self):
+        self.check(3, True)
+
+    def test_iteration_1_negate_d3_zero(self):
+        self.check(0, False)
+
+    # Iteration 2, negate D2 so the value is a bool
+    def test_iteration_2_negate_d2_bool(self):
+        self.check(True, False)
+
+    # Iteration 3, negate D1 so the value is not an int
+    def test_iteration_3_negate_d1_text(self):
+        self.check("3", False)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
-"""M4 transfer_stock - white-box: concolic testing (12 iterations).
+"""M4 transfer_stock - white-box: concolic testing (14 iterations).
 
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m4_fixtures import batch_store as m4_batch_store, batch_total
 from stock_control.models import Product, Transfer, Warehouse
 from stock_control.movements.transfers import transfer_stock
 from stock_control.store import Store
@@ -84,6 +85,22 @@ class TestTransferStockConcolic(unittest.TestCase):
     def test_iteration_11_negate_d7_bad_action(self):
         with self.assertRaises(ValueError):
             change(make_store("pending"), "lose")
+
+
+class TestTransferConcolicBatches(unittest.TestCase):
+
+    # Iteration 12, negate D12 so the stock has batches
+    def test_iteration_12_negate_d12_batches_move(self):
+        store = m4_batch_store()
+        transfer_stock(store, "PIP-0001", 25, "MAIN", "NORTH")
+        self.assertEqual(batch_total(store, "TR0001"), 25)
+
+    def test_iteration_13_receive_moves_batches(self):
+        store = m4_batch_store()
+        transfer_stock(store, "PIP-0001", 25, "MAIN", "NORTH")
+        transfer_stock(store, None, None, None, None, "dispatch", "TR0001")
+        transfer_stock(store, None, None, None, None, "receive", "TR0001")
+        self.assertEqual(batch_total(store, "NORTH"), 30)
 
 
 if __name__ == "__main__":

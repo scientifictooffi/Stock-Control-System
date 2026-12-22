@@ -1,8 +1,9 @@
-"""M6 check_expiry - white-box: concolic testing (8 iterations).
+"""M6 check_expiry - white-box: concolic testing (9 iterations).
 
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m6_fixtures import transit_store as m6_transit_store
 from stock_control.models import Batch, Product, Warehouse
 from stock_control.movements.batches import check_expiry
 from stock_control.store import Store
@@ -59,6 +60,18 @@ class TestCheckExpiryConcolic(unittest.TestCase):
     def test_iteration_7_negate_d1_bad_days(self):
         with self.assertRaises(ValueError):
             run(make_store(), days=0)
+
+
+class TestCheckExpiryInTransitConcolic(unittest.TestCase):
+
+    # Iteration 8, negate D3 so the batch is in transit
+    def test_iteration_8_negate_d3_in_transit(self):
+        store = m6_transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

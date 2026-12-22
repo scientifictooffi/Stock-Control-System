@@ -1,6 +1,6 @@
 """Shared test data for M7 reserve_stock tests (Member 2)."""
 import copy
-from stock_control.models import Product, Reservation, Warehouse
+from stock_control.models import Batch, Product, Reservation, Warehouse
 from stock_control.movements.reservations import reserve_stock
 from stock_control.store import Store
 
@@ -56,3 +56,13 @@ def cancel(store, reservation_id, today=TODAY):
 
 def snapshot(store):
     return copy.deepcopy(store)
+
+
+def expired_store(stock=10, expired=4, use_by="2026-12-09"):
+    """10 chairs, of which a batch of 4 went past its use-by date."""
+    store = simple_store(stock)
+    store.batches = [
+        Batch("B1", CHAIR, "MAIN", expired, "2026-11-01", use_by),
+        Batch("B2", CHAIR, "MAIN", stock - expired, "2026-11-02", None),
+    ]
+    return store

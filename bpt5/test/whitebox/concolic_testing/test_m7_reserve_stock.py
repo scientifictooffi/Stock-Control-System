@@ -1,8 +1,10 @@
-"""M7 reserve_stock - white-box: concolic testing (14 iterations).
+"""M7 reserve_stock - white-box: concolic testing (15 iterations).
 
 Tools: unittest, coverage.py.
 """
 import unittest
+from bpt5.test.m7_fixtures import expired_store as m7_expired_store
+from stock_control.movements.reservations import _whole_above_zero
 from stock_control.models import Product, Reservation
 from stock_control.movements.reservations import reserve_stock
 from stock_control.store import Store
@@ -92,6 +94,36 @@ class TestReserveStockConcolic(unittest.TestCase):
     def test_iteration_13_negate_d1_bad_action(self):
         with self.assertRaises(ValueError):
             create(make_store(), action="delete")
+
+
+class TestReserveConcolicExpired(unittest.TestCase):
+
+    # Iteration 14, negate D13 so 4 chairs are expired
+    def test_iteration_14_negate_d13_expired_batch(self):
+        with self.assertRaises(ValueError):
+            reserve_stock(m7_expired_store(), "CHR-0001", 10, "Eve",
+                          "2026-12-10", 7)
+
+
+class TestWholeAboveZeroConcolic(unittest.TestCase):
+
+    def check(self, value, expected):
+        self.assertIs(_whole_above_zero(value), expected)
+
+    # Iteration 0, seed input
+    def test_iteration_0_seed(self):
+        self.check(3, True)
+
+    def test_iteration_1_negate_d3_zero(self):
+        self.check(0, False)
+
+    # Iteration 2, negate D2 so the value is a bool
+    def test_iteration_2_negate_d2_bool(self):
+        self.check(True, False)
+
+    # Iteration 3, negate D1 so the value is not an int
+    def test_iteration_3_negate_d1_text(self):
+        self.check("3", False)
 
 
 if __name__ == "__main__":

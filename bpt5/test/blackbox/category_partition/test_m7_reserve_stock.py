@@ -7,6 +7,7 @@ Tools: TSLgenerator, unittest, coverage.py.
 import unittest
 from bpt5.test.m7_fixtures import (
     CHAIR, TODAY, UNKNOWN_SKU, cancel, hold, simple_store, snapshot)
+from bpt5.test.m7_fixtures import expired_store
 from stock_control.movements.reservations import reserve_stock
 
 
@@ -66,28 +67,36 @@ class TestReserveStockCategoryPartition(unittest.TestCase):
         store = simple_store(10, [(2, "2026-12-09", "active")])
         self.refused(ValueError, lambda s: cancel(s, "RS0001"), store)
 
-    # Frame 13, create no other holds
-    def test_frame_13_create_no_other_holds(self):
+    # Frame 14, create no other holds
+    def test_frame_14_create_no_other_holds(self):
         store = simple_store(10)
         self.assertEqual(hold(store, quantity=4).reservation_id, "RS0001")
 
-    # Reject frame 14, create other hold still active
-    def test_frame_14_create_other_hold_still_active(self):
+    # Reject frame 15, create other hold still active
+    def test_frame_15_create_other_hold_still_active(self):
         store = simple_store(10, [(5, "2026-12-15", "active")])
         self.assertEqual(hold(store, quantity=4).quantity, 4)
         with self.assertRaises(ValueError):
             hold(store, quantity=2)
 
-    def test_frame_15_create_other_hold_ended(self):
+    def test_frame_16_create_other_hold_ended(self):
         store = simple_store(10, [(5, "2026-12-09", "active")])
         self.assertEqual(hold(store, quantity=9).quantity, 9)
         self.assertEqual(store.reservations["RS0001"].status, "expired")
 
-    # Frame 16, cancel active hold
-    def test_frame_16_cancel_active_hold(self):
+    # Frame 17, cancel active hold
+    def test_frame_17_cancel_active_hold(self):
         store = simple_store(10, [(5, "2026-12-15", "active")])
         self.assertEqual(cancel(store, "RS0001").status, "cancelled")
         self.assertEqual(hold(store, quantity=10).quantity, 10)
+
+
+class TestReserveExpiredFrame(unittest.TestCase):
+
+    # Frame 13, a hold that needs expired stock is refused
+    def test_frame_13_expired_stock_single(self):
+        with self.assertRaises(ValueError):
+            hold(expired_store(), quantity=7)
 
 
 if __name__ == "__main__":

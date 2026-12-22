@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     snapshot, stock)
+from bpt5.test.m4_fixtures import batch_store, batch_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -139,6 +140,31 @@ class TestTransferStockEquivalencePartitioning(unittest.TestCase):
         self.use_transfer("cancelled")
         self.assert_refused(ValueError, None, None, None, None, "dispatch",
                             "TR0001")
+
+
+class TestTransferBatchClasses(unittest.TestCase):
+    def setUp(self):
+        self.store = batch_store()
+        self.tr = transfer_stock(self.store, SKU, 25, "MAIN", "NORTH",
+                                 date=TODAY)
+
+    # Accept, batches leave the sending site with the stock
+    def test_valid_class_batches_leave_with_stock(self):
+        self.assertEqual(batch_total(self.store, "MAIN"), 25)
+        self.assertEqual(batch_total(self.store, "TR0001"), 25)
+
+    def test_valid_class_received_batches_arrive(self):
+        for action in ("dispatch", "receive"):
+            transfer_stock(self.store, None, None, None, None, action,
+                           "TR0001")
+        self.assertEqual(batch_total(self.store, "NORTH"), 30)
+        self.assertEqual(batch_total(self.store, "TR0001"), 0)
+
+    # Accept, cancelled batches go back
+    def test_valid_class_cancelled_batches_go_back(self):
+        transfer_stock(self.store, None, None, None, None, "cancel",
+                       "TR0001")
+        self.assertEqual(batch_total(self.store, "MAIN"), 50)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m6_fixtures import TODAY, one_batch_store
+from bpt5.test.m6_fixtures import transit_store
 from stock_control.movements.batches import check_expiry
 
 
@@ -75,6 +76,18 @@ class TestCheckExpiryBoundaryValues(unittest.TestCase):
         self.assertEqual(status("2026-12-30", 31), "expiring")
         self.assertEqual(status("2026-12-31", 31), "expiring")
         self.assertEqual(status("2027-01-01", 31), "not shown")
+
+
+class TestCheckExpiryInTransitBoundary(unittest.TestCase):
+
+    # Reject write-off of an expired batch that is still in transit
+    def test_expired_in_transit_not_written_off(self):
+        store = transit_store()
+        before = store.batches[0].quantity
+        result = check_expiry(store, "2026-11-30", 7)
+        self.assertEqual(result["expired"], [])
+        self.assertEqual(result["expiring"], [])
+        self.assertEqual(store.batches[0].quantity, before)
 
 
 if __name__ == "__main__":

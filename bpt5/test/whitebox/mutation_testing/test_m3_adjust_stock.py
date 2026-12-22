@@ -2,11 +2,11 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 83 mutants and its tests
-killed 17 (score 20.5%). test_18 kills all 17, so it is kept.
-TestAdjustStockMutants runs 20 hand-made mutants (Lecture 10 operators)
-against the other M3 tests: all 20 are killed, score = 20 / (20 - 0) =
-100%.
+changed from pytest to unittest. Pynguin made 108 mutants (107 checked)
+and its tests killed 17 (score 17 / 107 = 15.9%). test_18 kills all 17, so
+it is kept. TestAdjustStockMutants runs 28 hand-made mutants (Lecture 10
+operators) against the other M3 tests: 27 are killed and 1 is equivalent
+(an empty batch gives 0 either way), score = 27 / (28 - 1) = 100%.
 
 Tools: Pynguin, unittest, coverage.py.
 """
@@ -104,8 +104,49 @@ MUTANTS = [
     ("SVR", '"lost", "count error")', '"lost", "error")'),
     ("ABS", "size = abs(quantity_change)", "size = quantity_change"),
     ("SVR", "round(size * product.cost, 2)", "round(size * product.price, 2)"),
+    (
+        "ROR",
+        "if quantity_change < 0:",
+        "if quantity_change > 0:",
+    ),
+    (
+        "COR",
+        "if b.sku == sku and b.warehouse == warehouse",
+        "if b.sku == sku or b.warehouse == warehouse",
+    ),
+    (
+        "AOR",
+        "batch.quantity -= taken",
+        "batch.quantity += taken",
+    ),
+    (
+        "AOR",
+        "remaining -= taken",
+        "remaining += taken",
+    ),
+    (
+        "SVR",
+        "taken = min(batch.quantity, remaining)",
+        "taken = max(batch.quantity, remaining)",
+    ),
+    (
+        "SVR",
+        "remaining = -quantity_change",
+        "remaining = quantity_change",
+    ),
+    (
+        "ROR",
+        "            if remaining == 0:",
+        "            if remaining != 0:",
+    ),
 ]
-EQUIVALENT = []
+EQUIVALENT = [
+    (
+        "ROR",
+        "and b.quantity > 0), key=_use_by_order)",
+        "and b.quantity >= 0), key=_use_by_order)",
+    ),
+]
 
 
 def suite_passes(source_text):

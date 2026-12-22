@@ -44,6 +44,10 @@ Parameters:
     part orders allowed.             [if Short]
     nothing in stock.                [if Short]
 
+  Expired stock elsewhere:
+    none.
+    expired stock in another warehouse.  [single]
+
 Environment:
   Store:
     MAIN and NORTH warehouses, pipe and tap with batches in MAIN.

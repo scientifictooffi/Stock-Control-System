@@ -13,11 +13,11 @@ seed. Command (module name changed each time):
 |-------|--------|------------|-----------------|
 | M1 receive_stock | receiving | 6 | 9% |
 | M2 issue_stock | issuing | 6 | 4% |
-| M3 adjust_stock | adjustments | 2 | 7% |
-| M4 transfer_stock | transfers | 30 | 17% |
+| M3 adjust_stock | adjustments | 1 | 5% |
+| M4 transfer_stock | transfers | 30 | 11% |
 | M5 reconcile_count | stocktake | 10 | 8% |
-| M6 check_expiry | batches | 30 | 26% |
-| M7 reserve_stock | reservations | 30 | 8% |
+| M6 check_expiry | batches | 30 | 24% |
+| M7 reserve_stock | reservations | 30 | 6% |
 | M8 process_return | returns | 6 | 8% |
 | M9 get_movements | history | 30 | 24% |
 
