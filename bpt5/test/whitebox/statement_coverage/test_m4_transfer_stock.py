@@ -7,6 +7,7 @@ from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -89,6 +90,15 @@ class TestTransferStatementsBatches(unittest.TestCase):
         transfer_stock(store, None, None, None, None, "dispatch", "TR0001")
         transfer_stock(store, None, None, None, None, "receive", "TR0001")
         self.assertEqual(batch_total(store, "NORTH"), 30)
+
+
+class TestTransferStatementsDelivered(unittest.TestCase):
+
+    # Runs the line for a batch with a received quantity
+    def test_moved_part_has_received_zero(self):
+        store = delivered_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[-1].received_quantity, 0)
 
 
 if __name__ == "__main__":

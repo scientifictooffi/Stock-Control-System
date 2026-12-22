@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, UNKNOWN_SKU, add_transfer, make_store, stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -93,6 +94,20 @@ class TestTransferBatchBranches(unittest.TestCase):
         transfer_stock(store, None, None, None, None, "receive", "TR0001")
         self.assertEqual(batch_total(store, "NORTH"), 55)
         self.assertEqual(batch_total(store, "MAIN"), 0)
+
+
+class TestTransferReceivedBranches(unittest.TestCase):
+
+    # No received quantity (True), the moved part has none either
+    def test_received_none_true(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertIsNone(store.batches[-1].received_quantity)
+
+    def test_received_given_false(self):
+        store = delivered_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[-1].received_quantity, 0)
 
 
 if __name__ == "__main__":

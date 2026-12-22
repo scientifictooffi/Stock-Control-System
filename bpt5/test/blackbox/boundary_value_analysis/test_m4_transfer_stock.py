@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, make_store, stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store, received_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -124,6 +125,18 @@ class TestBatchSplitBoundary(unittest.TestCase):
                 transfer_stock(store, SKU, quantity, "MAIN", "NORTH",
                                date=TODAY)
                 self.assertEqual(batch_total(store, "TR0001"), quantity)
+
+
+class TestMovedDeliveryBoundary(unittest.TestCase):
+    """B1 was a delivery of 10, so 9, 10 and 11 are its edges."""
+
+    # 9, 10 and 11 moved, the 20 delivered never change
+    def test_one_less_equal_and_one_more_than_b1(self):
+        for quantity in (9, 10, 11):
+            with self.subTest(quantity=quantity):
+                store = delivered_store()
+                transfer_stock(store, SKU, quantity, "MAIN", "NORTH")
+                self.assertEqual(received_total(store), 20)
 
 
 if __name__ == "__main__":

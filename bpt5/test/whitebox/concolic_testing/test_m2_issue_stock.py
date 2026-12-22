@@ -36,29 +36,29 @@ class TestIssueStockConcolic(unittest.TestCase):
         self.assertEqual(
             5, issue_stock(make_store(), "PIP-0001", 5, "MAIN", "2026-11-11"))
 
-    # Iteration 1, negate D9 needs unbatched stock
-    def test_iteration_1_negate_d9_needs_unbatched_stock(self):
+    # Iteration 1, negate D13 needs unbatched stock
+    def test_iteration_1_negate_d13_needs_unbatched_stock(self):
         store = make_store()
         self.assertEqual(
             10, issue_stock(store, "PIP-0001", 10, "MAIN", "2026-11-11"))
         self.assertIn("no batch:1", store.movements[0].reason)
 
-    def test_iteration_2_negate_d4_not_enough_stock(self):
+    def test_iteration_2_negate_d8_not_enough_stock(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 11, "MAIN", "2026-11-11")
 
-    # Iteration 3, negate D5 part order
-    def test_iteration_3_negate_d5_part_order(self):
+    # Iteration 3, negate D9 part order
+    def test_iteration_3_negate_d9_part_order(self):
         self.assertEqual(
             10, issue_stock(make_store(), "PIP-0001", 11, "MAIN",
                             "2026-11-11", True))
 
-    def test_iteration_4_negate_d9_part_order_from_batches(self):
+    def test_iteration_4_negate_d13_part_order_from_batches(self):
         self.assertEqual(
             5, issue_stock(make_store(), "TAP-0001", 8, "MAIN", "2026-11-11",
                            True))
 
-    def test_iteration_5_negate_d6_no_stock(self):
+    def test_iteration_5_negate_d10_no_stock(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "TAP-0001", 8, "NORTH", "2026-11-11",
                         True)
@@ -84,28 +84,28 @@ class TestIssueStockConcolic(unittest.TestCase):
 class TestIssueStockConcolicHoldsAndExpiry(unittest.TestCase):
 
     # Iteration 9, negate D5 so one active hold of 10
-    def test_iteration_9_active_hold(self):
+    def test_iteration_9_negate_d5_active_hold(self):
         store = m2_store()
         add_hold(store, MAIN_QTY)
         with self.assertRaises(ValueError):
             issue_stock(store, SKU, 5, "MAIN", TODAY)
 
-    def test_iteration_10_expired_batch(self):
+    def test_iteration_10_negate_d7_expired_batch(self):
         store = m2_store()
         expired = add_expired_batch(store, 4)
         self.assertEqual(issue_stock(store, SKU, 5, "MAIN", TODAY), 5)
         self.assertEqual(expired.quantity, 4)
 
-    # Iteration 11, date not valid
-    def test_iteration_11_bad_date(self):
+    # Iteration 11, negate D4 so the date is not valid
+    def test_iteration_11_negate_d4_bad_date(self):
         with self.assertRaises(ValueError):
             issue_stock(m2_store(), SKU, 5, "MAIN", "2026-13-01")
 
 
 class TestIssueStockConcolicOtherWarehouse(unittest.TestCase):
 
-    # Iteration 12, negate "expired batch is in WH"
-    def test_iteration_12_expired_elsewhere(self):
+    # Iteration 12, negate D7a so the expired batch is not in WH
+    def test_iteration_12_negate_d7a_expired_elsewhere(self):
         store = m2_store()
         add_hold(store, 5)
         add_expired_batch(store, 5, warehouse="NORTH")

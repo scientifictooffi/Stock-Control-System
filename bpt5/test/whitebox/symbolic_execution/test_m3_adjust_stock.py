@@ -1,4 +1,4 @@
-"""M3 adjust_stock - white-box: symbolic execution (8 leaves).
+"""M3 adjust_stock - white-box: symbolic execution (10 leaves).
 
 Tools: unittest, coverage.py.
 """
@@ -78,11 +78,19 @@ class TestAdjustSymbolicBatches(unittest.TestCase):
                      "2026-11-14")
         self.assertEqual(batch_left(store), {"B1": 15, "B2": 30})
 
-    def test_leaf_found_stock(self):
-        # PC is CHANGE > 0, batches unchanged
+    def test_leaf_l9_pc_small_found_stock(self):
+        # PC is !BIG & CHANGE > 0, batches unchanged
         store = m3_batch_store()
         adjust_stock(store, "PIP-0001", 2, "count error", "MAIN",
                      "2026-11-14")
+        self.assertEqual(batch_left(store), {"B1": 20, "B2": 30})
+
+    # Leaf 10, big found stock approved, batches unchanged
+    def test_leaf_l10_pc_big_found_stock_approved(self):
+        store = m3_batch_store()
+        self.assertEqual(
+            adjust_stock(store, "PIP-0001", 20, "count error", "MAIN",
+                         "2026-11-14", "kim"), 70)
         self.assertEqual(batch_left(store), {"B1": 20, "B2": 30})
 
 

@@ -1,4 +1,4 @@
-# bpt5 test run, 2026-12-22 01:12, Python 3.13.9, macOS
+# bpt5 test run, 2026-12-22 02:51, Python 3.13.9, macOS
 # command: python3 -m unittest discover -s bpt5/test -t . -v
 
 test_quantity_large_is_accepted (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestQuantityBoundary.test_quantity_large_is_accepted) ... ok
@@ -9,6 +9,8 @@ test_quantity_zero_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_
 test_random_high_quantity_is_accepted (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestQuantityBoundary.test_random_high_quantity_is_accepted) ... ok
 test_random_low_quantity_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestQuantityBoundary.test_random_low_quantity_is_rejected) ... ok
 test_random_mid_range_quantity_is_accepted (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestQuantityBoundary.test_random_mid_range_quantity_is_accepted) ... ok
+test_one_item_received (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestReceivedQuantityBoundary.test_one_item_received) ... ok
+test_random_low_mid_high_received (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestReceivedQuantityBoundary.test_random_low_mid_high_received) ... ok
 test_use_by_29_feb_non_leap_year_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestUseByBoundary.test_use_by_29_feb_non_leap_year_is_rejected) ... ok
 test_use_by_end_of_previous_month_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestUseByBoundary.test_use_by_end_of_previous_month_is_rejected) ... ok
 test_use_by_end_of_previous_year_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_m1_receive_stock.TestUseByBoundary.test_use_by_end_of_previous_year_is_rejected) ... ok
@@ -67,6 +69,7 @@ test_exactly_first_batch (bpt5.test.blackbox.boundary_value_analysis.test_m4_tra
 test_one_less_than_first_batch (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestBatchSplitBoundary.test_one_less_than_first_batch) ... ok
 test_one_more_than_first_batch (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestBatchSplitBoundary.test_one_more_than_first_batch) ... ok
 test_random_low_mid_high (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestBatchSplitBoundary.test_random_low_mid_high) ... ok
+test_one_less_equal_and_one_more_than_b1 (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestMovedDeliveryBoundary.test_one_less_equal_and_one_more_than_b1) ... ok
 test_empty_sending_site_is_rejected (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestTransferStockBoundaryValues.test_empty_sending_site_is_rejected) ... ok
 test_full_stock_cancelled_returns_all (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestTransferStockBoundaryValues.test_full_stock_cancelled_returns_all) ... ok
 test_full_stock_received_at_other_site (bpt5.test.blackbox.boundary_value_analysis.test_m4_transfer_stock.TestTransferStockBoundaryValues.test_full_stock_received_at_other_site) ... ok
@@ -325,6 +328,8 @@ test_frame_14_product_no_dates (bpt5.test.blackbox.category_partition.test_m9_ge
 test_frame_15_product_start_only (bpt5.test.blackbox.category_partition.test_m9_get_movements.TestGetMovementsCategoryPartition.test_frame_15_product_start_only) ... ok
 test_frame_16_product_end_only (bpt5.test.blackbox.category_partition.test_m9_get_movements.TestGetMovementsCategoryPartition.test_frame_16_product_end_only) ... ok
 test_frame_17_product_start_before_end (bpt5.test.blackbox.category_partition.test_m9_get_movements.TestGetMovementsCategoryPartition.test_frame_17_product_start_before_end) ... ok
+test_valid_class_batch_keeps_cost_and_amount (bpt5.test.blackbox.equivalence_partitioning.test_m1_receive_stock.TestReceiveKeepsDeliveryCost.test_valid_class_batch_keeps_cost_and_amount) ... ok
+test_valid_class_fifo_and_average_can_differ (bpt5.test.blackbox.equivalence_partitioning.test_m1_receive_stock.TestReceiveKeepsDeliveryCost.test_valid_class_fifo_and_average_can_differ) ... ok
 test_archived_product (bpt5.test.blackbox.equivalence_partitioning.test_m1_receive_stock.TestReceiveStockInvalidClasses.test_archived_product) ... ok
 test_date_compact_format (bpt5.test.blackbox.equivalence_partitioning.test_m1_receive_stock.TestReceiveStockInvalidClasses.test_date_compact_format) ... ok
 test_date_wrong_format (bpt5.test.blackbox.equivalence_partitioning.test_m1_receive_stock.TestReceiveStockInvalidClasses.test_date_wrong_format) ... ok
@@ -380,6 +385,8 @@ test_valid_class_big_change_approved (bpt5.test.blackbox.equivalence_partitionin
 test_valid_class_count_error_adds_stock (bpt5.test.blackbox.equivalence_partitioning.test_m3_adjust_stock.TestAdjustStockEquivalencePartitioning.test_valid_class_count_error_adds_stock) ... ok
 test_valid_class_lost (bpt5.test.blackbox.equivalence_partitioning.test_m3_adjust_stock.TestAdjustStockEquivalencePartitioning.test_valid_class_lost) ... ok
 test_valid_class_saved_in_history (bpt5.test.blackbox.equivalence_partitioning.test_m3_adjust_stock.TestAdjustStockEquivalencePartitioning.test_valid_class_saved_in_history) ... ok
+test_valid_class_average_value_unchanged (bpt5.test.blackbox.equivalence_partitioning.test_m4_transfer_stock.TestMovedBatchIsNotADelivery.test_valid_class_average_value_unchanged) ... ok
+test_valid_class_delivered_batch_moved (bpt5.test.blackbox.equivalence_partitioning.test_m4_transfer_stock.TestMovedBatchIsNotADelivery.test_valid_class_delivered_batch_moved) ... ok
 test_valid_class_batches_leave_with_stock (bpt5.test.blackbox.equivalence_partitioning.test_m4_transfer_stock.TestTransferBatchClasses.test_valid_class_batches_leave_with_stock) ... ok
 test_valid_class_cancelled_batches_go_back (bpt5.test.blackbox.equivalence_partitioning.test_m4_transfer_stock.TestTransferBatchClasses.test_valid_class_cancelled_batches_go_back) ... ok
 test_valid_class_received_batches_arrive (bpt5.test.blackbox.equivalence_partitioning.test_m4_transfer_stock.TestTransferBatchClasses.test_valid_class_received_batches_arrive) ... ok
@@ -702,6 +709,8 @@ test_branch_reason_true (bpt5.test.whitebox.branch_coverage.test_m3_adjust_stock
 test_branch_warehouse_true (bpt5.test.whitebox.branch_coverage.test_m3_adjust_stock.TestAdjustStockBranchCoverage.test_branch_warehouse_true) ... ok
 test_all_batches_used_and_others_not_moved (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferBatchBranches.test_all_batches_used_and_others_not_moved) ... ok
 test_stop_early_and_move (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferBatchBranches.test_stop_early_and_move) ... ok
+test_received_given_false (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferReceivedBranches.test_received_given_false) ... ok
+test_received_none_true (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferReceivedBranches.test_received_none_true) ... ok
 test_branch_d10_false_d11_false_cancel (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferStockBranchCoverage.test_branch_d10_false_d11_false_cancel) ... ok
 test_branch_d10_false_d11_true_receive (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferStockBranchCoverage.test_branch_d10_false_d11_true_receive) ... ok
 test_branch_d10_true_dispatch (bpt5.test.whitebox.branch_coverage.test_m4_transfer_stock.TestTransferStockBranchCoverage.test_branch_d10_true_dispatch) ... ok
@@ -767,6 +776,7 @@ test_iteration_0_seed (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock
 test_iteration_1_negate_d2_not_yyyy_mm_dd (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestParseDateConcolic.test_iteration_1_negate_d2_not_yyyy_mm_dd) ... ok
 test_iteration_2_negate_d1_not_a_date (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestParseDateConcolic.test_iteration_2_negate_d1_not_a_date) ... ok
 test_iteration_3_negate_d1_not_text (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestParseDateConcolic.test_iteration_3_negate_d1_not_text) ... ok
+test_seed_batch_keeps_cost (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveConcolicBatchCost.test_seed_batch_keeps_cost) ... ok
 test_iteration_0_seed_input_success (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveStockConcolic.test_iteration_0_seed_input_success) ... ok
 test_iteration_1_negate_d8_use_by_before_date (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveStockConcolic.test_iteration_1_negate_d8_use_by_before_date) ... ok
 test_iteration_2_negate_d7_use_by_not_valid (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveStockConcolic.test_iteration_2_negate_d7_use_by_not_valid) ... ok
@@ -777,18 +787,18 @@ test_iteration_6_negate_d3_quantity (bpt5.test.whitebox.concolic_testing.test_m1
 test_iteration_7_negate_d2_not_active (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveStockConcolic.test_iteration_7_negate_d2_not_active) ... ok
 test_iteration_8_negate_d1_product (bpt5.test.whitebox.concolic_testing.test_m1_receive_stock.TestReceiveStockConcolic.test_iteration_8_negate_d1_product) ... ok
 test_iteration_0_seed_input_success (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_0_seed_input_success) ... ok
-test_iteration_1_negate_d9_needs_unbatched_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_1_negate_d9_needs_unbatched_stock) ... ok
-test_iteration_2_negate_d4_not_enough_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_2_negate_d4_not_enough_stock) ... ok
-test_iteration_3_negate_d5_part_order (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_3_negate_d5_part_order) ... ok
-test_iteration_4_negate_d9_part_order_from_batches (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_4_negate_d9_part_order_from_batches) ... ok
-test_iteration_5_negate_d6_no_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_5_negate_d6_no_stock) ... ok
+test_iteration_1_negate_d13_needs_unbatched_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_1_negate_d13_needs_unbatched_stock) ... ok
+test_iteration_2_negate_d8_not_enough_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_2_negate_d8_not_enough_stock) ... ok
+test_iteration_3_negate_d9_part_order (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_3_negate_d9_part_order) ... ok
+test_iteration_4_negate_d13_part_order_from_batches (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_4_negate_d13_part_order_from_batches) ... ok
+test_iteration_5_negate_d10_no_stock (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_5_negate_d10_no_stock) ... ok
 test_iteration_6_negate_d3_warehouse (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_6_negate_d3_warehouse) ... ok
 test_iteration_7_negate_d2_quantity (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_7_negate_d2_quantity) ... ok
 test_iteration_8_negate_d1_product (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolic.test_iteration_8_negate_d1_product) ... ok
-test_iteration_10_expired_batch (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_10_expired_batch) ... ok
-test_iteration_11_bad_date (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_11_bad_date) ... ok
-test_iteration_9_active_hold (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_9_active_hold) ... ok
-test_iteration_12_expired_elsewhere (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicOtherWarehouse.test_iteration_12_expired_elsewhere) ... ok
+test_iteration_10_negate_d7_expired_batch (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_10_negate_d7_expired_batch) ... ok
+test_iteration_11_negate_d4_bad_date (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_11_negate_d4_bad_date) ... ok
+test_iteration_9_negate_d5_active_hold (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicHoldsAndExpiry.test_iteration_9_negate_d5_active_hold) ... ok
+test_iteration_12_negate_d7a_expired_elsewhere (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestIssueStockConcolicOtherWarehouse.test_iteration_12_negate_d7a_expired_elsewhere) ... ok
 test_iteration_0_seed (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestUseByOrderConcolic.test_iteration_0_seed) ... ok
 test_iteration_1_negate_d1_no_use_by (bpt5.test.whitebox.concolic_testing.test_m2_issue_stock.TestUseByOrderConcolic.test_iteration_1_negate_d1_no_use_by) ... ok
 test_iteration_8_negate_d9_batches (bpt5.test.whitebox.concolic_testing.test_m3_adjust_stock.TestAdjustConcolicBatches.test_iteration_8_negate_d9_batches) ... ok
@@ -803,6 +813,7 @@ test_iteration_6_negate_d2_reason (bpt5.test.whitebox.concolic_testing.test_m3_a
 test_iteration_7_negate_d1_product (bpt5.test.whitebox.concolic_testing.test_m3_adjust_stock.TestAdjustStockConcolic.test_iteration_7_negate_d1_product) ... ok
 test_iteration_12_negate_d12_batches_move (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferConcolicBatches.test_iteration_12_negate_d12_batches_move) ... ok
 test_iteration_13_receive_moves_batches (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferConcolicBatches.test_iteration_13_receive_moves_batches) ... ok
+test_iteration_14_negate_d15_received_given (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferConcolicDelivered.test_iteration_14_negate_d15_received_given) ... ok
 test_iteration_0_seed_input_create (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferStockConcolic.test_iteration_0_seed_input_create) ... ok
 test_iteration_10_negate_d9_status_not_allowed (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferStockConcolic.test_iteration_10_negate_d9_status_not_allowed) ... ok
 test_iteration_11_negate_d7_bad_action (bpt5.test.whitebox.concolic_testing.test_m4_transfer_stock.TestTransferStockConcolic.test_iteration_11_negate_d7_bad_action) ... ok
@@ -909,19 +920,19 @@ test_all_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestHold
 test_ended_t_t_f (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestHoldCondition.test_ended_t_t_f) ... ok
 test_not_active_t_f (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestHoldCondition.test_not_active_t_f) ... ok
 test_other_product_f (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestHoldCondition.test_other_product_f) ... ok
+test_d12_true_stops_early (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d12_true_stops_early) ... ok
+test_d13_true_and_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d13_true_and_false) ... ok
 test_d1_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d1_true) ... ok
 test_d2_fff_whole_above_zero (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d2_fff_whole_above_zero) ... ok
 test_d2_fft_not_above_zero (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d2_fft_not_above_zero) ... ok
 test_d2_ft_bool (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d2_ft_bool) ... ok
 test_d2_t_not_int (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d2_t_not_int) ... ok
 test_d3_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d3_true) ... ok
-test_d4_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d4_false) ... ok
-test_d4_true_d5_false_d6_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d4_true_d5_false_d6_false) ... ok
-test_d4_true_d5_false_d6_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d4_true_d5_false_d6_true) ... ok
-test_d4_true_d5_false_movement_has_amount_issued (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d4_true_d5_false_movement_has_amount_issued) ... ok
-test_d4_true_d5_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d4_true_d5_true) ... ok
-test_d7_true_stops_early (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d7_true_stops_early) ... ok
-test_d8_true_and_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_true_and_false) ... ok
+test_d8_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_false) ... ok
+test_d8_true_d9_false_d10_false (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_true_d9_false_d10_false) ... ok
+test_d8_true_d9_false_d10_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_true_d9_false_d10_true) ... ok
+test_d8_true_d9_false_movement_has_amount_issued (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_true_d9_false_movement_has_amount_issued) ... ok
+test_d8_true_d9_true (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_d8_true_d9_true) ... ok
 test_filter_leaves_empty_batch_out_of_the_note (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_filter_leaves_empty_batch_out_of_the_note) ... ok
 test_filter_rows (bpt5.test.whitebox.condition_testing.test_m2_issue_stock.TestIssueStockConditionTesting.test_filter_rows) ... ok
 test_d1_true (bpt5.test.whitebox.condition_testing.test_m3_adjust_stock.TestAdjustStockConditionTesting.test_d1_true) ... ok
@@ -949,6 +960,8 @@ test_all_true (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestB
 test_empty_batch_t_t_f (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestBatchFilterCondition.test_empty_batch_t_t_f) ... ok
 test_other_product_f (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestBatchFilterCondition.test_other_product_f) ... ok
 test_other_warehouse_t_f (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestBatchFilterCondition.test_other_warehouse_t_f) ... ok
+test_false (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestReceivedQuantityCondition.test_false) ... ok
+test_true (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestReceivedQuantityCondition.test_true) ... ok
 test_d2_product_unknown_true (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestTransferStockConditionTesting.test_d2_product_unknown_true) ... ok
 test_d3_fff_whole_positive (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestTransferStockConditionTesting.test_d3_fff_whole_positive) ... ok
 test_d3_fft_zero (bpt5.test.whitebox.condition_testing.test_m4_transfer_stock.TestTransferStockConditionTesting.test_d3_fft_zero) ... ok
@@ -1214,6 +1227,8 @@ test_mutation_score (bpt5.test.whitebox.mutation_testing.test_m9_get_movements.T
 test_original_code_passes (bpt5.test.whitebox.mutation_testing.test_m9_get_movements.TestGetMovementsMutants.test_original_code_passes) ... ok
 test_18 (bpt5.test.whitebox.mutation_testing.test_m9_get_movements.TestGetMovementsPynguinMutation.test_18) ... ok
 test_3 (bpt5.test.whitebox.mutation_testing.test_m9_get_movements.TestGetMovementsPynguinMutation.test_3) ... ok
+test_path_6_no_use_by_batch_keeps_cost (bpt5.test.whitebox.path_coverage.test_m1_receive_stock.TestReceivePathBatchCost.test_path_6_no_use_by_batch_keeps_cost) ... ok
+test_path_9_batch_keeps_cost (bpt5.test.whitebox.path_coverage.test_m1_receive_stock.TestReceivePathBatchCost.test_path_9_batch_keeps_cost) ... ok
 test_path_1_unknown_product (bpt5.test.whitebox.path_coverage.test_m1_receive_stock.TestReceiveStockPathCoverage.test_path_1_unknown_product) ... ok
 test_path_2_not_active (bpt5.test.whitebox.path_coverage.test_m1_receive_stock.TestReceiveStockPathCoverage.test_path_2_not_active) ... ok
 test_path_3_bad_quantity (bpt5.test.whitebox.path_coverage.test_m1_receive_stock.TestReceiveStockPathCoverage.test_path_3_bad_quantity) ... ok
@@ -1261,6 +1276,7 @@ test_path_13_create_no_batches (bpt5.test.whitebox.path_coverage.test_m4_transfe
 test_path_14_create_stops_after_first_batch (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferBatchPaths.test_path_14_create_stops_after_first_batch) ... ok
 test_path_15_create_uses_all_batches (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferBatchPaths.test_path_15_create_uses_all_batches) ... ok
 test_path_16_receive_moves_only_its_batches (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferBatchPaths.test_path_16_receive_moves_only_its_batches) ... ok
+test_path_17_delivered_batch (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferDeliveredPath.test_path_17_delivered_batch) ... ok
 test_path_10_dispatch (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferStockPathCoverage.test_path_10_dispatch) ... ok
 test_path_11_receive (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferStockPathCoverage.test_path_11_receive) ... ok
 test_path_12_cancel (bpt5.test.whitebox.path_coverage.test_m4_transfer_stock.TestTransferStockPathCoverage.test_path_12_cancel) ... ok
@@ -1335,6 +1351,7 @@ test_path_6_no_movements (bpt5.test.whitebox.path_coverage.test_m9_get_movements
 test_path_7_product_left_out (bpt5.test.whitebox.path_coverage.test_m9_get_movements.TestGetMovementsPathCoverage.test_path_7_product_left_out) ... ok
 test_path_8_warehouse_left_out (bpt5.test.whitebox.path_coverage.test_m9_get_movements.TestGetMovementsPathCoverage.test_path_8_warehouse_left_out) ... ok
 test_path_9_type_left_out (bpt5.test.whitebox.path_coverage.test_m9_get_movements.TestGetMovementsPathCoverage.test_path_9_type_left_out) ... ok
+test_batch_line (bpt5.test.whitebox.statement_coverage.test_m1_receive_stock.TestReceiveStatementBatchCost.test_batch_line) ... ok
 test_statement_raise_date (bpt5.test.whitebox.statement_coverage.test_m1_receive_stock.TestReceiveStockStatementCoverage.test_statement_raise_date) ... ok
 test_statement_raise_not_active (bpt5.test.whitebox.statement_coverage.test_m1_receive_stock.TestReceiveStockStatementCoverage.test_statement_raise_not_active) ... ok
 test_statement_raise_quantity (bpt5.test.whitebox.statement_coverage.test_m1_receive_stock.TestReceiveStockStatementCoverage.test_statement_raise_quantity) ... ok
@@ -1360,6 +1377,7 @@ test_statement_raise_unknown_product (bpt5.test.whitebox.statement_coverage.test
 test_statement_raise_warehouse (bpt5.test.whitebox.statement_coverage.test_m3_adjust_stock.TestAdjustStockStatementCoverage.test_statement_raise_warehouse) ... ok
 test_statements_success_path (bpt5.test.whitebox.statement_coverage.test_m3_adjust_stock.TestAdjustStockStatementCoverage.test_statements_success_path) ... ok
 test_batch_lines (bpt5.test.whitebox.statement_coverage.test_m4_transfer_stock.TestTransferStatementsBatches.test_batch_lines) ... ok
+test_moved_part_has_received_zero (bpt5.test.whitebox.statement_coverage.test_m4_transfer_stock.TestTransferStatementsDelivered.test_moved_part_has_received_zero) ... ok
 test_statement_raise_action (bpt5.test.whitebox.statement_coverage.test_m4_transfer_stock.TestTransferStockStatementCoverage.test_statement_raise_action) ... ok
 test_statement_raise_not_enough_stock (bpt5.test.whitebox.statement_coverage.test_m4_transfer_stock.TestTransferStockStatementCoverage.test_statement_raise_not_enough_stock) ... ok
 test_statement_raise_quantity (bpt5.test.whitebox.statement_coverage.test_m4_transfer_stock.TestTransferStockStatementCoverage.test_statement_raise_quantity) ... ok
@@ -1421,19 +1439,20 @@ test_leaf_l6_pc_no_use_by (bpt5.test.whitebox.symbolic_execution.test_m1_receive
 test_leaf_l7_pc_bad_use_by (bpt5.test.whitebox.symbolic_execution.test_m1_receive_stock.TestReceiveStockSymbolicExecution.test_leaf_l7_pc_bad_use_by) ... ok
 test_leaf_l8_pc_use_by_before_date (bpt5.test.whitebox.symbolic_execution.test_m1_receive_stock.TestReceiveStockSymbolicExecution.test_leaf_l8_pc_use_by_before_date) ... ok
 test_leaf_l9_pc_all_rules_hold (bpt5.test.whitebox.symbolic_execution.test_m1_receive_stock.TestReceiveStockSymbolicExecution.test_leaf_l9_pc_all_rules_hold) ... ok
+test_leaf_l6_batch_cost (bpt5.test.whitebox.symbolic_execution.test_m1_receive_stock.TestReceiveSymbolicBatchCost.test_leaf_l6_batch_cost) ... ok
+test_leaf_l10_pc_part_order_needs_unbatched_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l10_pc_part_order_needs_unbatched_stock) ... ok
 test_leaf_l1_pc_unknown_sku (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l1_pc_unknown_sku) ... ok
 test_leaf_l2_pc_bad_quantity (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l2_pc_bad_quantity) ... ok
 test_leaf_l3_pc_unknown_warehouse (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l3_pc_unknown_warehouse) ... ok
-test_leaf_l4_pc_not_enough_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l4_pc_not_enough_stock) ... ok
-test_leaf_l5_pc_no_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l5_pc_no_stock) ... ok
-test_leaf_l6_pc_all_rules_hold (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l6_pc_all_rules_hold) ... ok
-test_leaf_l7_pc_needs_unbatched_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l7_pc_needs_unbatched_stock) ... ok
-test_leaf_l8_pc_part_order_from_batches (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l8_pc_part_order_from_batches) ... ok
-test_leaf_l9_pc_part_order_needs_unbatched_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l9_pc_part_order_needs_unbatched_stock) ... ok
-test_leaf_bad_date (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_bad_date) ... ok
-test_leaf_free_less_than_qty_because_of_hold (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_free_less_than_qty_because_of_hold) ... ok
-test_leaf_partial_capped_by_expired (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_partial_capped_by_expired) ... ok
-test_leaf_expired_elsewhere (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicOtherWarehouse.test_leaf_expired_elsewhere) ... ok
+test_leaf_l5_pc_not_enough_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l5_pc_not_enough_stock) ... ok
+test_leaf_l6_pc_no_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l6_pc_no_stock) ... ok
+test_leaf_l7_pc_all_rules_hold (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l7_pc_all_rules_hold) ... ok
+test_leaf_l8_pc_needs_unbatched_stock (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l8_pc_needs_unbatched_stock) ... ok
+test_leaf_l9_pc_part_order_from_batches (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicExecution.test_leaf_l9_pc_part_order_from_batches) ... ok
+test_leaf_l10_pc_partial_capped_by_expired (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_l10_pc_partial_capped_by_expired) ... ok
+test_leaf_l4_pc_bad_date (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_l4_pc_bad_date) ... ok
+test_leaf_l5_pc_hold_leaves_too_little (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicHoldsAndExpiry.test_leaf_l5_pc_hold_leaves_too_little) ... ok
+test_leaf_l5_pc_expired_elsewhere (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestIssueStockSymbolicOtherWarehouse.test_leaf_l5_pc_expired_elsewhere) ... ok
 test_leaf_l1_no_use_by (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestUseByOrderSymbolic.test_leaf_l1_no_use_by) ... ok
 test_leaf_l2_use_by_given (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestUseByOrderSymbolic.test_leaf_l2_use_by_given) ... ok
 test_sort_order (bpt5.test.whitebox.symbolic_execution.test_m2_issue_stock.TestUseByOrderSymbolic.test_sort_order) ... ok
@@ -1445,7 +1464,8 @@ test_leaf_l5_pc_below_zero (bpt5.test.whitebox.symbolic_execution.test_m3_adjust
 test_leaf_l6_pc_all_rules_hold (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustStockSymbolicExecution.test_leaf_l6_pc_all_rules_hold) ... ok
 test_leaf_l7_pc_big_change_not_approved (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustStockSymbolicExecution.test_leaf_l7_pc_big_change_not_approved) ... ok
 test_leaf_l8_pc_big_change_approved (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustStockSymbolicExecution.test_leaf_l8_pc_big_change_approved) ... ok
-test_leaf_found_stock (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustSymbolicBatches.test_leaf_found_stock) ... ok
+test_leaf_l10_pc_big_found_stock_approved (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustSymbolicBatches.test_leaf_l10_pc_big_found_stock_approved) ... ok
+test_leaf_l9_pc_small_found_stock (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustSymbolicBatches.test_leaf_l9_pc_small_found_stock) ... ok
 test_leaf_write_off_one_batch (bpt5.test.whitebox.symbolic_execution.test_m3_adjust_stock.TestAdjustSymbolicBatches.test_leaf_write_off_one_batch) ... ok
 test_leaf_l10_pc_dispatch (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferStockSymbolicExecution.test_leaf_l10_pc_dispatch) ... ok
 test_leaf_l11_pc_receive (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferStockSymbolicExecution.test_leaf_l11_pc_receive) ... ok
@@ -1461,6 +1481,7 @@ test_leaf_l8_pc_unknown_transfer (bpt5.test.whitebox.symbolic_execution.test_m4_
 test_leaf_l9_pc_status_not_allowed (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferStockSymbolicExecution.test_leaf_l9_pc_status_not_allowed) ... ok
 test_leaf_cancel_returns_batches (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferSymbolicBatches.test_leaf_cancel_returns_batches) ... ok
 test_leaf_split_first_batch (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferSymbolicBatches.test_leaf_split_first_batch) ... ok
+test_leaf_l6_delivered_batch (bpt5.test.whitebox.symbolic_execution.test_m4_transfer_stock.TestTransferSymbolicDelivered.test_leaf_l6_delivered_batch) ... ok
 test_leaf_l10_pc_all_loops_skipped (bpt5.test.whitebox.symbolic_execution.test_m5_reconcile_count.TestReconcileCountSymbolicExecution.test_leaf_l10_pc_all_loops_skipped) ... ok
 test_leaf_l1_pc_unknown_warehouse (bpt5.test.whitebox.symbolic_execution.test_m5_reconcile_count.TestReconcileCountSymbolicExecution.test_leaf_l1_pc_unknown_warehouse) ... ok
 test_leaf_l2_pc_not_a_dict (bpt5.test.whitebox.symbolic_execution.test_m5_reconcile_count.TestReconcileCountSymbolicExecution.test_leaf_l2_pc_not_a_dict) ... ok
@@ -1532,6 +1553,6 @@ test_leaf_l8_pc_other_type (bpt5.test.whitebox.symbolic_execution.test_m9_get_mo
 test_leaf_l9_pc_no_date (bpt5.test.whitebox.symbolic_execution.test_m9_get_movements.TestGetMovementsSymbolicExecution.test_leaf_l9_pc_no_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 1529 tests in 28.740s
+Ran 1550 tests in 28.922s
 
 OK

@@ -6,6 +6,9 @@ import unittest
 from bpt5.test.m1_fixtures import (
     ACTIVE_SKU, ARCHIVED_SKU, START_QTY, TODAY, UNKNOWN_SKU, make_store,
     snapshot)
+from bpt5.test.m1_fixtures import ACTIVE_SKU as M1_SKU, make_store as m1_store
+from stock_control.movements.issuing import issue_stock
+from stock_control.reporting.valuation import value_inventory
 from stock_control.movements.receiving import receive_stock
 
 
@@ -83,6 +86,28 @@ class TestReceiveStockInvalidClasses(unittest.TestCase):
     def test_use_by_wrong_format(self):
         self.assert_refused(
             ValueError, ACTIVE_SKU, 10, "MAIN", TODAY, "next week")
+
+
+class TestReceiveKeepsDeliveryCost(unittest.TestCase):
+
+    # Accept, the batch keeps the cost and the amount that arrived
+    def test_valid_class_batch_keeps_cost_and_amount(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 10, "MAIN", "2026-11-07")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 10))
+
+    def test_valid_class_fifo_and_average_can_differ(self):
+        # 10 at 6 pounds, then the cost goes up to 8 and 10 more arrive
+        store = m1_store()
+        store.products[M1_SKU].quantity = 0
+        store.products[M1_SKU].stock_by_warehouse = {}
+        receive_stock(store, M1_SKU, 10, "MAIN", "2026-11-07")
+        store.products[M1_SKU].cost = 8.0
+        receive_stock(store, M1_SKU, 10, "MAIN", "2026-11-08")
+        issue_stock(store, M1_SKU, 5, "MAIN", "2026-11-09")
+        self.assertEqual(value_inventory(store, "fifo")["total"], 110.0)
+        self.assertEqual(value_inventory(store, "average")["total"], 105.0)
 
 
 if __name__ == "__main__":

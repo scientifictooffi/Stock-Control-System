@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from datetime import date
+from bpt5.test.m1_fixtures import ACTIVE_SKU as M1_SKU, make_store as m1_store
 from stock_control.movements.receiving import _parse_date
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
@@ -91,6 +92,16 @@ class TestParseDateSymbolic(unittest.TestCase):
     def test_leaf_l3_valid(self):
         self.assertEqual(_parse_date("2026-11-07", "date"),
                          date(2026, 11, 7))
+
+
+class TestReceiveSymbolicBatchCost(unittest.TestCase):
+
+    # Leaf L6, the new batch has cost C and received quantity QTY
+    def test_leaf_l6_batch_cost(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 5, "MAIN", "2026-11-07")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 5))
 
 
 if __name__ == "__main__":

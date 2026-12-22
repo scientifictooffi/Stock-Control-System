@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from datetime import date
+from bpt5.test.m1_fixtures import ACTIVE_SKU as M1_SKU, make_store as m1_store
 from stock_control.movements.receiving import _parse_date
 from stock_control.models import Product, Warehouse
 from stock_control.movements.receiving import receive_stock
@@ -88,6 +89,16 @@ class TestParseDateConcolic(unittest.TestCase):
     def test_iteration_3_negate_d1_not_text(self):
         with self.assertRaises(ValueError):
             _parse_date(None, "date")
+
+
+class TestReceiveConcolicBatchCost(unittest.TestCase):
+
+    # Seed input again, the batch keeps cost C and QTY
+    def test_seed_batch_keeps_cost(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 5, "MAIN", "2026-11-07")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 5))
 
 
 if __name__ == "__main__":

@@ -40,7 +40,9 @@ def receive_stock(
           the delivery date is accepted.
         - On success: the product's total quantity and its quantity in that
           warehouse go up, a new Batch is added to store.batches, and a
-          "receive" Movement is added to store.movements.
+          "receive" Movement is added to store.movements. The batch keeps
+          the product's cost on that day and the quantity received, so R4
+          can value each delivery at its own cost.
 
     Returns:
         The product's new total quantity.
@@ -69,7 +71,8 @@ def receive_stock(
 
     batch_id = store.next_id("B", store.batches)
     store.batches.append(Batch(
-        batch_id, sku, warehouse, quantity, date, use_by_date))
+        batch_id, sku, warehouse, quantity, date, use_by_date,
+        product.cost, quantity))
     store.movements.append(Movement(
         store.next_id("MV", store.movements), sku, "receive", quantity,
         warehouse, date, user, f"delivery {batch_id}"))

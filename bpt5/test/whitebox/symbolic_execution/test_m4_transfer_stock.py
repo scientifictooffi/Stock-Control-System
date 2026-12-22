@@ -4,6 +4,7 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m4_fixtures import batch_store as m4_batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store as m4_delivered_store
 from stock_control.models import Product, Transfer, Warehouse
 from stock_control.movements.transfers import transfer_stock
 from stock_control.store import Store
@@ -107,6 +108,16 @@ class TestTransferSymbolicBatches(unittest.TestCase):
         transfer_stock(store, "PIP-0001", 25, "MAIN", "NORTH")
         transfer_stock(store, None, None, None, None, "cancel", "TR0001")
         self.assertEqual(batch_total(store, "MAIN"), 50)
+
+
+class TestTransferSymbolicDelivered(unittest.TestCase):
+
+    # PC is R given, so the moved part gets R = 0
+    def test_leaf_l6_delivered_batch(self):
+        store = m4_delivered_store()
+        transfer_stock(store, "PIP-0001", 15, "MAIN", "NORTH")
+        self.assertEqual(
+            [b.received_quantity for b in store.batches], [10, 10, 0, 0])
 
 
 if __name__ == "__main__":

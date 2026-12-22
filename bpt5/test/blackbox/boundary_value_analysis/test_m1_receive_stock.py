@@ -5,6 +5,7 @@ Tools: unittest, coverage.py.
 import unittest
 from bpt5.test.m1_fixtures import (
     ACTIVE_SKU, START_QTY, TODAY, make_store, snapshot)
+from bpt5.test.m1_fixtures import ACTIVE_SKU as M1_SKU, make_store as m1_store
 from stock_control.movements.receiving import receive_stock
 
 
@@ -100,6 +101,25 @@ class TestUseByBoundary(unittest.TestCase):
     def test_use_by_29_feb_non_leap_year_is_rejected(self):
         with self.assertRaises(ValueError):
             self.receive("2026-02-28", "2026-02-29")
+
+
+class TestReceivedQuantityBoundary(unittest.TestCase):
+
+    # Accept the smallest delivery, 1 item is saved as received
+    def test_one_item_received(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 1, "MAIN", "2026-11-07")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 1))
+
+    def test_random_low_mid_high_received(self):
+        # random low 3, random mid 48, random high 997
+        for quantity in (3, 48, 997):
+            with self.subTest(quantity=quantity):
+                store = m1_store()
+                receive_stock(store, M1_SKU, quantity, "MAIN", "2026-11-07")
+                self.assertEqual(store.batches[-1].received_quantity,
+                                 quantity)
 
 
 if __name__ == "__main__":

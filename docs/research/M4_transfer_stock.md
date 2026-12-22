@@ -46,6 +46,10 @@ Batch loops, unrolled per batch:
        in use-by order
   D13 (create): REMAINING == 0 -> stop, otherwise move
        min(batch, REMAINING) into a new batch kept under TID
+  D15 (create): the batch's received quantity R is None
+       T -> the new batch has no R either
+       F -> the new batch gets R = 0, because a moved batch is not a new
+            delivery (R4's average value uses R)
   D14 (receive or cancel): batch is under TID -> it moves to TO or FROM
 
 Path conditions (PC) and one solution per leaf
@@ -61,6 +65,9 @@ Path conditions (PC) and one solution per leaf
          stops after B1 (D13 true)                      QTY=5, B1 -> 15
          uses every batch                               only B1, QTY=30,
                                                         20 under TID
+       with deliveries B1=10 (R=10), B2=10 (R=10):
+         D15 false                                      QTY=15, the moved
+                                                        parts get R=0
   L7:  ACTION!=create & ACTION not allowed             ACTION="return"
   L8:  ACTION allowed & TID not in TRANSFERS           TID="TR0001", none saved
   L9:  ... & TID in TRANSFERS & ST not in ALLOWED      cancel, ST=received
@@ -69,7 +76,7 @@ Path conditions (PC) and one solution per leaf
        (the batches under TID move to TO, other batches stay)
   L12: ... & ST in ALLOWED & ACTION=cancel             ST=in transit
        (the batches under TID go back to FROM)
-With the batch loops unrolled this gives 16 paths (path_coverage tests).
+With the batch loops unrolled this gives 17 paths (path_coverage tests).
 ```
 
 ## Concolic testing
@@ -94,7 +101,9 @@ Iteration 11: negate D7  -> ACTION not allowed     => ACTION="lose"
 Iteration 12: negate D12 -> FROM has batches       => B1=20, B2=30,
               QTY=25 (B1 -> 0, B2 -> 25, 25 under TID)
 Iteration 13: negate D14 -> receive with batches   => the 25 move to NORTH
-After iteration 13 no unexplored branch remains: 14 inputs.
+Iteration 14: negate D15 -> batches with R given   => deliveries of 10 and
+              10, QTY=15, the moved parts get R=0
+After iteration 14 no unexplored branch remains: 15 inputs.
 ```
 
 ## Condition testing
@@ -129,8 +138,8 @@ D12 batch filter: C6 = same product, C7 = in FROM, C8 = quantity > 0
   T  T  F    empty batch               skipped
   T  T  T    normal batch              moved
 
-Simple decisions D2, D4, D6, D7, D8, D13, D14 are each taken true and
-false.
+Simple decisions D2, D4, D6, D7, D8, D13, D14, D15 are each taken true
+and false.
 ```
 
 ## Category partition
@@ -160,15 +169,15 @@ Both parts are in `bpt5/test/whitebox/mutation_testing/test_m4_transfer_stock.py
 ```
 Pynguin (Lab 10): --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0
-    116 mutants created, 25 killed, score 25 / 116 = 21.6%, branch
-    coverage 11%. test_0 and test_6 kill all 25, so they are kept.
+    120 mutants created, 26 killed, score 26 / 120 = 21.7%, branch
+    coverage 11%. test_0 and test_6 kill all 26, so they are kept.
 
 Hand-made mutants (one change each, all other M4 tests run against it):
-    ROR  relational operator   12 mutants   all killed
+    ROR  relational operator   13 mutants   all killed
     COR  conditional operator   2 mutants   all killed
     AOR  arithmetic operator    4 mutants   all killed
-    SVR  value replacement      8 mutants   all killed
-    score = 26 / (26 - 0) = 100%
+    SVR  value replacement      9 mutants   all killed
+    score = 28 / (28 - 0) = 100%
 ```
 
 The Pynguin random tests from Lab 9 are in

@@ -1,13 +1,18 @@
 """M2 issue_stock - white-box: condition testing.
 
+Decision numbers follow docs/research/M2_issue_stock.md.
 D1 product is None.
 D2 C1 or C2 or C3: C1 = quantity not an int, C2 = quantity is a bool,
 C3 = quantity <= 0. Rows (T, -, -), (F, T, -), (F, F, T), (F, F, F).
-D3 warehouse unknown. D4 quantity > stock. D5 part orders not allowed.
-D6 stock == 0.
-Batch filter C4 and C5 and C6: C4 = same product, C5 = same warehouse,
-C6 = batch quantity > 0. Rows (F, -, -), (T, F, -), (T, T, F), (T, T, T).
-D7 nothing left to issue (stops the loop). D8 stock left with no batch.
+D3 warehouse unknown. D4 date not valid.
+D5 hold counts: same product and active and ends after the date.
+Rows (F, -, -), (T, F, -), (T, T, F), (T, T, T).
+D6 batch skipped: other product or empty. Rows (T, -), (F, T), (F, F).
+D7 batch expired: has a use-by date and it is before the date.
+Rows (F, -), (T, F), (T, T). D7a expired batch is in this warehouse.
+D7b good batch is in this warehouse.
+D8 quantity > free stock. D9 part orders not allowed. D10 free stock == 0.
+D12 nothing left to issue (stops the loop). D13 stock left with no batch.
 
 Tools: unittest, coverage.py.
 """
@@ -53,20 +58,20 @@ class TestIssueStockConditionTesting(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.issue(warehouse="EAST")
 
-    def test_d4_false(self):
+    def test_d8_false(self):
         self.assertEqual(self.issue(quantity=MAIN_QTY), MAIN_QTY)
 
-    def test_d4_true_d5_true(self):
+    def test_d8_true_d9_true(self):
         with self.assertRaises(ValueError):
             self.issue(quantity=MAIN_QTY + 1)
 
-    # D4 is true, D5 false D6 true, rejected
-    def test_d4_true_d5_false_d6_true(self):
+    # D8 is true, D9 false D10 true, rejected
+    def test_d8_true_d9_false_d10_true(self):
         with self.assertRaises(ValueError):
             self.issue(quantity=1, warehouse="NORTH", partial=True)
 
-    # D4 is true, D5 false D6 false
-    def test_d4_true_d5_false_d6_false(self):
+    # D8 is true, D9 false D10 false
+    def test_d8_true_d9_false_d10_false(self):
         self.assertEqual(self.issue(quantity=MAIN_QTY + 1, partial=True),
                          MAIN_QTY)
 
@@ -83,14 +88,14 @@ class TestIssueStockConditionTesting(unittest.TestCase):
         self.assertEqual(batch(self.store, "B0002").quantity, 0)
         self.assertEqual(self.store.products[OTHER_SKU].quantity, 5)
 
-    # D7 is true, stops early
-    def test_d7_true_stops_early(self):
+    # D12 is true, stops early
+    def test_d12_true_stops_early(self):
         self.issue(quantity=3)
         self.assertEqual(batch(self.store, "B0001").quantity, 4)
         self.assertEqual(batch(self.store, "B0003").quantity, 2)
 
-    # D8 is true and false
-    def test_d8_true_and_false(self):
+    # D13 is true and false
+    def test_d13_true_and_false(self):
         self.store.batches = []
         self.issue(quantity=2)
         self.assertIn("no batch:2", self.store.movements[-1].reason)
@@ -106,8 +111,8 @@ class TestIssueStockConditionTesting(unittest.TestCase):
         self.assertEqual(self.store.movements[-1].reason,
                          "issued from B0002:3")
 
-    # D4 is true, D5 false movement has amount issued
-    def test_d4_true_d5_false_movement_has_amount_issued(self):
+    # D8 is true, D9 false movement has amount issued
+    def test_d8_true_d9_false_movement_has_amount_issued(self):
         self.issue(quantity=MAIN_QTY + 4, partial=True)
         self.assertEqual(self.store.movements[-1].quantity, MAIN_QTY)
 
