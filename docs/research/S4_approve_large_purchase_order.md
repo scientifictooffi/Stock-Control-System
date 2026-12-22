@@ -1,4 +1,4 @@
-# S4 — approve_order: decision paths and test design
+# S4 - approve_order: decision paths and test design
 
 ## User story and acceptance criteria
 As David, the owner, I want large orders to be approved first so that we don't overspend.
