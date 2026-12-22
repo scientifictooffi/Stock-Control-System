@@ -1,4 +1,4 @@
-# S6 — Generate Low Stock Alerts
+# S6 - Generate Low Stock Alerts
 
 ## User story
 As Bee, I want a list of items that are running low so that I know what to order first.

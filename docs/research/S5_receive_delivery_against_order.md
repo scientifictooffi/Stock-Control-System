@@ -1,4 +1,4 @@
-# S5 — Receive Delivery Against Purchase Order
+# S5 - Receive Delivery Against Purchase Order
 
 ## User story and acceptance criteria
 As Alex, I want to check a delivery against its order so that we only pay for what arrived.
