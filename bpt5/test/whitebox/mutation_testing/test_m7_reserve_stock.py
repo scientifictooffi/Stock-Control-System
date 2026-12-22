@@ -293,7 +293,12 @@ class TestReserveStockMutants(unittest.TestCase):
         with open(os.path.join(ROOT, SOURCE)) as handle:
             cls.original = handle.read()
 
+    # Original code passes, here and in the copy used for the mutants
     def test_original_code_passes(self):
+        suite = unittest.defaultTestLoader.loadTestsFromNames(SUITES)
+        with open(os.devnull, "w") as quiet:
+            result = unittest.TextTestRunner(stream=quiet).run(suite)
+        self.assertTrue(result.wasSuccessful())
         self.assertTrue(suite_passes(self.original))
 
     def test_every_mutant_is_killed(self):

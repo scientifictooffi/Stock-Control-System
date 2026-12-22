@@ -3,7 +3,8 @@
 ## Symbolic execution
 
 ```
-Symbolic inputs: SKU, QTY, WH, DATE, USEBY; store state: PRODUCTS, WAREHOUSES.
+Symbolic inputs: SKU, QTY, WH, DATE, USEBY; store state: PRODUCTS, WAREHOUSES,
+C = cost price of SKU.
 Symbolic execution tree (one branch per decision, left = True):
 
   D1: SKU not in PRODUCTS
@@ -34,6 +35,11 @@ Path conditions (PC) and one solution per leaf:
   L7: ... & USEBY!=None & !valid(USEBY)              USEBY="2026-13-01"
   L8: ... & valid(USEBY) & USEBY<DATE                USEBY="2026-11-06"
   L9: ... & USEBY>=DATE                              USEBY="2026-11-07"
+
+On both success leaves (L6 and L9) the new batch keeps C, the product's
+cost on DATE, and R = QTY as its received quantity, so R4 can value each
+delivery at its own cost (FIFO and average then differ when the cost
+changes between deliveries).
 ```
 
 ## Concolic testing
@@ -92,8 +98,8 @@ Hand-made mutants (one change each, all other M1 tests run against it):
     COR  conditional operator   2 mutants   all killed
     UOI  unary operator         1 mutant    killed
     AOR  arithmetic operator    2 mutants   all killed
-    SVR  value replacement      6 mutants   all killed
-    score = 18 / (18 - 0) = 100%
+    SVR  value replacement      8 mutants   all killed
+    score = 20 / (20 - 0) = 100%
 ```
 
 The Pynguin random tests from Lab 9 are in

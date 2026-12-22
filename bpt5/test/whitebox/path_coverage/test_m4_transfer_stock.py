@@ -1,4 +1,4 @@
-"""M4 transfer_stock - white-box: path coverage (16 paths).
+"""M4 transfer_stock - white-box: path coverage (17 paths).
 
 Tools: unittest, coverage.py.
 """
@@ -7,6 +7,7 @@ from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     snapshot, stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store, received_total
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -132,6 +133,17 @@ class TestTransferBatchPaths(unittest.TestCase):
                        "TR0001")
         self.assertEqual(batch_total(self.store, "MAIN"), 45)
         self.assertEqual(batch_total(self.store, "NORTH"), 10)
+
+
+class TestTransferDeliveredPath(unittest.TestCase):
+
+    # Path 17, create moves part of a batch that has a received quantity
+    def test_path_17_delivered_batch(self):
+        store = delivered_store()
+        transfer_stock(store, SKU, 15, "MAIN", "NORTH")
+        self.assertEqual(received_total(store), 20)
+        self.assertEqual(
+            [b.received_quantity for b in store.batches], [10, 10, 0, 0])
 
 
 if __name__ == "__main__":

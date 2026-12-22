@@ -54,3 +54,22 @@ def batch_store():
 
 def batch_total(store, warehouse):
     return sum(b.quantity for b in store.batches if b.warehouse == warehouse)
+
+
+def delivered_store():
+    """20 pipes in MAIN from two deliveries: B1 10 at 2 pounds and B2 10 at
+    4 pounds, each with its received quantity saved."""
+    store = make_store()
+    product = store.products[SKU]
+    product.quantity = 20
+    product.stock_by_warehouse = {"MAIN": 20, "NORTH": 0}
+    store.batches = [
+        Batch("B1", SKU, "MAIN", 10, "2026-11-01", None, 2.0, 10),
+        Batch("B2", SKU, "MAIN", 10, "2026-11-02", None, 4.0, 10),
+    ]
+    return store
+
+
+def received_total(store):
+    return sum(b.received_quantity for b in store.batches
+               if b.received_quantity is not None)

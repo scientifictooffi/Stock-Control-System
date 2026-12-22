@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m4_fixtures import (
     MAIN_QTY, SKU, UNKNOWN_SKU, add_transfer, make_store, stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store
 from stock_control.movements.transfers import transfer_stock
 
 D9_TABLE = [
@@ -153,6 +154,22 @@ class TestBatchFilterCondition(unittest.TestCase):
         store = batch_store()
         transfer_stock(store, SKU, 5, "MAIN", "NORTH")
         self.assertEqual(store.batches[0].quantity, 15)
+
+
+class TestReceivedQuantityCondition(unittest.TestCase):
+    """batch.received_quantity is None"""
+
+    # True, the moved part keeps no received quantity
+    def test_true(self):
+        store = batch_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertIsNone(store.batches[-1].received_quantity)
+
+    # False, the moved part gets received quantity 0
+    def test_false(self):
+        store = delivered_store()
+        transfer_stock(store, SKU, 5, "MAIN", "NORTH")
+        self.assertEqual(store.batches[-1].received_quantity, 0)
 
 
 if __name__ == "__main__":

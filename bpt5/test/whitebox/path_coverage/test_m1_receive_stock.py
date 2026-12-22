@@ -6,6 +6,7 @@ import unittest
 from bpt5.test.m1_fixtures import (
     ACTIVE_SKU, ARCHIVED_SKU, START_QTY, TODAY, UNKNOWN_SKU, make_store,
     snapshot)
+from bpt5.test.m1_fixtures import ACTIVE_SKU as M1_SKU, make_store as m1_store
 from stock_control.movements.receiving import receive_stock
 
 
@@ -81,6 +82,22 @@ class TestReceiveStockPathCoverage(unittest.TestCase):
     def test_path_9_success(self):
         self.assert_path_accepted(ACTIVE_SKU, 5, "NORTH", TODAY, "2027-01-01")
         self.assertEqual(self.store.batches[0].use_by_date, "2027-01-01")
+
+
+class TestReceivePathBatchCost(unittest.TestCase):
+
+    # Path 9 again, the new batch keeps the cost and amount
+    def test_path_9_batch_keeps_cost(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 7, "MAIN", "2026-11-07", "2026-12-01")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 7))
+
+    def test_path_6_no_use_by_batch_keeps_cost(self):
+        store = m1_store()
+        receive_stock(store, M1_SKU, 7, "MAIN", "2026-11-07")
+        batch = store.batches[-1]
+        self.assertEqual((batch.cost, batch.received_quantity), (6.0, 7))
 
 
 if __name__ == "__main__":

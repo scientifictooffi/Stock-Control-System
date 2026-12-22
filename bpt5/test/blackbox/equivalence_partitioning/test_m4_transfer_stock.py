@@ -7,6 +7,8 @@ from bpt5.test.m4_fixtures import (
     MAIN_QTY, NORTH_QTY, SKU, TODAY, UNKNOWN_SKU, add_transfer, make_store,
     snapshot, stock)
 from bpt5.test.m4_fixtures import batch_store, batch_total
+from bpt5.test.m4_fixtures import delivered_store, received_total
+from stock_control.reporting.valuation import value_inventory
 from stock_control.movements.transfers import transfer_stock
 
 
@@ -165,6 +167,21 @@ class TestTransferBatchClasses(unittest.TestCase):
         transfer_stock(self.store, None, None, None, None, "cancel",
                        "TR0001")
         self.assertEqual(batch_total(self.store, "MAIN"), 50)
+
+
+class TestMovedBatchIsNotADelivery(unittest.TestCase):
+
+    # Accept, moving stock does not change what was delivered
+    def test_valid_class_delivered_batch_moved(self):
+        store = delivered_store()
+        transfer_stock(store, SKU, 15, "MAIN", "NORTH", date=TODAY)
+        self.assertEqual(received_total(store), 20)
+
+    def test_valid_class_average_value_unchanged(self):
+        store = delivered_store()
+        before = value_inventory(store, "average")["total"]
+        transfer_stock(store, SKU, 15, "MAIN", "NORTH", date=TODAY)
+        self.assertEqual(value_inventory(store, "average")["total"], before)
 
 
 if __name__ == "__main__":

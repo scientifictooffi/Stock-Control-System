@@ -45,38 +45,38 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 1, "EAST", "2026-11-11")
 
-    # Leaf 4, not enough stock, rejected
-    def test_leaf_l4_pc_not_enough_stock(self):
+    # Leaf 5, not enough stock, rejected
+    def test_leaf_l5_pc_not_enough_stock(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 11, "MAIN", "2026-11-11")
 
-    def test_leaf_l5_pc_no_stock(self):
+    def test_leaf_l6_pc_no_stock(self):
         with self.assertRaises(ValueError):
             issue_stock(make_store(), "PIP-0001", 1, "NORTH", "2026-11-11",
                         True)
 
-    # Leaf 6, all rules hold
-    def test_leaf_l6_pc_all_rules_hold(self):
+    # Leaf 7, all rules hold
+    def test_leaf_l7_pc_all_rules_hold(self):
         store = make_store()
         self.assertEqual(
             5, issue_stock(store, "PIP-0001", 5, "MAIN", "2026-11-11"))
         self.assertEqual(0, store.batches[1].quantity)
         self.assertEqual(4, store.batches[0].quantity)
 
-    def test_leaf_l7_pc_needs_unbatched_stock(self):
+    def test_leaf_l8_pc_needs_unbatched_stock(self):
         store = make_store()
         self.assertEqual(
             10, issue_stock(store, "PIP-0001", 10, "MAIN", "2026-11-11"))
         self.assertIn("no batch:1", store.movements[0].reason)
 
-    def test_leaf_l8_pc_part_order_from_batches(self):
+    def test_leaf_l9_pc_part_order_from_batches(self):
         store = make_store()
         self.assertEqual(
             5, issue_stock(store, "TAP-0001", 8, "MAIN", "2026-11-11", True))
         self.assertEqual(0, store.products["TAP-0001"].quantity)
 
-    # Leaf 9, part order needs unbatched stock
-    def test_leaf_l9_pc_part_order_needs_unbatched_stock(self):
+    # Leaf 10, part order needs unbatched stock
+    def test_leaf_l10_pc_part_order_needs_unbatched_stock(self):
         store = make_store()
         self.assertEqual(
             10, issue_stock(store, "PIP-0001", 12, "MAIN", "2026-11-11",
@@ -87,20 +87,20 @@ class TestIssueStockSymbolicExecution(unittest.TestCase):
 
 class TestIssueStockSymbolicHoldsAndExpiry(unittest.TestCase):
 
-    # Leaf L4, DATE not valid
-    def test_leaf_bad_date(self):
+    # Leaf 4, date not valid, rejected
+    def test_leaf_l4_pc_bad_date(self):
         with self.assertRaises(ValueError):
             issue_stock(m2_store(), SKU, 1, "MAIN", None)
 
-    def test_leaf_free_less_than_qty_because_of_hold(self):
-        # PC is HELD=4 & QTY=7 > min(STOCK-EXPIRED, TOTAL-HELD)=6 & !PARTIAL
+    def test_leaf_l5_pc_hold_leaves_too_little(self):
+        # PC is HELD=4 & QTY=7 > AVAIL = min(10 - 0, 10 - 4 - 0) = 6
         store = m2_store()
         add_hold(store, 4)
         with self.assertRaises(ValueError):
             issue_stock(store, SKU, 7, "MAIN", TODAY)
 
-    # PC is EXPIRED=5, STOCK=15, QTY=15 > 10 & PARTIAL, issue 10
-    def test_leaf_partial_capped_by_expired(self):
+    # Leaf 10, EXP_WH=5, STOCK=15, QTY=15 > 10 & PARTIAL, issue 10
+    def test_leaf_l10_pc_partial_capped_by_expired(self):
         store = m2_store()
         add_expired_batch(store, 5)
         self.assertEqual(
@@ -109,8 +109,8 @@ class TestIssueStockSymbolicHoldsAndExpiry(unittest.TestCase):
 
 class TestIssueStockSymbolicOtherWarehouse(unittest.TestCase):
 
-    # PC is AVAIL = min(10 - 0, 15 - 5 - 5) = 5 & QTY = 6 & !PARTIAL
-    def test_leaf_expired_elsewhere(self):
+    # Leaf 5, AVAIL = min(10 - 0, 15 - 5 - 5) = 5 & QTY = 6 & !PARTIAL
+    def test_leaf_l5_pc_expired_elsewhere(self):
         store = m2_store()
         add_hold(store, 5)
         add_expired_batch(store, 5, warehouse="NORTH")

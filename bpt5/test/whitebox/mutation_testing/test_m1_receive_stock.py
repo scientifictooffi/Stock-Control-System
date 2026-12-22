@@ -4,8 +4,8 @@ Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
 changed from pytest to unittest. Pynguin made 52 mutants and its tests
 killed 3 (score 6.0%). test_1 kills all 3, so it is kept.
-TestReceiveStockMutants runs 18 hand-made mutants (Lecture 10 operators)
-against the other M1 tests: all 18 are killed, score = 18 / (18 - 0) =
+TestReceiveStockMutants runs 20 hand-made mutants (Lecture 10 operators)
+against the other M1 tests: all 20 are killed, score = 20 / (20 - 0) =
 100%.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -81,7 +81,9 @@ MUTANTS = [
         "product.stock_by_warehouse.get(warehouse, 0) + quantity)",
         "product.stock_by_warehouse.get(warehouse, 1) + quantity)",
     ),
-    ("SVR", "quantity, date, use_by_date))", "quantity, date, None))"),
+    ("SVR", "quantity, date, use_by_date,", "quantity, date, None,"),
+    ("SVR", "product.cost, quantity))", "None, quantity))"),
+    ("SVR", "product.cost, quantity))", "product.cost, None))"),
     ("SVR", 'sku, "receive", quantity,', 'sku, "issue", quantity,'),
     ("SVR", 'f"delivery {batch_id}"', '""'),
     ("SVR", "except (TypeError, ValueError):", "except ValueError:"),
@@ -133,7 +135,12 @@ class TestReceiveStockMutants(unittest.TestCase):
         with open(os.path.join(ROOT, SOURCE)) as handle:
             cls.original = handle.read()
 
+    # Original code passes, here and in the copy used for the mutants
     def test_original_code_passes(self):
+        suite = unittest.defaultTestLoader.loadTestsFromNames(SUITES)
+        with open(os.devnull, "w") as quiet:
+            result = unittest.TextTestRunner(stream=quiet).run(suite)
+        self.assertTrue(result.wasSuccessful())
         self.assertTrue(suite_passes(self.original))
 
     # Every mutant is caught by the other tests

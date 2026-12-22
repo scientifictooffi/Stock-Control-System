@@ -28,6 +28,7 @@ def transfer_stock(
         4. Status: pending, in transit, received
         5. Cancel returns stock
         6. The stock's batches move with it (oldest use-by date first)
+        7. A moved batch is not a new delivery
     """
     if action == "create":
         product = store.products.get(sku)
@@ -67,10 +68,11 @@ def transfer_stock(
             taken = min(batch.quantity, remaining)
             batch.quantity -= taken
             remaining -= taken
+            moved = None if batch.received_quantity is None else 0
             store.batches.append(Batch(
                 store.next_id("B", store.batches), sku,
                 transfer.transfer_id, taken, batch.received_date,
-                batch.use_by_date, batch.cost))
+                batch.use_by_date, batch.cost, moved))
         store.movements.append(Movement(
             store.next_id("MV", store.movements), sku, "transfer out",
             quantity, from_warehouse, date, user,
