@@ -16,9 +16,22 @@ Parameters:
     existing.
     unknown.                         [error]
 
+  Date:
+    valid date.
+    not a valid date.                [error]
+
   Batches:
     one batch.
     several batches with use-by dates.
+
+  Expired batches:
+    none expired.
+    one batch expired.               [single]
+
+  Holds:
+    no active holds.
+    hold leaves enough free.         [single]
+    hold leaves too little free.     [single]
 
   Requested amount:
     less than stock.

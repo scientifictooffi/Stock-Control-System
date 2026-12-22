@@ -4,7 +4,8 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
-    MAIN_QTY, SKU, TODAY, batch, make_store, snapshot)
+    MAIN_QTY, SKU, TODAY, TOMORROW, YESTERDAY, add_expired_batch, add_hold,
+    batch, make_store, snapshot)
 from stock_control.models import Batch
 from stock_control.movements.issuing import issue_stock
 
@@ -107,6 +108,73 @@ class TestUseByBoundary(unittest.TestCase):
         issue_stock(self.store, SKU, 4, "MAIN", TODAY)
         self.assertEqual(batch(self.store, "B0011").quantity, 0)
         self.assertEqual(batch(self.store, "B0010").quantity, 2)
+
+
+class TestFreeStockBoundary(unittest.TestCase):
+    """Free stock = 10 in stock - 4 held = 6."""
+
+    def setUp(self):
+        self.store = make_store()
+        add_hold(self.store, 4)
+
+    # Accept free stock - 1
+    def test_free_minus_one_is_accepted(self):
+        self.assertEqual(issue_stock(self.store, SKU, 5, "MAIN", TODAY), 5)
+
+    def test_free_stock_is_accepted(self):
+        self.assertEqual(issue_stock(self.store, SKU, 6, "MAIN", TODAY), 6)
+
+    # Reject free stock + 1
+    def test_free_plus_one_is_rejected(self):
+        with self.assertRaises(ValueError):
+            issue_stock(self.store, SKU, 7, "MAIN", TODAY)
+
+    def test_random_low_mid_high_holds(self):
+        # random low 1, random mid 5, random high 9 items held
+        for held, request, ok in ((1, 9, True), (5, 6, False),
+                                  (9, 1, True)):
+            with self.subTest(held=held):
+                store = make_store()
+                add_hold(store, held)
+                if ok:
+                    self.assertEqual(
+                        issue_stock(store, SKU, request, "MAIN", TODAY),
+                        request)
+                else:
+                    with self.assertRaises(ValueError):
+                        issue_stock(store, SKU, request, "MAIN", TODAY)
+
+
+class TestHoldEndBoundary(unittest.TestCase):
+    def setUp(self):
+        self.store = make_store()
+
+    # Accept, a hold that ends today no longer counts
+    def test_hold_ending_today_does_not_count(self):
+        add_hold(self.store, MAIN_QTY, expires=TODAY)
+        self.assertEqual(issue_stock(self.store, SKU, 1, "MAIN", TODAY), 1)
+
+    # Reject, a hold that ends tomorrow still counts
+    def test_hold_ending_tomorrow_counts(self):
+        add_hold(self.store, MAIN_QTY, expires=TOMORROW)
+        with self.assertRaises(ValueError):
+            issue_stock(self.store, SKU, 1, "MAIN", TODAY)
+
+
+class TestUseByExpiryBoundary(unittest.TestCase):
+    def setUp(self):
+        self.store = make_store()
+
+    # Accept use-by today, it is not expired yet
+    def test_use_by_today_can_be_sold(self):
+        b = add_expired_batch(self.store, 5, use_by=TODAY)
+        issue_stock(self.store, SKU, 5, "MAIN", TODAY)
+        self.assertEqual(b.quantity, 0)
+
+    def test_use_by_yesterday_is_not_sold(self):
+        b = add_expired_batch(self.store, 5, use_by=YESTERDAY)
+        issue_stock(self.store, SKU, 5, "MAIN", TODAY)
+        self.assertEqual(b.quantity, 5)
 
 
 if __name__ == "__main__":

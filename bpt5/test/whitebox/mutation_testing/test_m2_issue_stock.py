@@ -2,11 +2,11 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation MUTATION_ANALYSIS
 --seed 0 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Pynguin made 74 mutants and its tests
-killed 3 (score 4.1%). test_1 kills all 3, so it is kept.
-TestIssueStockMutants runs 19 hand-made mutants (Lecture 10 operators)
-against the other M2 tests: 18 are killed and 1 is equivalent (remaining is
-never below 0), score = 18 / (19 - 1) = 100%.
+changed from pytest to unittest. Pynguin made 111 mutants (110 checked)
+and its tests killed 3 (score 3 / 110 = 2.7%). test_1 kills all 3, so it is
+kept. TestIssueStockMutants runs 31 hand-made mutants (Lecture 10
+operators) against the other M2 tests: 30 are killed and 1 is equivalent
+(remaining is never below 0), score = 30 / (31 - 1) = 100%.
 
 Tools: Pynguin, unittest, coverage.py.
 """
@@ -54,16 +54,16 @@ MUTANTS = [
     ("ROR", "if quantity > available:", "if quantity >= available:"),
     ("UOI", "if not allow_partial:", "if allow_partial:"),
     ("ROR", "if available == 0:", "if available != 0:"),
-    ("ROR", "b.quantity > 0)", "b.quantity >= 0)"),
+    ("ROR", "b.quantity <= 0:", "b.quantity < 0:"),
     ("ROR", "if remaining > 0:", "if remaining >= 0:"),
     (
         "COR",
-        "if b.sku == sku and b.warehouse == warehouse",
-        "if b.sku == sku or b.warehouse == warehouse",
+        "if b.sku != sku or b.warehouse != warehouse",
+        "if b.sku != sku and b.warehouse != warehouse",
     ),
     ("AOR", "batch.quantity -= taken", "batch.quantity += taken"),
     ("AOR", "product.quantity -= to_issue", "product.quantity += to_issue"),
-    ("AOR", "available - to_issue", "available + to_issue"),
+    ("AOR", "in_stock - to_issue", "in_stock + to_issue"),
     ("SVR", "        to_issue = available", "        to_issue = quantity"),
     (
         "SVR",
@@ -78,6 +78,30 @@ MUTANTS = [
     ),
     ("SVR", 'sku, "issue", to_issue,', 'sku, "issue", quantity,'),
     ("SVR", "    return to_issue", "    return quantity"),
+    ("ROR", "                > today):", "                >= today):"),
+    ("ROR", '"use-by date") < today):', '"use-by date") <= today):'),
+    (
+        "ROR",
+        'reservation.status == "active"',
+        'reservation.status != "active"',
+    ),
+    ("ROR", "b.use_by_date is not None", "b.use_by_date is None"),
+    (
+        "COR",
+        "reservation.sku == sku and reservation.status",
+        "reservation.sku == sku or reservation.status",
+    ),
+    (
+        "COR",
+        "is not None\n                and _parse_date",
+        "is not None\n                or _parse_date",
+    ),
+    ("AOR", "held += reservation.quantity", "held -= reservation.quantity"),
+    ("AOR", "expired += b.quantity", "expired -= b.quantity"),
+    ("AOR", "in_stock - expired", "in_stock + expired"),
+    ("AOR", "product.quantity - held", "product.quantity + held"),
+    ("SVR", "max(0, min(", "max(1, min("),
+    ("SVR", "max(0, min(", "max(0, max("),
 ]
 EQUIVALENT = [
     ("ROR", "if remaining == 0:", "if remaining <= 0:"),

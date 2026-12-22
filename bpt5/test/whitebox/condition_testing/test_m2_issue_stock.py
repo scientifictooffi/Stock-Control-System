@@ -13,7 +13,8 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
-    MAIN_QTY, OTHER_SKU, SKU, TODAY, UNKNOWN_SKU, batch, make_store)
+    MAIN_QTY, OTHER_SKU, SKU, TODAY, TOMORROW, UNKNOWN_SKU, YESTERDAY,
+    add_expired_batch, add_hold, batch, make_store)
 from stock_control.models import Batch
 from stock_control.movements.issuing import issue_stock
 
@@ -109,6 +110,55 @@ class TestIssueStockConditionTesting(unittest.TestCase):
     def test_d4_true_d5_false_movement_has_amount_issued(self):
         self.issue(quantity=MAIN_QTY + 4, partial=True)
         self.assertEqual(self.store.movements[-1].quantity, MAIN_QTY)
+
+
+class TestHoldCondition(unittest.TestCase):
+    """reservation.sku == sku and status == "active" and ends after today"""
+
+    def issued_with(self, **hold):
+        store = make_store()
+        add_hold(store, MAIN_QTY, **hold)
+        return issue_stock(store, SKU, MAIN_QTY, "MAIN", TODAY, True)
+
+    # Accept other product (F, -, -), hold ignored
+    def test_other_product_f(self):
+        store = make_store()
+        add_hold(store, MAIN_QTY, sku="TAP-0001")
+        self.assertEqual(
+            issue_stock(store, SKU, MAIN_QTY, "MAIN", TODAY), MAIN_QTY)
+
+    def test_not_active_t_f(self):
+        self.assertEqual(self.issued_with(status="expired"), MAIN_QTY)
+
+    # Accept hold already ended (T, T, F)
+    def test_ended_t_t_f(self):
+        self.assertEqual(self.issued_with(expires=TODAY), MAIN_QTY)
+
+    # Reject all true (T, T, T), everything is held
+    def test_all_true(self):
+        with self.assertRaises(ValueError):
+            self.issued_with(expires=TOMORROW)
+
+
+class TestExpiredCondition(unittest.TestCase):
+    """use_by_date is not None and use_by_date < today"""
+
+    def left_in(self, use_by):
+        store = make_store()
+        b = add_expired_batch(store, 3, use_by=use_by)
+        issue_stock(store, SKU, MAIN_QTY, "MAIN", TODAY)
+        return b.quantity
+
+    # No use-by date (F, -), batch can be sold
+    def test_no_use_by_f(self):
+        self.assertLess(self.left_in(None), 3)
+
+    def test_use_by_later_t_f(self):
+        self.assertLess(self.left_in(TOMORROW), 3)
+
+    # Expired (T, T), batch is not sold
+    def test_expired_t_t(self):
+        self.assertEqual(self.left_in(YESTERDAY), 3)
 
 
 if __name__ == "__main__":

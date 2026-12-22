@@ -7,16 +7,26 @@ Symbolic inputs: N (days), T (today); for each batch: Q (quantity),
 U (use-by date), L = U - T in days, S (stock of the product in the
 batch's warehouse); store state: BATCHES.
 
-D1: N not int or N is bool or N <= 0      T -> L1 raise ValueError
-D2: T not a valid date                    T -> L2 raise
-    (loop over BATCHES, sorted by use-by date)
-D3: Q <= 0 or U is None                   T -> L3 batch skipped
-D4: U not a valid date                    T -> L4 raise (nothing changed)
-D5: L < 0                                 T -> L5 (S >= Q) expired, S := S - Q
-                                          T -> L6 (S <  Q) expired, S := 0
-D6: L <= N                                T -> L7 expiring
-                                          F -> L8 not shown
-    no batches at all                        -> L9 both lists empty
+Symbolic execution tree (one branch per decision, left = True):
+
+  D1: N not int or N is bool or N <= 0
+   |-T-> leaf L1: raise ValueError
+   `-F-> D2: T not a valid date
+          |-T-> leaf L2: raise
+          `-F-> loop over BATCHES, sorted by use-by date
+                (no batches at all -> leaf L9: both lists empty)
+                D3: Q <= 0 or U is None
+                 |-T-> leaf L3: batch skipped
+                 `-F-> D4: U not a valid date
+                        |-T-> leaf L4: raise (nothing changed)
+                        `-F-> D5: L < 0
+                               |-T-> removed = min(Q, S): S >= Q
+                               |      |-T-> leaf L5: expired, S := S - Q
+                               |      `-F-> leaf L6: expired, S := 0
+                               `-F-> D6: L <= N
+                                      |-T-> leaf L7: expiring
+                                      `-F-> leaf L8: not shown
+With more batches the loop repeats D3 to D6 once per batch.
 
 Path conditions and one solution per leaf (T = 2026-11-30, N = 7,
 one milk batch with Q = 10):

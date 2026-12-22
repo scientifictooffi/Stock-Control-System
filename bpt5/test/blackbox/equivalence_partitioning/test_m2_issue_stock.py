@@ -4,7 +4,8 @@ Tools: unittest, coverage.py.
 """
 import unittest
 from bpt5.test.m2_fixtures import (
-    MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, batch, make_store, snapshot)
+    MAIN_QTY, SKU, TODAY, UNKNOWN_SKU, add_expired_batch, add_hold, batch,
+    make_store, snapshot)
 from stock_control.movements.issuing import issue_stock
 
 
@@ -85,6 +86,43 @@ class TestIssueStockInvalidClasses(unittest.TestCase):
 
     def test_part_order_with_no_stock(self):
         self.assert_refused(ValueError, SKU, 1, "NORTH", TODAY, True)
+
+
+class TestIssueStockHoldAndExpiryClasses(unittest.TestCase):
+    def setUp(self):
+        self.store = make_store()
+
+    # Accept a hold that still leaves enough free stock
+    def test_valid_class_hold_leaves_enough_free(self):
+        add_hold(self.store, 4)
+        self.assertEqual(issue_stock(self.store, SKU, 6, "MAIN", TODAY), 6)
+
+    # Reject held stock, it cannot be sold (M7)
+    def test_invalid_class_hold_leaves_too_little(self):
+        add_hold(self.store, 4)
+        before = snapshot(self.store)
+        with self.assertRaises(ValueError):
+            issue_stock(self.store, SKU, 7, "MAIN", TODAY)
+        self.assertEqual(self.store, before)
+
+    def test_valid_class_cancelled_hold_is_ignored(self):
+        add_hold(self.store, MAIN_QTY, status="cancelled")
+        self.assertEqual(
+            issue_stock(self.store, SKU, MAIN_QTY, "MAIN", TODAY), MAIN_QTY)
+
+    # Reject expired batch, it cannot be sold (M6)
+    def test_invalid_class_expired_batch_not_sold(self):
+        expired = add_expired_batch(self.store, 5)
+        before = snapshot(self.store)
+        with self.assertRaises(ValueError):
+            issue_stock(self.store, SKU, MAIN_QTY + 1, "MAIN", TODAY)
+        self.assertEqual(self.store, before)
+        self.assertEqual(expired.quantity, 5)
+
+    # Reject date that is not YYYY-MM-DD
+    def test_invalid_class_bad_date(self):
+        with self.assertRaises(ValueError):
+            issue_stock(self.store, SKU, 1, "MAIN", "11/11/2026")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Pynguin: --algorithm RANDOM --assertion_generation NONE --seed 0
 --maximum_iterations 30 --constant_seeding False, PYTHONHASHSEED=0,
-changed from pytest to unittest. Branch coverage 6%: random inputs
+changed from pytest to unittest. Branch coverage 4%: random inputs
 are not a real Store, so each test expects an error or checks a value.
 
 Tools: Pynguin, unittest, coverage.py.
@@ -109,11 +109,8 @@ class TestIssueStockPynguinRandom(unittest.TestCase):
                 date="W",
             )
 
-    def test_4(self):
-        repr
-
     # Random input from Pynguin raises KeyError
-    def test_5(self):
+    def test_4(self):
         var_0 = "r'P9gQ+[IcTTvYMs"
         var_1 = 2880
         var_2 = "=J\x0bY"
@@ -149,7 +146,7 @@ class TestIssueStockPynguinRandom(unittest.TestCase):
                 allow_partial=var_7,
             )
 
-    def test_6(self):
+    def test_5(self):
         var_0 = issuing_.Store(
             categories="",
             warehouses=True,

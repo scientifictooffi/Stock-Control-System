@@ -8,21 +8,38 @@ date); store state: WAREHOUSES, MOVEMENTS (each with sku, warehouse, type,
 date). One movement M = (DRL-0001, MAIN, issue, 2026-12-05) is used so the
 loop runs once.
 
-D1:  W given & W not in WAREHOUSES         T -> L1 raise ValueError
-D2:  T given & (T not text or T blank)     T -> L2 raise ValueError
-D3:  SD given & SD not a valid date        T -> L3 raise ValueError
-D4:  ED given & ED not a valid date        T -> L4 raise ValueError
-D5:  SD & ED given & SD > ED               T -> L5 raise ValueError
-loop over MOVEMENTS (no movements -> L13)
-D6:  SKU given & M.sku != SKU              T -> L6 left out
-D7:  W given & M.warehouse != W            T -> L7 left out
-D8:  T given & M.type != T (case ignored)  T -> L8 left out
-D9:  (SD or ED given) & M.date not a date  T -> L9 left out
-D10: SD given & M.date < SD                T -> L10 left out
-D11: ED given & M.date > ED                T -> L11 left out
-                                           F -> L12 M kept
-D12: nothing kept                          T -> raise LookupError
-                                           F -> newest first
+Symbolic execution tree (one branch per decision, left = True). Every
+False branch goes down to the next decision:
+
+  D1: W given & W not in WAREHOUSES      -T-> leaf L1: raise ValueError
+   |F
+  D2: T given & (T not text or blank)    -T-> leaf L2: raise ValueError
+   |F
+  D3: SD given & SD not a valid date     -T-> leaf L3: raise ValueError
+   |F
+  D4: ED given & ED not a valid date     -T-> leaf L4: raise ValueError
+   |F
+  D5: SD & ED given & SD > ED            -T-> leaf L5: raise ValueError
+   |F
+  loop over MOVEMENTS (no movements      ---> leaf L13)
+   |
+  D6: SKU given & M.sku != SKU           -T-> leaf L6: left out
+   |F
+  D7: W given & M.warehouse != W         -T-> leaf L7: left out
+   |F
+  D8: T given & M.type != T (any case)   -T-> leaf L8: left out
+   |F
+  D9: (SD or ED given) & M.date bad      -T-> leaf L9: left out
+   |F
+  D10: SD given & M.date < SD            -T-> leaf L10: left out
+   |F
+  D11: ED given & M.date > ED            -T-> leaf L11: left out
+   |F
+  leaf L12: M kept
+   |
+  D12: nothing kept
+   |-T-> raise LookupError (L6 to L11 and L13 end here)
+   `-F-> return kept movements, newest first (L12)
 
 Path conditions and one solution per leaf:
   L1:  W not in WAREHOUSES                         W="NORTH"
