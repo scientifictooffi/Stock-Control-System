@@ -110,9 +110,10 @@ Expected: every run ends with `OK`. Counts at submission time:
 | Package | Tests |
 |---|---|
 | ya148 | 1631 |
-| bpt5 | 1350 |
-| ab1409 | 604 |
-| aaa192 | 977 |
+| bpt5 | 1550 |
+| ab1409 | 611 |
+| aaa192 | 1014 |
+| **Total** | **4806** |
 
 Add `-v` to list every test with its result.
 
